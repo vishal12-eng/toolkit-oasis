@@ -1,0 +1,328 @@
+import { 
+  Type, Image, Search, Code, Calculator, Share2, RefreshCw, Sparkles,
+  FileText, Palette, Lock, Clock, Globe, Hash, Link, Zap
+} from "lucide-react";
+
+export interface Tool {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  keywords: string[];
+  path: string;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  description: string;
+  icon: any;
+  color: string;
+  toolCount: number;
+}
+
+export const categories: Category[] = [
+  {
+    id: "text",
+    name: "Text Tools",
+    description: "Word counters, case converters, text manipulation",
+    icon: Type,
+    color: "from-cyan-500 to-blue-500",
+    toolCount: 25
+  },
+  {
+    id: "image",
+    name: "Image Tools",
+    description: "Image editing, color pickers, converters",
+    icon: Image,
+    color: "from-pink-500 to-rose-500",
+    toolCount: 20
+  },
+  {
+    id: "seo",
+    name: "SEO Tools",
+    description: "Meta generators, keyword analysis, site audits",
+    icon: Search,
+    color: "from-green-500 to-emerald-500",
+    toolCount: 25
+  },
+  {
+    id: "developer",
+    name: "Developer Tools",
+    description: "JSON formatters, encoders, code utilities",
+    icon: Code,
+    color: "from-violet-500 to-purple-500",
+    toolCount: 30
+  },
+  {
+    id: "math",
+    name: "Math & Calculators",
+    description: "Calculators, converters, math utilities",
+    icon: Calculator,
+    color: "from-orange-500 to-amber-500",
+    toolCount: 25
+  },
+  {
+    id: "social",
+    name: "Social Media Tools",
+    description: "Hashtag generators, post formatters",
+    icon: Share2,
+    color: "from-blue-500 to-indigo-500",
+    toolCount: 20
+  },
+  {
+    id: "converters",
+    name: "Unit Converters",
+    description: "Temperature, length, weight, time converters",
+    icon: RefreshCw,
+    color: "from-teal-500 to-cyan-500",
+    toolCount: 30
+  },
+  {
+    id: "generators",
+    name: "Generators",
+    description: "Password, QR code, UUID generators",
+    icon: Sparkles,
+    color: "from-fuchsia-500 to-pink-500",
+    toolCount: 25
+  }
+];
+
+export const tools: Tool[] = [
+  // Text Tools
+  { id: "word-counter", name: "Word Counter", description: "Count words, characters, sentences and paragraphs", category: "text", keywords: ["word", "count", "character", "text"], path: "/tools/word-counter" },
+  { id: "character-counter", name: "Character Counter", description: "Count characters with and without spaces", category: "text", keywords: ["character", "count", "letters"], path: "/tools/character-counter" },
+  { id: "case-converter", name: "Case Converter", description: "Convert text to uppercase, lowercase, title case", category: "text", keywords: ["case", "uppercase", "lowercase", "convert"], path: "/tools/case-converter" },
+  { id: "text-reverser", name: "Text Reverser", description: "Reverse text characters or words", category: "text", keywords: ["reverse", "text", "backwards"], path: "/tools/text-reverser" },
+  { id: "lorem-ipsum", name: "Lorem Ipsum Generator", description: "Generate placeholder text for designs", category: "text", keywords: ["lorem", "ipsum", "placeholder", "dummy"], path: "/tools/lorem-ipsum" },
+  { id: "text-to-slug", name: "Text to Slug", description: "Convert text to URL-friendly slugs", category: "text", keywords: ["slug", "url", "seo", "convert"], path: "/tools/text-to-slug" },
+  { id: "remove-duplicates", name: "Remove Duplicate Lines", description: "Remove duplicate lines from text", category: "text", keywords: ["duplicate", "remove", "lines", "unique"], path: "/tools/remove-duplicates" },
+  { id: "sort-lines", name: "Sort Lines", description: "Sort lines alphabetically or numerically", category: "text", keywords: ["sort", "lines", "alphabetical", "order"], path: "/tools/sort-lines" },
+  { id: "text-diff", name: "Text Diff Checker", description: "Compare two texts and find differences", category: "text", keywords: ["diff", "compare", "difference", "text"], path: "/tools/text-diff" },
+  { id: "strip-html", name: "Strip HTML Tags", description: "Remove HTML tags from text", category: "text", keywords: ["html", "strip", "remove", "tags"], path: "/tools/strip-html" },
+  { id: "add-line-numbers", name: "Add Line Numbers", description: "Add line numbers to text", category: "text", keywords: ["line", "numbers", "add", "text"], path: "/tools/add-line-numbers" },
+  { id: "text-to-binary", name: "Text to Binary", description: "Convert text to binary code", category: "text", keywords: ["binary", "convert", "text", "code"], path: "/tools/text-to-binary" },
+  { id: "binary-to-text", name: "Binary to Text", description: "Convert binary code to text", category: "text", keywords: ["binary", "text", "decode", "convert"], path: "/tools/binary-to-text" },
+  { id: "text-to-hex", name: "Text to Hex", description: "Convert text to hexadecimal", category: "text", keywords: ["hex", "hexadecimal", "convert", "text"], path: "/tools/text-to-hex" },
+  { id: "hex-to-text", name: "Hex to Text", description: "Convert hexadecimal to text", category: "text", keywords: ["hex", "text", "decode", "convert"], path: "/tools/hex-to-text" },
+  { id: "morse-encoder", name: "Morse Code Encoder", description: "Encode text to Morse code", category: "text", keywords: ["morse", "code", "encode", "dots"], path: "/tools/morse-encoder" },
+  { id: "morse-decoder", name: "Morse Code Decoder", description: "Decode Morse code to text", category: "text", keywords: ["morse", "decode", "text", "dots"], path: "/tools/morse-decoder" },
+  { id: "pig-latin", name: "Pig Latin Converter", description: "Convert text to Pig Latin", category: "text", keywords: ["pig", "latin", "fun", "convert"], path: "/tools/pig-latin" },
+  { id: "fancy-text", name: "Fancy Text Generator", description: "Generate fancy unicode text styles", category: "text", keywords: ["fancy", "unicode", "text", "fonts"], path: "/tools/fancy-text" },
+  { id: "invisible-text", name: "Invisible Text Generator", description: "Generate invisible unicode characters", category: "text", keywords: ["invisible", "hidden", "text", "empty"], path: "/tools/invisible-text" },
+  { id: "text-repeat", name: "Text Repeater", description: "Repeat text multiple times", category: "text", keywords: ["repeat", "text", "multiply", "copy"], path: "/tools/text-repeat" },
+  { id: "word-frequency", name: "Word Frequency Counter", description: "Count word frequency in text", category: "text", keywords: ["word", "frequency", "count", "analysis"], path: "/tools/word-frequency" },
+  { id: "extract-emails", name: "Email Extractor", description: "Extract email addresses from text", category: "text", keywords: ["email", "extract", "find", "text"], path: "/tools/extract-emails" },
+  { id: "extract-urls", name: "URL Extractor", description: "Extract URLs from text", category: "text", keywords: ["url", "link", "extract", "find"], path: "/tools/extract-urls" },
+  { id: "text-stats", name: "Text Statistics", description: "Get detailed statistics about text", category: "text", keywords: ["statistics", "text", "analysis", "info"], path: "/tools/text-stats" },
+
+  // Image Tools
+  { id: "color-picker", name: "Color Picker", description: "Pick and convert colors between formats", category: "image", keywords: ["color", "picker", "hex", "rgb"], path: "/tools/color-picker" },
+  { id: "image-to-base64", name: "Image to Base64", description: "Convert images to Base64 encoding", category: "image", keywords: ["image", "base64", "encode", "convert"], path: "/tools/image-to-base64" },
+  { id: "gradient-generator", name: "CSS Gradient Generator", description: "Create beautiful CSS gradients", category: "image", keywords: ["gradient", "css", "colors", "background"], path: "/tools/gradient-generator" },
+  { id: "color-palette", name: "Color Palette Generator", description: "Generate color palettes from a base color", category: "image", keywords: ["palette", "colors", "scheme", "design"], path: "/tools/color-palette" },
+  { id: "color-contrast", name: "Color Contrast Checker", description: "Check color contrast for accessibility", category: "image", keywords: ["contrast", "accessibility", "wcag", "color"], path: "/tools/color-contrast" },
+  { id: "hex-to-rgb", name: "HEX to RGB Converter", description: "Convert HEX colors to RGB", category: "image", keywords: ["hex", "rgb", "color", "convert"], path: "/tools/hex-to-rgb" },
+  { id: "rgb-to-hex", name: "RGB to HEX Converter", description: "Convert RGB colors to HEX", category: "image", keywords: ["rgb", "hex", "color", "convert"], path: "/tools/rgb-to-hex" },
+  { id: "hsl-converter", name: "HSL Converter", description: "Convert between HSL and other formats", category: "image", keywords: ["hsl", "color", "convert", "hue"], path: "/tools/hsl-converter" },
+  { id: "placeholder-image", name: "Placeholder Image Generator", description: "Generate placeholder images", category: "image", keywords: ["placeholder", "image", "dummy", "generate"], path: "/tools/placeholder-image" },
+  { id: "svg-to-css", name: "SVG to CSS Background", description: "Convert SVG to CSS background", category: "image", keywords: ["svg", "css", "background", "convert"], path: "/tools/svg-to-css" },
+  { id: "blur-generator", name: "Blur Hash Generator", description: "Generate blur hash for images", category: "image", keywords: ["blur", "hash", "image", "placeholder"], path: "/tools/blur-generator" },
+  { id: "color-shades", name: "Color Shades Generator", description: "Generate shades of a color", category: "image", keywords: ["shades", "tints", "color", "generate"], path: "/tools/color-shades" },
+  { id: "favicon-generator", name: "Favicon Generator", description: "Generate favicons for websites", category: "image", keywords: ["favicon", "icon", "website", "generate"], path: "/tools/favicon-generator" },
+  { id: "image-compressor", name: "Image Compressor", description: "Compress images for web", category: "image", keywords: ["compress", "image", "optimize", "size"], path: "/tools/image-compressor" },
+  { id: "image-resizer", name: "Image Resizer", description: "Resize images to specific dimensions", category: "image", keywords: ["resize", "image", "dimensions", "scale"], path: "/tools/image-resizer" },
+  { id: "image-cropper", name: "Image Cropper", description: "Crop images to specific areas", category: "image", keywords: ["crop", "image", "cut", "trim"], path: "/tools/image-cropper" },
+  { id: "image-flipper", name: "Image Flipper", description: "Flip images horizontally or vertically", category: "image", keywords: ["flip", "image", "mirror", "rotate"], path: "/tools/image-flipper" },
+  { id: "image-rotator", name: "Image Rotator", description: "Rotate images by degrees", category: "image", keywords: ["rotate", "image", "angle", "turn"], path: "/tools/image-rotator" },
+  { id: "png-to-jpg", name: "PNG to JPG Converter", description: "Convert PNG images to JPG", category: "image", keywords: ["png", "jpg", "convert", "image"], path: "/tools/png-to-jpg" },
+  { id: "jpg-to-png", name: "JPG to PNG Converter", description: "Convert JPG images to PNG", category: "image", keywords: ["jpg", "png", "convert", "image"], path: "/tools/jpg-to-png" },
+
+  // SEO Tools
+  { id: "meta-tag-generator", name: "Meta Tag Generator", description: "Generate SEO-friendly meta tags", category: "seo", keywords: ["meta", "tags", "seo", "html"], path: "/tools/meta-tag-generator" },
+  { id: "keyword-density", name: "Keyword Density Checker", description: "Check keyword density in content", category: "seo", keywords: ["keyword", "density", "seo", "analysis"], path: "/tools/keyword-density" },
+  { id: "robots-txt-generator", name: "Robots.txt Generator", description: "Generate robots.txt files", category: "seo", keywords: ["robots", "txt", "seo", "crawl"], path: "/tools/robots-txt-generator" },
+  { id: "sitemap-generator", name: "Sitemap Generator", description: "Generate XML sitemaps", category: "seo", keywords: ["sitemap", "xml", "seo", "index"], path: "/tools/sitemap-generator" },
+  { id: "open-graph-generator", name: "Open Graph Generator", description: "Generate Open Graph meta tags", category: "seo", keywords: ["open", "graph", "social", "meta"], path: "/tools/open-graph-generator" },
+  { id: "twitter-card-generator", name: "Twitter Card Generator", description: "Generate Twitter Card meta tags", category: "seo", keywords: ["twitter", "card", "social", "meta"], path: "/tools/twitter-card-generator" },
+  { id: "schema-generator", name: "Schema Markup Generator", description: "Generate JSON-LD schema markup", category: "seo", keywords: ["schema", "json-ld", "structured", "data"], path: "/tools/schema-generator" },
+  { id: "page-title-checker", name: "Page Title Checker", description: "Check page title length and format", category: "seo", keywords: ["title", "length", "seo", "check"], path: "/tools/page-title-checker" },
+  { id: "meta-description-checker", name: "Meta Description Checker", description: "Check meta description length", category: "seo", keywords: ["meta", "description", "length", "seo"], path: "/tools/meta-description-checker" },
+  { id: "canonical-tag-generator", name: "Canonical Tag Generator", description: "Generate canonical link tags", category: "seo", keywords: ["canonical", "tag", "seo", "duplicate"], path: "/tools/canonical-tag-generator" },
+  { id: "hreflang-generator", name: "Hreflang Generator", description: "Generate hreflang tags for international SEO", category: "seo", keywords: ["hreflang", "international", "seo", "language"], path: "/tools/hreflang-generator" },
+  { id: "htaccess-redirect", name: "HTAccess Redirect Generator", description: "Generate .htaccess redirect rules", category: "seo", keywords: ["htaccess", "redirect", "301", "seo"], path: "/tools/htaccess-redirect" },
+  { id: "anchor-text-analyzer", name: "Anchor Text Analyzer", description: "Analyze anchor text distribution", category: "seo", keywords: ["anchor", "text", "links", "seo"], path: "/tools/anchor-text-analyzer" },
+  { id: "serp-preview", name: "SERP Preview Tool", description: "Preview how pages appear in search results", category: "seo", keywords: ["serp", "preview", "google", "search"], path: "/tools/serp-preview" },
+  { id: "heading-checker", name: "Heading Structure Checker", description: "Check heading hierarchy (H1-H6)", category: "seo", keywords: ["heading", "h1", "structure", "seo"], path: "/tools/heading-checker" },
+  { id: "readability-checker", name: "Readability Checker", description: "Check content readability score", category: "seo", keywords: ["readability", "flesch", "score", "content"], path: "/tools/readability-checker" },
+  { id: "keyword-extractor", name: "Keyword Extractor", description: "Extract keywords from content", category: "seo", keywords: ["keyword", "extract", "content", "seo"], path: "/tools/keyword-extractor" },
+  { id: "alt-tag-checker", name: "Alt Tag Checker", description: "Check image alt tags", category: "seo", keywords: ["alt", "image", "tag", "accessibility"], path: "/tools/alt-tag-checker" },
+  { id: "backlink-checker", name: "Backlink Generator Preview", description: "Preview potential backlink HTML", category: "seo", keywords: ["backlink", "link", "html", "seo"], path: "/tools/backlink-checker" },
+  { id: "domain-age-calculator", name: "Domain Age Calculator", description: "Calculate domain registration age", category: "seo", keywords: ["domain", "age", "whois", "calculator"], path: "/tools/domain-age-calculator" },
+  { id: "google-index-checker", name: "Google Index Checker Link", description: "Quick link to check Google indexing", category: "seo", keywords: ["google", "index", "search", "check"], path: "/tools/google-index-checker" },
+  { id: "mobile-friendly-test", name: "Mobile-Friendly Test Link", description: "Link to Google Mobile-Friendly Test", category: "seo", keywords: ["mobile", "friendly", "responsive", "test"], path: "/tools/mobile-friendly-test" },
+  { id: "page-speed-link", name: "PageSpeed Insights Link", description: "Link to Google PageSpeed Insights", category: "seo", keywords: ["pagespeed", "performance", "speed", "test"], path: "/tools/page-speed-link" },
+  { id: "xml-validator", name: "XML Sitemap Validator", description: "Validate XML sitemap structure", category: "seo", keywords: ["xml", "sitemap", "validate", "seo"], path: "/tools/xml-validator" },
+  { id: "seo-content-analyzer", name: "SEO Content Analyzer", description: "Analyze content for SEO optimization", category: "seo", keywords: ["seo", "content", "analysis", "optimize"], path: "/tools/seo-content-analyzer" },
+
+  // Developer Tools
+  { id: "json-formatter", name: "JSON Formatter", description: "Format and validate JSON data", category: "developer", keywords: ["json", "format", "validate", "pretty"], path: "/tools/json-formatter" },
+  { id: "base64-encode", name: "Base64 Encoder", description: "Encode text to Base64", category: "developer", keywords: ["base64", "encode", "text", "convert"], path: "/tools/base64-encode" },
+  { id: "base64-decode", name: "Base64 Decoder", description: "Decode Base64 to text", category: "developer", keywords: ["base64", "decode", "text", "convert"], path: "/tools/base64-decode" },
+  { id: "url-encode", name: "URL Encoder", description: "Encode URLs for web use", category: "developer", keywords: ["url", "encode", "percent", "web"], path: "/tools/url-encode" },
+  { id: "url-decode", name: "URL Decoder", description: "Decode URL-encoded strings", category: "developer", keywords: ["url", "decode", "percent", "web"], path: "/tools/url-decode" },
+  { id: "html-encode", name: "HTML Entity Encoder", description: "Encode special characters to HTML entities", category: "developer", keywords: ["html", "entity", "encode", "escape"], path: "/tools/html-encode" },
+  { id: "html-decode", name: "HTML Entity Decoder", description: "Decode HTML entities to characters", category: "developer", keywords: ["html", "entity", "decode", "unescape"], path: "/tools/html-decode" },
+  { id: "css-minifier", name: "CSS Minifier", description: "Minify CSS code", category: "developer", keywords: ["css", "minify", "compress", "optimize"], path: "/tools/css-minifier" },
+  { id: "css-beautifier", name: "CSS Beautifier", description: "Format and beautify CSS code", category: "developer", keywords: ["css", "beautify", "format", "pretty"], path: "/tools/css-beautifier" },
+  { id: "js-minifier", name: "JavaScript Minifier", description: "Minify JavaScript code", category: "developer", keywords: ["javascript", "minify", "compress", "optimize"], path: "/tools/js-minifier" },
+  { id: "js-beautifier", name: "JavaScript Beautifier", description: "Format and beautify JavaScript code", category: "developer", keywords: ["javascript", "beautify", "format", "pretty"], path: "/tools/js-beautifier" },
+  { id: "html-minifier", name: "HTML Minifier", description: "Minify HTML code", category: "developer", keywords: ["html", "minify", "compress", "optimize"], path: "/tools/html-minifier" },
+  { id: "html-beautifier", name: "HTML Beautifier", description: "Format and beautify HTML code", category: "developer", keywords: ["html", "beautify", "format", "pretty"], path: "/tools/html-beautifier" },
+  { id: "sql-formatter", name: "SQL Formatter", description: "Format SQL queries", category: "developer", keywords: ["sql", "format", "query", "database"], path: "/tools/sql-formatter" },
+  { id: "xml-formatter", name: "XML Formatter", description: "Format and validate XML", category: "developer", keywords: ["xml", "format", "validate", "pretty"], path: "/tools/xml-formatter" },
+  { id: "json-to-xml", name: "JSON to XML Converter", description: "Convert JSON to XML format", category: "developer", keywords: ["json", "xml", "convert", "data"], path: "/tools/json-to-xml" },
+  { id: "xml-to-json", name: "XML to JSON Converter", description: "Convert XML to JSON format", category: "developer", keywords: ["xml", "json", "convert", "data"], path: "/tools/xml-to-json" },
+  { id: "json-to-csv", name: "JSON to CSV Converter", description: "Convert JSON to CSV format", category: "developer", keywords: ["json", "csv", "convert", "data"], path: "/tools/json-to-csv" },
+  { id: "csv-to-json", name: "CSV to JSON Converter", description: "Convert CSV to JSON format", category: "developer", keywords: ["csv", "json", "convert", "data"], path: "/tools/csv-to-json" },
+  { id: "yaml-to-json", name: "YAML to JSON Converter", description: "Convert YAML to JSON format", category: "developer", keywords: ["yaml", "json", "convert", "config"], path: "/tools/yaml-to-json" },
+  { id: "json-to-yaml", name: "JSON to YAML Converter", description: "Convert JSON to YAML format", category: "developer", keywords: ["json", "yaml", "convert", "config"], path: "/tools/json-to-yaml" },
+  { id: "markdown-to-html", name: "Markdown to HTML", description: "Convert Markdown to HTML", category: "developer", keywords: ["markdown", "html", "convert", "docs"], path: "/tools/markdown-to-html" },
+  { id: "html-to-markdown", name: "HTML to Markdown", description: "Convert HTML to Markdown", category: "developer", keywords: ["html", "markdown", "convert", "docs"], path: "/tools/html-to-markdown" },
+  { id: "regex-tester", name: "Regex Tester", description: "Test and debug regular expressions", category: "developer", keywords: ["regex", "regular", "expression", "test"], path: "/tools/regex-tester" },
+  { id: "cron-parser", name: "Cron Expression Parser", description: "Parse and explain cron expressions", category: "developer", keywords: ["cron", "schedule", "parse", "time"], path: "/tools/cron-parser" },
+  { id: "hash-generator", name: "Hash Generator", description: "Generate MD5, SHA hashes", category: "developer", keywords: ["hash", "md5", "sha", "generate"], path: "/tools/hash-generator" },
+  { id: "jwt-decoder", name: "JWT Decoder", description: "Decode JWT tokens", category: "developer", keywords: ["jwt", "token", "decode", "auth"], path: "/tools/jwt-decoder" },
+  { id: "unix-timestamp", name: "Unix Timestamp Converter", description: "Convert Unix timestamps", category: "developer", keywords: ["unix", "timestamp", "date", "convert"], path: "/tools/unix-timestamp" },
+  { id: "ip-lookup", name: "IP Address Lookup", description: "Get information about IP addresses", category: "developer", keywords: ["ip", "address", "lookup", "geolocation"], path: "/tools/ip-lookup" },
+  { id: "http-status-codes", name: "HTTP Status Codes", description: "Reference for HTTP status codes", category: "developer", keywords: ["http", "status", "codes", "reference"], path: "/tools/http-status-codes" },
+
+  // Math & Calculators
+  { id: "percentage-calculator", name: "Percentage Calculator", description: "Calculate percentages easily", category: "math", keywords: ["percentage", "percent", "calculate", "math"], path: "/tools/percentage-calculator" },
+  { id: "scientific-calculator", name: "Scientific Calculator", description: "Advanced scientific calculator", category: "math", keywords: ["calculator", "scientific", "math", "compute"], path: "/tools/scientific-calculator" },
+  { id: "age-calculator", name: "Age Calculator", description: "Calculate age from birth date", category: "math", keywords: ["age", "birthday", "calculate", "date"], path: "/tools/age-calculator" },
+  { id: "bmi-calculator", name: "BMI Calculator", description: "Calculate Body Mass Index", category: "math", keywords: ["bmi", "body", "mass", "health"], path: "/tools/bmi-calculator" },
+  { id: "loan-calculator", name: "Loan Calculator", description: "Calculate loan payments and interest", category: "math", keywords: ["loan", "interest", "payment", "finance"], path: "/tools/loan-calculator" },
+  { id: "tip-calculator", name: "Tip Calculator", description: "Calculate tips and split bills", category: "math", keywords: ["tip", "bill", "split", "restaurant"], path: "/tools/tip-calculator" },
+  { id: "discount-calculator", name: "Discount Calculator", description: "Calculate discounts and sale prices", category: "math", keywords: ["discount", "sale", "price", "savings"], path: "/tools/discount-calculator" },
+  { id: "gpa-calculator", name: "GPA Calculator", description: "Calculate Grade Point Average", category: "math", keywords: ["gpa", "grade", "school", "calculate"], path: "/tools/gpa-calculator" },
+  { id: "compound-interest", name: "Compound Interest Calculator", description: "Calculate compound interest", category: "math", keywords: ["compound", "interest", "investment", "finance"], path: "/tools/compound-interest" },
+  { id: "fraction-calculator", name: "Fraction Calculator", description: "Add, subtract, multiply fractions", category: "math", keywords: ["fraction", "math", "calculate", "divide"], path: "/tools/fraction-calculator" },
+  { id: "ratio-calculator", name: "Ratio Calculator", description: "Calculate and simplify ratios", category: "math", keywords: ["ratio", "proportion", "calculate", "math"], path: "/tools/ratio-calculator" },
+  { id: "number-base-converter", name: "Number Base Converter", description: "Convert between number bases", category: "math", keywords: ["base", "binary", "hex", "convert"], path: "/tools/number-base-converter" },
+  { id: "roman-numeral", name: "Roman Numeral Converter", description: "Convert to/from Roman numerals", category: "math", keywords: ["roman", "numeral", "convert", "number"], path: "/tools/roman-numeral" },
+  { id: "factorial-calculator", name: "Factorial Calculator", description: "Calculate factorial of numbers", category: "math", keywords: ["factorial", "math", "calculate", "number"], path: "/tools/factorial-calculator" },
+  { id: "prime-checker", name: "Prime Number Checker", description: "Check if a number is prime", category: "math", keywords: ["prime", "number", "check", "math"], path: "/tools/prime-checker" },
+  { id: "lcm-calculator", name: "LCM Calculator", description: "Calculate Least Common Multiple", category: "math", keywords: ["lcm", "multiple", "calculate", "math"], path: "/tools/lcm-calculator" },
+  { id: "gcd-calculator", name: "GCD Calculator", description: "Calculate Greatest Common Divisor", category: "math", keywords: ["gcd", "divisor", "calculate", "math"], path: "/tools/gcd-calculator" },
+  { id: "average-calculator", name: "Average Calculator", description: "Calculate mean, median, mode", category: "math", keywords: ["average", "mean", "median", "mode"], path: "/tools/average-calculator" },
+  { id: "random-number", name: "Random Number Generator", description: "Generate random numbers", category: "math", keywords: ["random", "number", "generate", "math"], path: "/tools/random-number" },
+  { id: "square-root", name: "Square Root Calculator", description: "Calculate square roots", category: "math", keywords: ["square", "root", "calculate", "math"], path: "/tools/square-root" },
+  { id: "power-calculator", name: "Power Calculator", description: "Calculate powers and exponents", category: "math", keywords: ["power", "exponent", "calculate", "math"], path: "/tools/power-calculator" },
+  { id: "log-calculator", name: "Logarithm Calculator", description: "Calculate logarithms", category: "math", keywords: ["logarithm", "log", "calculate", "math"], path: "/tools/log-calculator" },
+  { id: "pythagorean", name: "Pythagorean Theorem Calculator", description: "Calculate using Pythagorean theorem", category: "math", keywords: ["pythagorean", "triangle", "calculate", "geometry"], path: "/tools/pythagorean" },
+  { id: "circle-calculator", name: "Circle Calculator", description: "Calculate circle area, circumference", category: "math", keywords: ["circle", "area", "circumference", "geometry"], path: "/tools/circle-calculator" },
+  { id: "triangle-calculator", name: "Triangle Calculator", description: "Calculate triangle properties", category: "math", keywords: ["triangle", "area", "calculate", "geometry"], path: "/tools/triangle-calculator" },
+
+  // Social Media Tools
+  { id: "hashtag-generator", name: "Hashtag Generator", description: "Generate relevant hashtags for posts", category: "social", keywords: ["hashtag", "instagram", "twitter", "social"], path: "/tools/hashtag-generator" },
+  { id: "twitter-counter", name: "Twitter Character Counter", description: "Count characters for tweets", category: "social", keywords: ["twitter", "character", "count", "tweet"], path: "/tools/twitter-counter" },
+  { id: "instagram-fonts", name: "Instagram Fonts Generator", description: "Generate fancy fonts for Instagram", category: "social", keywords: ["instagram", "fonts", "fancy", "bio"], path: "/tools/instagram-fonts" },
+  { id: "youtube-thumbnail", name: "YouTube Thumbnail Downloader", description: "Download YouTube thumbnails", category: "social", keywords: ["youtube", "thumbnail", "download", "video"], path: "/tools/youtube-thumbnail" },
+  { id: "social-share-links", name: "Social Share Link Generator", description: "Generate social sharing links", category: "social", keywords: ["share", "social", "links", "facebook"], path: "/tools/social-share-links" },
+  { id: "emoji-picker", name: "Emoji Picker", description: "Search and copy emojis", category: "social", keywords: ["emoji", "emoticon", "pick", "copy"], path: "/tools/emoji-picker" },
+  { id: "discord-timestamp", name: "Discord Timestamp Generator", description: "Generate Discord timestamps", category: "social", keywords: ["discord", "timestamp", "time", "format"], path: "/tools/discord-timestamp" },
+  { id: "linkedin-post-formatter", name: "LinkedIn Post Formatter", description: "Format posts for LinkedIn", category: "social", keywords: ["linkedin", "post", "format", "professional"], path: "/tools/linkedin-post-formatter" },
+  { id: "facebook-debugger-link", name: "Facebook Debugger Link", description: "Link to Facebook Sharing Debugger", category: "social", keywords: ["facebook", "debug", "share", "og"], path: "/tools/facebook-debugger-link" },
+  { id: "twitter-intent", name: "Twitter Intent Generator", description: "Generate Twitter intent URLs", category: "social", keywords: ["twitter", "intent", "tweet", "share"], path: "/tools/twitter-intent" },
+  { id: "reddit-post-formatter", name: "Reddit Post Formatter", description: "Format posts for Reddit", category: "social", keywords: ["reddit", "post", "format", "markdown"], path: "/tools/reddit-post-formatter" },
+  { id: "tiktok-caption", name: "TikTok Caption Generator", description: "Generate captions for TikTok", category: "social", keywords: ["tiktok", "caption", "video", "social"], path: "/tools/tiktok-caption" },
+  { id: "bio-generator", name: "Social Media Bio Generator", description: "Generate bios for social profiles", category: "social", keywords: ["bio", "profile", "social", "generate"], path: "/tools/bio-generator" },
+  { id: "social-image-sizes", name: "Social Image Size Guide", description: "Reference for social media image sizes", category: "social", keywords: ["image", "size", "dimensions", "social"], path: "/tools/social-image-sizes" },
+  { id: "post-scheduler", name: "Best Post Time Calculator", description: "Find best times to post", category: "social", keywords: ["post", "time", "schedule", "engagement"], path: "/tools/post-scheduler" },
+  { id: "engagement-rate", name: "Engagement Rate Calculator", description: "Calculate social media engagement rate", category: "social", keywords: ["engagement", "rate", "calculate", "social"], path: "/tools/engagement-rate" },
+  { id: "follower-growth", name: "Follower Growth Calculator", description: "Calculate follower growth rate", category: "social", keywords: ["follower", "growth", "rate", "social"], path: "/tools/follower-growth" },
+  { id: "username-generator", name: "Username Generator", description: "Generate unique usernames", category: "social", keywords: ["username", "generate", "unique", "handle"], path: "/tools/username-generator" },
+  { id: "caption-case", name: "Caption Case Converter", description: "Convert text to caption case", category: "social", keywords: ["caption", "case", "convert", "text"], path: "/tools/caption-case" },
+  { id: "thread-formatter", name: "Twitter Thread Formatter", description: "Format long posts into threads", category: "social", keywords: ["thread", "twitter", "format", "split"], path: "/tools/thread-formatter" },
+
+  // Unit Converters
+  { id: "temperature-converter", name: "Temperature Converter", description: "Convert between Celsius, Fahrenheit, Kelvin", category: "converters", keywords: ["temperature", "celsius", "fahrenheit", "kelvin"], path: "/tools/temperature-converter" },
+  { id: "length-converter", name: "Length Converter", description: "Convert between length units", category: "converters", keywords: ["length", "meters", "feet", "inches"], path: "/tools/length-converter" },
+  { id: "weight-converter", name: "Weight Converter", description: "Convert between weight units", category: "converters", keywords: ["weight", "kg", "pounds", "ounces"], path: "/tools/weight-converter" },
+  { id: "volume-converter", name: "Volume Converter", description: "Convert between volume units", category: "converters", keywords: ["volume", "liters", "gallons", "cups"], path: "/tools/volume-converter" },
+  { id: "area-converter", name: "Area Converter", description: "Convert between area units", category: "converters", keywords: ["area", "square", "meters", "feet"], path: "/tools/area-converter" },
+  { id: "speed-converter", name: "Speed Converter", description: "Convert between speed units", category: "converters", keywords: ["speed", "mph", "kmh", "velocity"], path: "/tools/speed-converter" },
+  { id: "time-converter", name: "Time Converter", description: "Convert between time units", category: "converters", keywords: ["time", "hours", "minutes", "seconds"], path: "/tools/time-converter" },
+  { id: "data-storage", name: "Data Storage Converter", description: "Convert between bytes, KB, MB, GB", category: "converters", keywords: ["data", "bytes", "gigabytes", "storage"], path: "/tools/data-storage" },
+  { id: "pressure-converter", name: "Pressure Converter", description: "Convert between pressure units", category: "converters", keywords: ["pressure", "psi", "bar", "pascal"], path: "/tools/pressure-converter" },
+  { id: "energy-converter", name: "Energy Converter", description: "Convert between energy units", category: "converters", keywords: ["energy", "joules", "calories", "watts"], path: "/tools/energy-converter" },
+  { id: "angle-converter", name: "Angle Converter", description: "Convert between angle units", category: "converters", keywords: ["angle", "degrees", "radians", "gradian"], path: "/tools/angle-converter" },
+  { id: "fuel-economy", name: "Fuel Economy Converter", description: "Convert MPG to L/100km", category: "converters", keywords: ["fuel", "mpg", "economy", "mileage"], path: "/tools/fuel-economy" },
+  { id: "timezone-converter", name: "Timezone Converter", description: "Convert times between timezones", category: "converters", keywords: ["timezone", "time", "convert", "utc"], path: "/tools/timezone-converter" },
+  { id: "currency-converter", name: "Currency Converter", description: "Convert between currencies", category: "converters", keywords: ["currency", "money", "exchange", "rate"], path: "/tools/currency-converter" },
+  { id: "cooking-converter", name: "Cooking Units Converter", description: "Convert cooking measurements", category: "converters", keywords: ["cooking", "cups", "tablespoon", "recipe"], path: "/tools/cooking-converter" },
+  { id: "shoe-size", name: "Shoe Size Converter", description: "Convert shoe sizes between regions", category: "converters", keywords: ["shoe", "size", "us", "eu"], path: "/tools/shoe-size" },
+  { id: "clothing-size", name: "Clothing Size Converter", description: "Convert clothing sizes between regions", category: "converters", keywords: ["clothing", "size", "us", "eu"], path: "/tools/clothing-size" },
+  { id: "paper-size", name: "Paper Size Converter", description: "Convert paper sizes A4, Letter, etc", category: "converters", keywords: ["paper", "size", "a4", "letter"], path: "/tools/paper-size" },
+  { id: "resolution-converter", name: "Screen Resolution Converter", description: "Calculate screen resolutions and PPI", category: "converters", keywords: ["resolution", "ppi", "screen", "pixels"], path: "/tools/resolution-converter" },
+  { id: "aspect-ratio-calc", name: "Aspect Ratio Calculator", description: "Calculate aspect ratios", category: "converters", keywords: ["aspect", "ratio", "video", "image"], path: "/tools/aspect-ratio-calc" },
+  { id: "frequency-converter", name: "Frequency Converter", description: "Convert between frequency units", category: "converters", keywords: ["frequency", "hertz", "hz", "mhz"], path: "/tools/frequency-converter" },
+  { id: "power-converter", name: "Power Converter", description: "Convert between power units", category: "converters", keywords: ["power", "watts", "horsepower", "kw"], path: "/tools/power-converter" },
+  { id: "force-converter", name: "Force Converter", description: "Convert between force units", category: "converters", keywords: ["force", "newton", "pound", "dyne"], path: "/tools/force-converter" },
+  { id: "density-converter", name: "Density Converter", description: "Convert between density units", category: "converters", keywords: ["density", "kg/m3", "lb/ft3", "convert"], path: "/tools/density-converter" },
+  { id: "torque-converter", name: "Torque Converter", description: "Convert between torque units", category: "converters", keywords: ["torque", "nm", "lb-ft", "convert"], path: "/tools/torque-converter" },
+  { id: "number-words", name: "Number to Words Converter", description: "Convert numbers to words", category: "converters", keywords: ["number", "words", "convert", "spell"], path: "/tools/number-words" },
+  { id: "words-number", name: "Words to Number Converter", description: "Convert words to numbers", category: "converters", keywords: ["words", "number", "convert", "parse"], path: "/tools/words-number" },
+  { id: "date-converter", name: "Date Format Converter", description: "Convert between date formats", category: "converters", keywords: ["date", "format", "convert", "time"], path: "/tools/date-converter" },
+  { id: "color-converter", name: "Color Code Converter", description: "Convert between color formats", category: "converters", keywords: ["color", "hex", "rgb", "hsl"], path: "/tools/color-converter" },
+  { id: "text-to-speech", name: "Text to Speech Link", description: "Convert text to speech", category: "converters", keywords: ["text", "speech", "audio", "tts"], path: "/tools/text-to-speech" },
+
+  // Generators
+  { id: "password-generator", name: "Password Generator", description: "Generate secure passwords", category: "generators", keywords: ["password", "generate", "secure", "random"], path: "/tools/password-generator" },
+  { id: "qr-generator", name: "QR Code Generator", description: "Generate QR codes for any content", category: "generators", keywords: ["qr", "code", "generate", "scan"], path: "/tools/qr-generator" },
+  { id: "uuid-generator", name: "UUID Generator", description: "Generate unique UUIDs", category: "generators", keywords: ["uuid", "guid", "unique", "id"], path: "/tools/uuid-generator" },
+  { id: "barcode-generator", name: "Barcode Generator", description: "Generate barcodes", category: "generators", keywords: ["barcode", "generate", "product", "scan"], path: "/tools/barcode-generator" },
+  { id: "credit-card-generator", name: "Test Credit Card Generator", description: "Generate test credit card numbers", category: "generators", keywords: ["credit", "card", "test", "fake"], path: "/tools/credit-card-generator" },
+  { id: "fake-name", name: "Fake Name Generator", description: "Generate fake names for testing", category: "generators", keywords: ["fake", "name", "test", "random"], path: "/tools/fake-name" },
+  { id: "fake-address", name: "Fake Address Generator", description: "Generate fake addresses for testing", category: "generators", keywords: ["fake", "address", "test", "random"], path: "/tools/fake-address" },
+  { id: "fake-email", name: "Fake Email Generator", description: "Generate fake email addresses", category: "generators", keywords: ["fake", "email", "test", "random"], path: "/tools/fake-email" },
+  { id: "fake-phone", name: "Fake Phone Generator", description: "Generate fake phone numbers", category: "generators", keywords: ["fake", "phone", "test", "random"], path: "/tools/fake-phone" },
+  { id: "slug-generator", name: "URL Slug Generator", description: "Generate URL-friendly slugs", category: "generators", keywords: ["slug", "url", "generate", "seo"], path: "/tools/slug-generator" },
+  { id: "api-key-generator", name: "API Key Generator", description: "Generate random API keys", category: "generators", keywords: ["api", "key", "generate", "token"], path: "/tools/api-key-generator" },
+  { id: "license-key", name: "License Key Generator", description: "Generate software license keys", category: "generators", keywords: ["license", "key", "software", "generate"], path: "/tools/license-key" },
+  { id: "placeholder-text", name: "Placeholder Text Generator", description: "Generate various placeholder texts", category: "generators", keywords: ["placeholder", "text", "lorem", "hipster"], path: "/tools/placeholder-text" },
+  { id: "random-string", name: "Random String Generator", description: "Generate random strings", category: "generators", keywords: ["random", "string", "generate", "characters"], path: "/tools/random-string" },
+  { id: "htpasswd-generator", name: "HTPasswd Generator", description: "Generate .htpasswd entries", category: "generators", keywords: ["htpasswd", "password", "apache", "auth"], path: "/tools/htpasswd-generator" },
+  { id: "ssh-key", name: "SSH Key Generator Link", description: "Link to SSH key generation guide", category: "generators", keywords: ["ssh", "key", "generate", "git"], path: "/tools/ssh-key" },
+  { id: "ssl-csr", name: "SSL CSR Generator Link", description: "Link to CSR generation guide", category: "generators", keywords: ["ssl", "csr", "certificate", "https"], path: "/tools/ssl-csr" },
+  { id: "random-word", name: "Random Word Generator", description: "Generate random words", category: "generators", keywords: ["random", "word", "generate", "text"], path: "/tools/random-word" },
+  { id: "random-sentence", name: "Random Sentence Generator", description: "Generate random sentences", category: "generators", keywords: ["random", "sentence", "generate", "text"], path: "/tools/random-sentence" },
+  { id: "random-paragraph", name: "Random Paragraph Generator", description: "Generate random paragraphs", category: "generators", keywords: ["random", "paragraph", "generate", "text"], path: "/tools/random-paragraph" },
+  { id: "random-color", name: "Random Color Generator", description: "Generate random colors", category: "generators", keywords: ["random", "color", "generate", "palette"], path: "/tools/random-color" },
+  { id: "random-date", name: "Random Date Generator", description: "Generate random dates", category: "generators", keywords: ["random", "date", "generate", "time"], path: "/tools/random-date" },
+  { id: "random-time", name: "Random Time Generator", description: "Generate random times", category: "generators", keywords: ["random", "time", "generate", "clock"], path: "/tools/random-time" },
+  { id: "random-emoji", name: "Random Emoji Generator", description: "Generate random emojis", category: "generators", keywords: ["random", "emoji", "generate", "fun"], path: "/tools/random-emoji" },
+  { id: "dice-roller", name: "Dice Roller", description: "Roll virtual dice", category: "generators", keywords: ["dice", "roll", "random", "game"], path: "/tools/dice-roller" },
+];
+
+export const getToolsByCategory = (categoryId: string): Tool[] => {
+  return tools.filter(tool => tool.category === categoryId);
+};
+
+export const searchTools = (query: string): Tool[] => {
+  const lowerQuery = query.toLowerCase();
+  return tools.filter(tool => 
+    tool.name.toLowerCase().includes(lowerQuery) ||
+    tool.description.toLowerCase().includes(lowerQuery) ||
+    tool.keywords.some(keyword => keyword.includes(lowerQuery))
+  );
+};
+
+export const getCategoryById = (id: string): Category | undefined => {
+  return categories.find(cat => cat.id === id);
+};
+
+export const getToolById = (id: string): Tool | undefined => {
+  return tools.find(tool => tool.id === id);
+};
