@@ -4,7 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Category from "./pages/Category";
@@ -31,6 +30,12 @@ import TextRepeat from "./pages/tools/TextRepeat";
 import WordFrequency from "./pages/tools/WordFrequency";
 import ExtractEmails from "./pages/tools/ExtractEmails";
 import ExtractUrls from "./pages/tools/ExtractUrls";
+import CharacterCounter from "./pages/tools/CharacterCounter";
+import TextDiff from "./pages/tools/TextDiff";
+import PigLatin from "./pages/tools/PigLatin";
+import FancyText from "./pages/tools/FancyText";
+import InvisibleText from "./pages/tools/InvisibleText";
+import TextStats from "./pages/tools/TextStats";
 
 // Developer Tools
 import JsonFormatter from "./pages/tools/JsonFormatter";
@@ -51,11 +56,28 @@ import JsonToCsv from "./pages/tools/JsonToCsv";
 import CsvToJson from "./pages/tools/CsvToJson";
 import MarkdownToHtml from "./pages/tools/MarkdownToHtml";
 import CronParser from "./pages/tools/CronParser";
+import CssBeautifier from "./pages/tools/CssBeautifier";
+import JsBeautifier from "./pages/tools/JsBeautifier";
+import HtmlMinifier from "./pages/tools/HtmlMinifier";
+import HtmlBeautifier from "./pages/tools/HtmlBeautifier";
+import XmlToJson from "./pages/tools/XmlToJson";
+import HtmlToMarkdown from "./pages/tools/HtmlToMarkdown";
+import SqlFormatter from "./pages/tools/SqlFormatter";
+import StringEscape from "./pages/tools/StringEscape";
+import UrlParser from "./pages/tools/UrlParser";
+import JsonValidator from "./pages/tools/JsonValidator";
 
 // Image Tools
 import ColorPicker from "./pages/tools/ColorPicker";
 import GradientGenerator from "./pages/tools/GradientGenerator";
 import ColorPalette from "./pages/tools/ColorPalette";
+import ImageToBase64 from "./pages/tools/ImageToBase64";
+import ColorContrast from "./pages/tools/ColorContrast";
+import HexToRgb from "./pages/tools/HexToRgb";
+import RgbToHex from "./pages/tools/RgbToHex";
+import HslConverter from "./pages/tools/HslConverter";
+import PlaceholderImage from "./pages/tools/PlaceholderImage";
+import ColorShades from "./pages/tools/ColorShades";
 
 // Generators
 import PasswordGenerator from "./pages/tools/PasswordGenerator";
@@ -78,6 +100,11 @@ import WeightConverter from "./pages/tools/WeightConverter";
 import VolumeConverter from "./pages/tools/VolumeConverter";
 import SpeedConverter from "./pages/tools/SpeedConverter";
 import DataStorageConverter from "./pages/tools/DataStorageConverter";
+import AreaConverter from "./pages/tools/AreaConverter";
+import TimeConverter from "./pages/tools/TimeConverter";
+import PressureConverter from "./pages/tools/PressureConverter";
+import EnergyConverter from "./pages/tools/EnergyConverter";
+import AngleConverter from "./pages/tools/AngleConverter";
 
 // Math Tools
 import PercentageCalculator from "./pages/tools/PercentageCalculator";
@@ -87,6 +114,11 @@ import TipCalculator from "./pages/tools/TipCalculator";
 import DiscountCalculator from "./pages/tools/DiscountCalculator";
 import RandomNumber from "./pages/tools/RandomNumber";
 import NumberBaseConverter from "./pages/tools/NumberBaseConverter";
+import LoanCalculator from "./pages/tools/LoanCalculator";
+import CompoundInterest from "./pages/tools/CompoundInterest";
+import SalaryCalculator from "./pages/tools/SalaryCalculator";
+import GpaCalculator from "./pages/tools/GpaCalculator";
+import ScientificCalculator from "./pages/tools/ScientificCalculator";
 
 // Social Media Tools
 import HashtagGenerator from "./pages/tools/HashtagGenerator";
@@ -127,6 +159,12 @@ const App = () => (
             <Route path="/tools/word-frequency" element={<WordFrequency />} />
             <Route path="/tools/extract-emails" element={<ExtractEmails />} />
             <Route path="/tools/extract-urls" element={<ExtractUrls />} />
+            <Route path="/tools/character-counter" element={<CharacterCounter />} />
+            <Route path="/tools/text-diff" element={<TextDiff />} />
+            <Route path="/tools/pig-latin" element={<PigLatin />} />
+            <Route path="/tools/fancy-text" element={<FancyText />} />
+            <Route path="/tools/invisible-text" element={<InvisibleText />} />
+            <Route path="/tools/text-stats" element={<TextStats />} />
             
             {/* Developer Tools */}
             <Route path="/tools/json-formatter" element={<JsonFormatter />} />
@@ -147,11 +185,28 @@ const App = () => (
             <Route path="/tools/csv-to-json" element={<CsvToJson />} />
             <Route path="/tools/markdown-to-html" element={<MarkdownToHtml />} />
             <Route path="/tools/cron-parser" element={<CronParser />} />
+            <Route path="/tools/css-beautifier" element={<CssBeautifier />} />
+            <Route path="/tools/js-beautifier" element={<JsBeautifier />} />
+            <Route path="/tools/html-minifier" element={<HtmlMinifier />} />
+            <Route path="/tools/html-beautifier" element={<HtmlBeautifier />} />
+            <Route path="/tools/xml-to-json" element={<XmlToJson />} />
+            <Route path="/tools/html-to-markdown" element={<HtmlToMarkdown />} />
+            <Route path="/tools/sql-formatter" element={<SqlFormatter />} />
+            <Route path="/tools/string-escape" element={<StringEscape />} />
+            <Route path="/tools/url-parser" element={<UrlParser />} />
+            <Route path="/tools/json-validator" element={<JsonValidator />} />
             
             {/* Image Tools */}
             <Route path="/tools/color-picker" element={<ColorPicker />} />
             <Route path="/tools/gradient-generator" element={<GradientGenerator />} />
             <Route path="/tools/color-palette" element={<ColorPalette />} />
+            <Route path="/tools/image-to-base64" element={<ImageToBase64 />} />
+            <Route path="/tools/color-contrast" element={<ColorContrast />} />
+            <Route path="/tools/hex-to-rgb" element={<HexToRgb />} />
+            <Route path="/tools/rgb-to-hex" element={<RgbToHex />} />
+            <Route path="/tools/hsl-converter" element={<HslConverter />} />
+            <Route path="/tools/placeholder-image" element={<PlaceholderImage />} />
+            <Route path="/tools/color-shades" element={<ColorShades />} />
             
             {/* Generators */}
             <Route path="/tools/password-generator" element={<PasswordGenerator />} />
@@ -174,6 +229,11 @@ const App = () => (
             <Route path="/tools/volume-converter" element={<VolumeConverter />} />
             <Route path="/tools/speed-converter" element={<SpeedConverter />} />
             <Route path="/tools/data-storage" element={<DataStorageConverter />} />
+            <Route path="/tools/area-converter" element={<AreaConverter />} />
+            <Route path="/tools/time-converter" element={<TimeConverter />} />
+            <Route path="/tools/pressure-converter" element={<PressureConverter />} />
+            <Route path="/tools/energy-converter" element={<EnergyConverter />} />
+            <Route path="/tools/angle-converter" element={<AngleConverter />} />
             
             {/* Math Tools */}
             <Route path="/tools/percentage-calculator" element={<PercentageCalculator />} />
@@ -183,6 +243,11 @@ const App = () => (
             <Route path="/tools/discount-calculator" element={<DiscountCalculator />} />
             <Route path="/tools/random-number" element={<RandomNumber />} />
             <Route path="/tools/number-base-converter" element={<NumberBaseConverter />} />
+            <Route path="/tools/loan-calculator" element={<LoanCalculator />} />
+            <Route path="/tools/compound-interest" element={<CompoundInterest />} />
+            <Route path="/tools/salary-calculator" element={<SalaryCalculator />} />
+            <Route path="/tools/gpa-calculator" element={<GpaCalculator />} />
+            <Route path="/tools/scientific-calculator" element={<ScientificCalculator />} />
             
             {/* Social Media Tools */}
             <Route path="/tools/hashtag-generator" element={<HashtagGenerator />} />

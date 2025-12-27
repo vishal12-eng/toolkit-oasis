@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import ToolLayout from "@/components/tools/ToolLayout";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { Copy, Sparkles } from "lucide-react";
+
+const CssBeautifier = () => {
+  const [input, setInput] = useState("");
+  const [output, setOutput] = useState("");
+
+  const beautifyCss = () => {
+    try {
+      let css = input;
+      
+      // Add newlines after { and ;
+      css = css.replace(/\{/g, " {\n  ");
+      css = css.replace(/;/g, ";\n  ");
+      css = css.replace(/\}/g, "\n}\n");
+      
+      // Clean up extra whitespace
+      css = css.replace(/\n\s+\n/g, "\n");
+      css = css.replace(/\{\s+\n\s+\}/g, "{ }");
+      
+      // Fix selector spacing
+      css = css.replace(/\}\s*([^\s])/g, "}\n\n$1");
+      
+      setOutput(css.trim());
+      toast.success("CSS beautified!");
+    } catch {
+      toast.error("Invalid CSS");
+    }
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(output);
+    toast.success("Copied to clipboard!");
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>CSS Beautifier - Format CSS Code Online | ToolBox Pro</title>
+        <meta name="description" content="Format and beautify CSS code instantly. Free online CSS beautifier tool." />
+      </Helmet>
+      <ToolLayout
+        title="CSS Beautifier"
+        description="Format and beautify CSS code"
+        category="Developer Tools"
+        categoryPath="/category/developer"
+        keywords={["css", "beautify", "format", "pretty"]}
+      >
+        <div className="space-y-6">
+          <div>
+            <Label htmlFor="input" className="mb-2 block">Minified CSS</Label>
+            <Textarea
+              id="input"
+              placeholder="Paste your minified CSS here..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              rows={8}
+              className="font-mono text-sm"
+            />
+          </div>
+
+          <Button onClick={beautifyCss} className="w-full">
+            <Sparkles className="w-4 h-4 mr-2" />
+            Beautify CSS
+          </Button>
+
+          {output && (
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <Label>Beautified CSS</Label>
+                <Button variant="ghost" size="sm" onClick={handleCopy}>
+                  <Copy className="w-4 h-4 mr-2" />
+                  Copy
+                </Button>
+              </div>
+              <Textarea
+                value={output}
+                readOnly
+                rows={12}
+                className="font-mono text-sm bg-secondary"
+              />
+            </div>
+          )}
+        </div>
+      </ToolLayout>
+    </>
+  );
+};
+
+export default CssBeautifier;
