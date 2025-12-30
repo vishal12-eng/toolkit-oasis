@@ -86,12 +86,28 @@ import UUIDGenerator from "./pages/tools/UUIDGenerator";
 import DiceRoller from "./pages/tools/DiceRoller";
 import FakeName from "./pages/tools/FakeName";
 import RandomColor from "./pages/tools/RandomColor";
+import RandomString from "./pages/tools/RandomString";
+import RandomWord from "./pages/tools/RandomWord";
+import RandomDate from "./pages/tools/RandomDate";
 
 // SEO Tools
 import MetaTagGenerator from "./pages/tools/MetaTagGenerator";
 import RobotsTxtGenerator from "./pages/tools/RobotsTxtGenerator";
 import KeywordDensity from "./pages/tools/KeywordDensity";
 import OpenGraphGenerator from "./pages/tools/OpenGraphGenerator";
+import SitemapGenerator from "./pages/tools/SitemapGenerator";
+import TwitterCardGenerator from "./pages/tools/TwitterCardGenerator";
+import SchemaGenerator from "./pages/tools/SchemaGenerator";
+import PageTitleChecker from "./pages/tools/PageTitleChecker";
+import MetaDescriptionChecker from "./pages/tools/MetaDescriptionChecker";
+import CanonicalTagGenerator from "./pages/tools/CanonicalTagGenerator";
+import HreflangGenerator from "./pages/tools/HreflangGenerator";
+import HtaccessRedirect from "./pages/tools/HtaccessRedirect";
+import SerpPreview from "./pages/tools/SerpPreview";
+import HeadingChecker from "./pages/tools/HeadingChecker";
+import ReadabilityChecker from "./pages/tools/ReadabilityChecker";
+import AltTagChecker from "./pages/tools/AltTagChecker";
+import DomainAgeCalculator from "./pages/tools/DomainAgeCalculator";
 
 // Converters
 import TemperatureConverter from "./pages/tools/TemperatureConverter";
@@ -105,6 +121,16 @@ import TimeConverter from "./pages/tools/TimeConverter";
 import PressureConverter from "./pages/tools/PressureConverter";
 import EnergyConverter from "./pages/tools/EnergyConverter";
 import AngleConverter from "./pages/tools/AngleConverter";
+import FrequencyConverter from "./pages/tools/FrequencyConverter";
+import FuelEconomyConverter from "./pages/tools/FuelEconomyConverter";
+import PowerConverter from "./pages/tools/PowerConverter";
+import ForceConverter from "./pages/tools/ForceConverter";
+import DensityConverter from "./pages/tools/DensityConverter";
+import TorqueConverter from "./pages/tools/TorqueConverter";
+import NumberToWords from "./pages/tools/NumberToWords";
+import RomanNumeral from "./pages/tools/RomanNumeral";
+import TimezoneConverter from "./pages/tools/TimezoneConverter";
+import ColorConverter from "./pages/tools/ColorConverter";
 
 // Math Tools
 import PercentageCalculator from "./pages/tools/PercentageCalculator";
@@ -119,10 +145,36 @@ import CompoundInterest from "./pages/tools/CompoundInterest";
 import SalaryCalculator from "./pages/tools/SalaryCalculator";
 import GpaCalculator from "./pages/tools/GpaCalculator";
 import ScientificCalculator from "./pages/tools/ScientificCalculator";
+import FractionCalculator from "./pages/tools/FractionCalculator";
+import RatioCalculator from "./pages/tools/RatioCalculator";
+import FactorialCalculator from "./pages/tools/FactorialCalculator";
+import PrimeChecker from "./pages/tools/PrimeChecker";
+import LcmCalculator from "./pages/tools/LcmCalculator";
+import GcdCalculator from "./pages/tools/GcdCalculator";
+import AverageCalculator from "./pages/tools/AverageCalculator";
+import SquareRootCalculator from "./pages/tools/SquareRootCalculator";
+import PythagoreanCalculator from "./pages/tools/PythagoreanCalculator";
+import CircleCalculator from "./pages/tools/CircleCalculator";
+import TriangleCalculator from "./pages/tools/TriangleCalculator";
 
 // Social Media Tools
 import HashtagGenerator from "./pages/tools/HashtagGenerator";
 import EmojiPicker from "./pages/tools/EmojiPicker";
+import CaptionCase from "./pages/tools/CaptionCase";
+import ThreadFormatter from "./pages/tools/ThreadFormatter";
+import TwitterCounter from "./pages/tools/TwitterCounter";
+import InstagramFonts from "./pages/tools/InstagramFonts";
+import SocialShareLinks from "./pages/tools/SocialShareLinks";
+import DiscordTimestamp from "./pages/tools/DiscordTimestamp";
+import LinkedInPostFormatter from "./pages/tools/LinkedInPostFormatter";
+import TwitterIntent from "./pages/tools/TwitterIntent";
+import RedditPostFormatter from "./pages/tools/RedditPostFormatter";
+import TikTokCaption from "./pages/tools/TikTokCaption";
+import BioGenerator from "./pages/tools/BioGenerator";
+import SocialImageSizes from "./pages/tools/SocialImageSizes";
+import EngagementRate from "./pages/tools/EngagementRate";
+import UsernameGenerator from "./pages/tools/UsernameGenerator";
+import YouTubeThumbnail from "./pages/tools/YouTubeThumbnail";
 
 const queryClient = new QueryClient();
 
@@ -215,12 +267,28 @@ const App = () => (
             <Route path="/tools/dice-roller" element={<DiceRoller />} />
             <Route path="/tools/fake-name" element={<FakeName />} />
             <Route path="/tools/random-color" element={<RandomColor />} />
+            <Route path="/tools/random-string" element={<RandomString />} />
+            <Route path="/tools/random-word" element={<RandomWord />} />
+            <Route path="/tools/random-date" element={<RandomDate />} />
             
             {/* SEO Tools */}
             <Route path="/tools/meta-tag-generator" element={<MetaTagGenerator />} />
             <Route path="/tools/robots-txt-generator" element={<RobotsTxtGenerator />} />
             <Route path="/tools/keyword-density" element={<KeywordDensity />} />
             <Route path="/tools/open-graph-generator" element={<OpenGraphGenerator />} />
+            <Route path="/tools/sitemap-generator" element={<SitemapGenerator />} />
+            <Route path="/tools/twitter-card-generator" element={<TwitterCardGenerator />} />
+            <Route path="/tools/schema-generator" element={<SchemaGenerator />} />
+            <Route path="/tools/page-title-checker" element={<PageTitleChecker />} />
+            <Route path="/tools/meta-description-checker" element={<MetaDescriptionChecker />} />
+            <Route path="/tools/canonical-tag-generator" element={<CanonicalTagGenerator />} />
+            <Route path="/tools/hreflang-generator" element={<HreflangGenerator />} />
+            <Route path="/tools/htaccess-redirect" element={<HtaccessRedirect />} />
+            <Route path="/tools/serp-preview" element={<SerpPreview />} />
+            <Route path="/tools/heading-checker" element={<HeadingChecker />} />
+            <Route path="/tools/readability-checker" element={<ReadabilityChecker />} />
+            <Route path="/tools/alt-tag-checker" element={<AltTagChecker />} />
+            <Route path="/tools/domain-age-calculator" element={<DomainAgeCalculator />} />
             
             {/* Converters */}
             <Route path="/tools/temperature-converter" element={<TemperatureConverter />} />
@@ -234,6 +302,16 @@ const App = () => (
             <Route path="/tools/pressure-converter" element={<PressureConverter />} />
             <Route path="/tools/energy-converter" element={<EnergyConverter />} />
             <Route path="/tools/angle-converter" element={<AngleConverter />} />
+            <Route path="/tools/frequency-converter" element={<FrequencyConverter />} />
+            <Route path="/tools/fuel-economy" element={<FuelEconomyConverter />} />
+            <Route path="/tools/power-converter" element={<PowerConverter />} />
+            <Route path="/tools/force-converter" element={<ForceConverter />} />
+            <Route path="/tools/density-converter" element={<DensityConverter />} />
+            <Route path="/tools/torque-converter" element={<TorqueConverter />} />
+            <Route path="/tools/number-words" element={<NumberToWords />} />
+            <Route path="/tools/roman-numeral" element={<RomanNumeral />} />
+            <Route path="/tools/timezone-converter" element={<TimezoneConverter />} />
+            <Route path="/tools/color-converter" element={<ColorConverter />} />
             
             {/* Math Tools */}
             <Route path="/tools/percentage-calculator" element={<PercentageCalculator />} />
@@ -248,10 +326,36 @@ const App = () => (
             <Route path="/tools/salary-calculator" element={<SalaryCalculator />} />
             <Route path="/tools/gpa-calculator" element={<GpaCalculator />} />
             <Route path="/tools/scientific-calculator" element={<ScientificCalculator />} />
+            <Route path="/tools/fraction-calculator" element={<FractionCalculator />} />
+            <Route path="/tools/ratio-calculator" element={<RatioCalculator />} />
+            <Route path="/tools/factorial-calculator" element={<FactorialCalculator />} />
+            <Route path="/tools/prime-checker" element={<PrimeChecker />} />
+            <Route path="/tools/lcm-calculator" element={<LcmCalculator />} />
+            <Route path="/tools/gcd-calculator" element={<GcdCalculator />} />
+            <Route path="/tools/average-calculator" element={<AverageCalculator />} />
+            <Route path="/tools/square-root" element={<SquareRootCalculator />} />
+            <Route path="/tools/pythagorean" element={<PythagoreanCalculator />} />
+            <Route path="/tools/circle-calculator" element={<CircleCalculator />} />
+            <Route path="/tools/triangle-calculator" element={<TriangleCalculator />} />
             
             {/* Social Media Tools */}
             <Route path="/tools/hashtag-generator" element={<HashtagGenerator />} />
             <Route path="/tools/emoji-picker" element={<EmojiPicker />} />
+            <Route path="/tools/caption-case" element={<CaptionCase />} />
+            <Route path="/tools/thread-formatter" element={<ThreadFormatter />} />
+            <Route path="/tools/twitter-counter" element={<TwitterCounter />} />
+            <Route path="/tools/instagram-fonts" element={<InstagramFonts />} />
+            <Route path="/tools/social-share-links" element={<SocialShareLinks />} />
+            <Route path="/tools/discord-timestamp" element={<DiscordTimestamp />} />
+            <Route path="/tools/linkedin-post-formatter" element={<LinkedInPostFormatter />} />
+            <Route path="/tools/twitter-intent" element={<TwitterIntent />} />
+            <Route path="/tools/reddit-post-formatter" element={<RedditPostFormatter />} />
+            <Route path="/tools/tiktok-caption" element={<TikTokCaption />} />
+            <Route path="/tools/bio-generator" element={<BioGenerator />} />
+            <Route path="/tools/social-image-sizes" element={<SocialImageSizes />} />
+            <Route path="/tools/engagement-rate" element={<EngagementRate />} />
+            <Route path="/tools/username-generator" element={<UsernameGenerator />} />
+            <Route path="/tools/youtube-thumbnail" element={<YouTubeThumbnail />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
