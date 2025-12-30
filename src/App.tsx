@@ -89,6 +89,18 @@ import RandomColor from "./pages/tools/RandomColor";
 import RandomString from "./pages/tools/RandomString";
 import RandomWord from "./pages/tools/RandomWord";
 import RandomDate from "./pages/tools/RandomDate";
+import ApiKeyGenerator from "./pages/tools/ApiKeyGenerator";
+import FakeEmail from "./pages/tools/FakeEmail";
+import FakePhone from "./pages/tools/FakePhone";
+import FakeAddress from "./pages/tools/FakeAddress";
+import CreditCardGenerator from "./pages/tools/CreditCardGenerator";
+import LicenseKeyGenerator from "./pages/tools/LicenseKeyGenerator";
+import HtpasswdGenerator from "./pages/tools/HtpasswdGenerator";
+import SlugGenerator from "./pages/tools/SlugGenerator";
+import RandomEmoji from "./pages/tools/RandomEmoji";
+import RandomSentence from "./pages/tools/RandomSentence";
+import RandomParagraph from "./pages/tools/RandomParagraph";
+import RandomTime from "./pages/tools/RandomTime";
 
 // SEO Tools
 import MetaTagGenerator from "./pages/tools/MetaTagGenerator";
@@ -270,6 +282,18 @@ const App = () => (
             <Route path="/tools/random-string" element={<RandomString />} />
             <Route path="/tools/random-word" element={<RandomWord />} />
             <Route path="/tools/random-date" element={<RandomDate />} />
+            <Route path="/tools/api-key-generator" element={<ApiKeyGenerator />} />
+            <Route path="/tools/fake-email" element={<FakeEmail />} />
+            <Route path="/tools/fake-phone" element={<FakePhone />} />
+            <Route path="/tools/fake-address" element={<FakeAddress />} />
+            <Route path="/tools/credit-card-generator" element={<CreditCardGenerator />} />
+            <Route path="/tools/license-key" element={<LicenseKeyGenerator />} />
+            <Route path="/tools/htpasswd-generator" element={<HtpasswdGenerator />} />
+            <Route path="/tools/slug-generator" element={<SlugGenerator />} />
+            <Route path="/tools/random-emoji" element={<RandomEmoji />} />
+            <Route path="/tools/random-sentence" element={<RandomSentence />} />
+            <Route path="/tools/random-paragraph" element={<RandomParagraph />} />
+            <Route path="/tools/random-time" element={<RandomTime />} />
             
             {/* SEO Tools */}
             <Route path="/tools/meta-tag-generator" element={<MetaTagGenerator />} />
