@@ -120,6 +120,41 @@ import HeadingChecker from "./pages/tools/HeadingChecker";
 import ReadabilityChecker from "./pages/tools/ReadabilityChecker";
 import AltTagChecker from "./pages/tools/AltTagChecker";
 import DomainAgeCalculator from "./pages/tools/DomainAgeCalculator";
+import XmlValidator from "./pages/tools/XmlValidator";
+import PageSpeedLink from "./pages/tools/PageSpeedLink";
+import GoogleIndexChecker from "./pages/tools/GoogleIndexChecker";
+import MobileFriendlyTest from "./pages/tools/MobileFriendlyTest";
+import SeoContentAnalyzer from "./pages/tools/SeoContentAnalyzer";
+import KeywordExtractor from "./pages/tools/KeywordExtractor";
+import AnchorTextAnalyzer from "./pages/tools/AnchorTextAnalyzer";
+import BacklinkChecker from "./pages/tools/BacklinkChecker";
+
+// Image Tools Extended
+import PngToJpg from "./pages/tools/PngToJpg";
+import JpgToPng from "./pages/tools/JpgToPng";
+import ImageResizer from "./pages/tools/ImageResizer";
+import ImageCropper from "./pages/tools/ImageCropper";
+import ImageRotator from "./pages/tools/ImageRotator";
+import ImageFlipper from "./pages/tools/ImageFlipper";
+import ImageCompressor from "./pages/tools/ImageCompressor";
+import SvgToCss from "./pages/tools/SvgToCss";
+import FaviconGenerator from "./pages/tools/FaviconGenerator";
+import BarcodeGenerator from "./pages/tools/BarcodeGenerator";
+
+// Additional Developer Tools
+import XmlFormatter from "./pages/tools/XmlFormatter";
+import IpLookup from "./pages/tools/IpLookup";
+
+// Additional Converters
+import CurrencyConverter from "./pages/tools/CurrencyConverter";
+import WordsToNumber from "./pages/tools/WordsToNumber";
+
+// Additional Math Tools
+import PowerCalculator from "./pages/tools/PowerCalculator";
+import LogCalculator from "./pages/tools/LogCalculator";
+
+// Additional Generators
+import PlaceholderText from "./pages/tools/PlaceholderText";
 
 // Converters
 import TemperatureConverter from "./pages/tools/TemperatureConverter";
