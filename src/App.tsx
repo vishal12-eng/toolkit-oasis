@@ -66,6 +66,13 @@ import SqlFormatter from "./pages/tools/SqlFormatter";
 import StringEscape from "./pages/tools/StringEscape";
 import UrlParser from "./pages/tools/UrlParser";
 import JsonValidator from "./pages/tools/JsonValidator";
+import XmlFormatter from "./pages/tools/XmlFormatter";
+import XmlValidator from "./pages/tools/XmlValidator";
+import IpLookup from "./pages/tools/IpLookup";
+import HttpStatusCodes from "./pages/tools/HttpStatusCodes";
+import JsonToYaml from "./pages/tools/JsonToYaml";
+import YamlToJson from "./pages/tools/YamlToJson";
+import BarcodeGenerator from "./pages/tools/BarcodeGenerator";
 
 // Image Tools
 import ColorPicker from "./pages/tools/ColorPicker";
@@ -78,6 +85,15 @@ import RgbToHex from "./pages/tools/RgbToHex";
 import HslConverter from "./pages/tools/HslConverter";
 import PlaceholderImage from "./pages/tools/PlaceholderImage";
 import ColorShades from "./pages/tools/ColorShades";
+import PngToJpg from "./pages/tools/PngToJpg";
+import JpgToPng from "./pages/tools/JpgToPng";
+import ImageResizer from "./pages/tools/ImageResizer";
+import ImageCropper from "./pages/tools/ImageCropper";
+import ImageRotator from "./pages/tools/ImageRotator";
+import ImageFlipper from "./pages/tools/ImageFlipper";
+import ImageCompressor from "./pages/tools/ImageCompressor";
+import SvgToCss from "./pages/tools/SvgToCss";
+import FaviconGenerator from "./pages/tools/FaviconGenerator";
 
 // Generators
 import PasswordGenerator from "./pages/tools/PasswordGenerator";
@@ -101,6 +117,13 @@ import RandomEmoji from "./pages/tools/RandomEmoji";
 import RandomSentence from "./pages/tools/RandomSentence";
 import RandomParagraph from "./pages/tools/RandomParagraph";
 import RandomTime from "./pages/tools/RandomTime";
+import PlaceholderText from "./pages/tools/PlaceholderText";
+import FlipCoin from "./pages/tools/FlipCoin";
+import SpinWheel from "./pages/tools/SpinWheel";
+import TeamPicker from "./pages/tools/TeamPicker";
+import ShuffleList from "./pages/tools/ShuffleList";
+import PickRandom from "./pages/tools/PickRandom";
+import LotteryNumbers from "./pages/tools/LotteryNumbers";
 
 // SEO Tools
 import MetaTagGenerator from "./pages/tools/MetaTagGenerator";
@@ -120,7 +143,6 @@ import HeadingChecker from "./pages/tools/HeadingChecker";
 import ReadabilityChecker from "./pages/tools/ReadabilityChecker";
 import AltTagChecker from "./pages/tools/AltTagChecker";
 import DomainAgeCalculator from "./pages/tools/DomainAgeCalculator";
-import XmlValidator from "./pages/tools/XmlValidator";
 import PageSpeedLink from "./pages/tools/PageSpeedLink";
 import GoogleIndexChecker from "./pages/tools/GoogleIndexChecker";
 import MobileFriendlyTest from "./pages/tools/MobileFriendlyTest";
@@ -128,33 +150,6 @@ import SeoContentAnalyzer from "./pages/tools/SeoContentAnalyzer";
 import KeywordExtractor from "./pages/tools/KeywordExtractor";
 import AnchorTextAnalyzer from "./pages/tools/AnchorTextAnalyzer";
 import BacklinkChecker from "./pages/tools/BacklinkChecker";
-
-// Image Tools Extended
-import PngToJpg from "./pages/tools/PngToJpg";
-import JpgToPng from "./pages/tools/JpgToPng";
-import ImageResizer from "./pages/tools/ImageResizer";
-import ImageCropper from "./pages/tools/ImageCropper";
-import ImageRotator from "./pages/tools/ImageRotator";
-import ImageFlipper from "./pages/tools/ImageFlipper";
-import ImageCompressor from "./pages/tools/ImageCompressor";
-import SvgToCss from "./pages/tools/SvgToCss";
-import FaviconGenerator from "./pages/tools/FaviconGenerator";
-import BarcodeGenerator from "./pages/tools/BarcodeGenerator";
-
-// Additional Developer Tools
-import XmlFormatter from "./pages/tools/XmlFormatter";
-import IpLookup from "./pages/tools/IpLookup";
-
-// Additional Converters
-import CurrencyConverter from "./pages/tools/CurrencyConverter";
-import WordsToNumber from "./pages/tools/WordsToNumber";
-
-// Additional Math Tools
-import PowerCalculator from "./pages/tools/PowerCalculator";
-import LogCalculator from "./pages/tools/LogCalculator";
-
-// Additional Generators
-import PlaceholderText from "./pages/tools/PlaceholderText";
 
 // Converters
 import TemperatureConverter from "./pages/tools/TemperatureConverter";
@@ -178,6 +173,15 @@ import NumberToWords from "./pages/tools/NumberToWords";
 import RomanNumeral from "./pages/tools/RomanNumeral";
 import TimezoneConverter from "./pages/tools/TimezoneConverter";
 import ColorConverter from "./pages/tools/ColorConverter";
+import CurrencyConverter from "./pages/tools/CurrencyConverter";
+import WordsToNumber from "./pages/tools/WordsToNumber";
+import CookingConverter from "./pages/tools/CookingConverter";
+import ShoeSize from "./pages/tools/ShoeSize";
+import ClothingSize from "./pages/tools/ClothingSize";
+import PaperSize from "./pages/tools/PaperSize";
+import AspectRatioCalculator from "./pages/tools/AspectRatioCalculator";
+import ResolutionConverter from "./pages/tools/ResolutionConverter";
+import DateConverter from "./pages/tools/DateConverter";
 
 // Math Tools
 import PercentageCalculator from "./pages/tools/PercentageCalculator";
@@ -203,6 +207,8 @@ import SquareRootCalculator from "./pages/tools/SquareRootCalculator";
 import PythagoreanCalculator from "./pages/tools/PythagoreanCalculator";
 import CircleCalculator from "./pages/tools/CircleCalculator";
 import TriangleCalculator from "./pages/tools/TriangleCalculator";
+import PowerCalculator from "./pages/tools/PowerCalculator";
+import LogCalculator from "./pages/tools/LogCalculator";
 
 // Social Media Tools
 import HashtagGenerator from "./pages/tools/HashtagGenerator";
@@ -222,6 +228,26 @@ import SocialImageSizes from "./pages/tools/SocialImageSizes";
 import EngagementRate from "./pages/tools/EngagementRate";
 import UsernameGenerator from "./pages/tools/UsernameGenerator";
 import YouTubeThumbnail from "./pages/tools/YouTubeThumbnail";
+import FollowerGrowth from "./pages/tools/FollowerGrowth";
+import PostScheduler from "./pages/tools/PostScheduler";
+import FacebookDebuggerLink from "./pages/tools/FacebookDebuggerLink";
+
+// Utilities
+import CountdownTimer from "./pages/tools/CountdownTimer";
+import Stopwatch from "./pages/tools/Stopwatch";
+import WorldClock from "./pages/tools/WorldClock";
+import AlarmClock from "./pages/tools/AlarmClock";
+import PomodoroTimer from "./pages/tools/PomodoroTimer";
+import DateDifference from "./pages/tools/DateDifference";
+import WeekNumber from "./pages/tools/WeekNumber";
+import LeapYearChecker from "./pages/tools/LeapYearChecker";
+import BusinessDays from "./pages/tools/BusinessDays";
+import NotepadOnline from "./pages/tools/NotepadOnline";
+import TodoList from "./pages/tools/TodoList";
+import PasswordStrength from "./pages/tools/PasswordStrength";
+import EmailValidator from "./pages/tools/EmailValidator";
+import PhoneFormatter from "./pages/tools/PhoneFormatter";
+import CreditCardValidator from "./pages/tools/CreditCardValidator";
 
 const queryClient = new QueryClient();
 
@@ -294,6 +320,13 @@ const App = () => (
             <Route path="/tools/string-escape" element={<StringEscape />} />
             <Route path="/tools/url-parser" element={<UrlParser />} />
             <Route path="/tools/json-validator" element={<JsonValidator />} />
+            <Route path="/tools/xml-formatter" element={<XmlFormatter />} />
+            <Route path="/tools/xml-validator" element={<XmlValidator />} />
+            <Route path="/tools/ip-lookup" element={<IpLookup />} />
+            <Route path="/tools/http-status-codes" element={<HttpStatusCodes />} />
+            <Route path="/tools/json-to-yaml" element={<JsonToYaml />} />
+            <Route path="/tools/yaml-to-json" element={<YamlToJson />} />
+            <Route path="/tools/barcode-generator" element={<BarcodeGenerator />} />
             
             {/* Image Tools */}
             <Route path="/tools/color-picker" element={<ColorPicker />} />
@@ -306,6 +339,15 @@ const App = () => (
             <Route path="/tools/hsl-converter" element={<HslConverter />} />
             <Route path="/tools/placeholder-image" element={<PlaceholderImage />} />
             <Route path="/tools/color-shades" element={<ColorShades />} />
+            <Route path="/tools/png-to-jpg" element={<PngToJpg />} />
+            <Route path="/tools/jpg-to-png" element={<JpgToPng />} />
+            <Route path="/tools/image-resizer" element={<ImageResizer />} />
+            <Route path="/tools/image-cropper" element={<ImageCropper />} />
+            <Route path="/tools/image-rotator" element={<ImageRotator />} />
+            <Route path="/tools/image-flipper" element={<ImageFlipper />} />
+            <Route path="/tools/image-compressor" element={<ImageCompressor />} />
+            <Route path="/tools/svg-to-css" element={<SvgToCss />} />
+            <Route path="/tools/favicon-generator" element={<FaviconGenerator />} />
             
             {/* Generators */}
             <Route path="/tools/password-generator" element={<PasswordGenerator />} />
@@ -329,6 +371,13 @@ const App = () => (
             <Route path="/tools/random-sentence" element={<RandomSentence />} />
             <Route path="/tools/random-paragraph" element={<RandomParagraph />} />
             <Route path="/tools/random-time" element={<RandomTime />} />
+            <Route path="/tools/placeholder-text" element={<PlaceholderText />} />
+            <Route path="/tools/flip-coin" element={<FlipCoin />} />
+            <Route path="/tools/spin-wheel" element={<SpinWheel />} />
+            <Route path="/tools/team-picker" element={<TeamPicker />} />
+            <Route path="/tools/shuffle-list" element={<ShuffleList />} />
+            <Route path="/tools/pick-random" element={<PickRandom />} />
+            <Route path="/tools/lottery-numbers" element={<LotteryNumbers />} />
             
             {/* SEO Tools */}
             <Route path="/tools/meta-tag-generator" element={<MetaTagGenerator />} />
@@ -348,6 +397,13 @@ const App = () => (
             <Route path="/tools/readability-checker" element={<ReadabilityChecker />} />
             <Route path="/tools/alt-tag-checker" element={<AltTagChecker />} />
             <Route path="/tools/domain-age-calculator" element={<DomainAgeCalculator />} />
+            <Route path="/tools/page-speed" element={<PageSpeedLink />} />
+            <Route path="/tools/google-index-checker" element={<GoogleIndexChecker />} />
+            <Route path="/tools/mobile-friendly-test" element={<MobileFriendlyTest />} />
+            <Route path="/tools/seo-content-analyzer" element={<SeoContentAnalyzer />} />
+            <Route path="/tools/keyword-extractor" element={<KeywordExtractor />} />
+            <Route path="/tools/anchor-text-analyzer" element={<AnchorTextAnalyzer />} />
+            <Route path="/tools/backlink-checker" element={<BacklinkChecker />} />
             
             {/* Converters */}
             <Route path="/tools/temperature-converter" element={<TemperatureConverter />} />
@@ -371,6 +427,15 @@ const App = () => (
             <Route path="/tools/roman-numeral" element={<RomanNumeral />} />
             <Route path="/tools/timezone-converter" element={<TimezoneConverter />} />
             <Route path="/tools/color-converter" element={<ColorConverter />} />
+            <Route path="/tools/currency-converter" element={<CurrencyConverter />} />
+            <Route path="/tools/words-to-number" element={<WordsToNumber />} />
+            <Route path="/tools/cooking-converter" element={<CookingConverter />} />
+            <Route path="/tools/shoe-size" element={<ShoeSize />} />
+            <Route path="/tools/clothing-size" element={<ClothingSize />} />
+            <Route path="/tools/paper-size" element={<PaperSize />} />
+            <Route path="/tools/aspect-ratio" element={<AspectRatioCalculator />} />
+            <Route path="/tools/resolution-converter" element={<ResolutionConverter />} />
+            <Route path="/tools/date-converter" element={<DateConverter />} />
             
             {/* Math Tools */}
             <Route path="/tools/percentage-calculator" element={<PercentageCalculator />} />
@@ -396,6 +461,8 @@ const App = () => (
             <Route path="/tools/pythagorean" element={<PythagoreanCalculator />} />
             <Route path="/tools/circle-calculator" element={<CircleCalculator />} />
             <Route path="/tools/triangle-calculator" element={<TriangleCalculator />} />
+            <Route path="/tools/power-calculator" element={<PowerCalculator />} />
+            <Route path="/tools/log-calculator" element={<LogCalculator />} />
             
             {/* Social Media Tools */}
             <Route path="/tools/hashtag-generator" element={<HashtagGenerator />} />
@@ -415,6 +482,26 @@ const App = () => (
             <Route path="/tools/engagement-rate" element={<EngagementRate />} />
             <Route path="/tools/username-generator" element={<UsernameGenerator />} />
             <Route path="/tools/youtube-thumbnail" element={<YouTubeThumbnail />} />
+            <Route path="/tools/follower-growth" element={<FollowerGrowth />} />
+            <Route path="/tools/post-scheduler" element={<PostScheduler />} />
+            <Route path="/tools/facebook-debugger" element={<FacebookDebuggerLink />} />
+            
+            {/* Utilities */}
+            <Route path="/tools/countdown-timer" element={<CountdownTimer />} />
+            <Route path="/tools/stopwatch" element={<Stopwatch />} />
+            <Route path="/tools/world-clock" element={<WorldClock />} />
+            <Route path="/tools/alarm-clock" element={<AlarmClock />} />
+            <Route path="/tools/pomodoro-timer" element={<PomodoroTimer />} />
+            <Route path="/tools/date-difference" element={<DateDifference />} />
+            <Route path="/tools/week-number" element={<WeekNumber />} />
+            <Route path="/tools/leap-year" element={<LeapYearChecker />} />
+            <Route path="/tools/business-days" element={<BusinessDays />} />
+            <Route path="/tools/notepad" element={<NotepadOnline />} />
+            <Route path="/tools/todo-list" element={<TodoList />} />
+            <Route path="/tools/password-strength" element={<PasswordStrength />} />
+            <Route path="/tools/email-validator" element={<EmailValidator />} />
+            <Route path="/tools/phone-formatter" element={<PhoneFormatter />} />
+            <Route path="/tools/credit-card-validator" element={<CreditCardValidator />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
