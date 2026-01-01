@@ -1,36 +1,85 @@
 import { Link } from "react-router-dom";
-import { Zap, Github, Twitter, Mail } from "lucide-react";
+import { Zap, Github, Twitter, Mail, Linkedin, Youtube, ExternalLink } from "lucide-react";
+import { categories, tools } from "@/data/toolCategories";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  // Get popular tools (first 8)
+  const popularTools = tools.slice(0, 8);
+
   return (
     <footer className="border-t border-border bg-card/50">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary to-accent">
                 <Zap className="w-5 h-5 text-primary-foreground" />
               </div>
               <span className="text-xl font-bold font-heading">
                 <span className="gradient-text">Tool</span>
-                <span className="text-foreground">Hub</span>
+                <span className="text-foreground">nix</span>
               </span>
             </Link>
-            <p className="text-muted-foreground text-sm">
-              200+ free online tools for developers, marketers, and everyone. No signup required.
+            <p className="text-muted-foreground text-sm mb-4">
+              200+ free online tools for developers, marketers, and everyone. No signup required. Fast, secure, and easy to use.
             </p>
+            <div className="flex items-center gap-3">
+              <a 
+                href="https://github.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-primary transition-colors"
+                aria-label="GitHub"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://twitter.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-primary transition-colors"
+                aria-label="Twitter"
+              >
+                <Twitter className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-primary transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a 
+                href="https://youtube.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-primary transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Categories */}
           <div>
-            <h3 className="font-semibold mb-4">Quick Links</h3>
+            <h3 className="font-semibold mb-4">Categories</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
-              <li><Link to="/categories" className="text-muted-foreground hover:text-primary transition-colors">All Categories</Link></li>
-              <li><Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
+              {categories.map(category => (
+                <li key={category.id}>
+                  <Link 
+                    to={`/category/${category.id}`} 
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -38,40 +87,110 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-4">Popular Tools</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/tools/word-counter" className="text-muted-foreground hover:text-primary transition-colors">Word Counter</Link></li>
-              <li><Link to="/tools/json-formatter" className="text-muted-foreground hover:text-primary transition-colors">JSON Formatter</Link></li>
-              <li><Link to="/tools/password-generator" className="text-muted-foreground hover:text-primary transition-colors">Password Generator</Link></li>
-              <li><Link to="/tools/qr-generator" className="text-muted-foreground hover:text-primary transition-colors">QR Code Generator</Link></li>
+              {popularTools.map(tool => (
+                <li key={tool.id}>
+                  <Link 
+                    to={tool.path} 
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {tool.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Categories */}
+          {/* Quick Links */}
           <div>
-            <h3 className="font-semibold mb-4">Categories</h3>
+            <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/category/text" className="text-muted-foreground hover:text-primary transition-colors">Text Tools</Link></li>
-              <li><Link to="/category/developer" className="text-muted-foreground hover:text-primary transition-colors">Developer Tools</Link></li>
-              <li><Link to="/category/generators" className="text-muted-foreground hover:text-primary transition-colors">Generators</Link></li>
-              <li><Link to="/category/converters" className="text-muted-foreground hover:text-primary transition-colors">Converters</Link></li>
+              <li>
+                <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/tools" className="text-muted-foreground hover:text-primary transition-colors">
+                  All Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/categories" className="text-muted-foreground hover:text-primary transition-colors">
+                  Categories
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* More Tools */}
+          <div>
+            <h3 className="font-semibold mb-4">More Tools</h3>
+            <ul className="space-y-2 text-sm">
+              {tools.slice(8, 16).map(tool => (
+                <li key={tool.id}>
+                  <Link 
+                    to={tool.path} 
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {tool.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
+        {/* Tool Categories Summary */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <h3 className="font-semibold mb-4 text-center">Explore All Tool Categories</h3>
+          <div className="flex flex-wrap justify-center gap-2">
+            {categories.map(category => (
+              <Link
+                key={category.id}
+                to={`/category/${category.id}`}
+                className="px-3 py-1.5 text-xs rounded-full bg-secondary text-muted-foreground hover:text-primary hover:bg-secondary/80 transition-colors"
+              >
+                {category.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {currentYear} ToolHub. All rights reserved. Free online tools for everyone.
+        <div className="mt-8 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground text-center md:text-left">
+            © {currentYear} Toolnix. All rights reserved. Free online tools for everyone.
           </p>
-          <div className="flex items-center gap-4">
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              <Github className="w-5 h-5" />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              <Mail className="w-5 h-5" />
-            </a>
+          <div className="flex items-center gap-6 text-sm">
+            <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+              Privacy
+            </Link>
+            <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
+              Terms
+            </Link>
+            <Link to="/sitemap" className="text-muted-foreground hover:text-primary transition-colors">
+              Sitemap
+            </Link>
           </div>
         </div>
       </div>

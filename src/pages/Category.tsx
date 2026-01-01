@@ -41,10 +41,10 @@ const Category = () => {
   return (
     <>
       <Helmet>
-        <title>{category.name} - Free Online {category.name} | ToolBox Pro</title>
+        <title>{category.name} - Free Online {category.name} | Toolnix</title>
         <meta name="description" content={`${category.description}. Access ${tools.length}+ free ${category.name.toLowerCase()} including ${tools.slice(0, 5).map(t => t.name).join(', ')} and more.`} />
         <meta name="keywords" content={`${category.name.toLowerCase()}, ${tools.slice(0, 10).map(t => t.keywords.join(', ')).join(', ')}`} />
-        <link rel="canonical" href={`https://toolboxpro.com/category/${categoryId}`} />
+        <link rel="canonical" href={`https://toolnix.com/category/${categoryId}`} />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">

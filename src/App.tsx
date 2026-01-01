@@ -7,8 +7,14 @@ import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Category from "./pages/Category";
+import Categories from "./pages/Categories";
 import Search from "./pages/Search";
 import AllTools from "./pages/AllTools";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import Sitemap from "./pages/Sitemap";
 
 // Text Tools
 import WordCounter from "./pages/tools/WordCounter";
@@ -272,7 +278,13 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/search" element={<Search />} />
             <Route path="/tools" element={<AllTools />} />
+            <Route path="/categories" element={<Categories />} />
             <Route path="/category/:categoryId" element={<Category />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/sitemap" element={<Sitemap />} />
             
             {/* Text Tools */}
             <Route path="/tools/word-counter" element={<WordCounter />} />

@@ -9,10 +9,10 @@ const AllTools = () => {
   return (
     <>
       <Helmet>
-        <title>All 200+ Free Online Tools - Complete Directory | ToolBox Pro</title>
+        <title>All 200+ Free Online Tools - Complete Directory | Toolnix</title>
         <meta name="description" content="Browse our complete collection of 200+ free online tools organized by category. Text tools, image editors, SEO utilities, developer tools, calculators, converters, and generators." />
         <meta name="keywords" content="all tools, free tools directory, online utilities, web tools, text tools, image tools, seo tools, developer tools, calculators, converters, generators" />
-        <link rel="canonical" href="https://toolboxpro.com/tools" />
+        <link rel="canonical" href="https://toolnix.com/tools" />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">
