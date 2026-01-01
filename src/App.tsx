@@ -209,6 +209,16 @@ import CircleCalculator from "./pages/tools/CircleCalculator";
 import TriangleCalculator from "./pages/tools/TriangleCalculator";
 import PowerCalculator from "./pages/tools/PowerCalculator";
 import LogCalculator from "./pages/tools/LogCalculator";
+import SalaryToHourly from "./pages/tools/SalaryToHourly";
+import MortgageCalculator from "./pages/tools/MortgageCalculator";
+import RetirementCalculator from "./pages/tools/RetirementCalculator";
+import InvestmentCalculator from "./pages/tools/InvestmentCalculator";
+import TaxCalculator from "./pages/tools/TaxCalculator";
+import VatCalculator from "./pages/tools/VatCalculator";
+import MarginCalculator from "./pages/tools/MarginCalculator";
+import InflationCalculator from "./pages/tools/InflationCalculator";
+import UnitPriceCalculator from "./pages/tools/UnitPriceCalculator";
+import FuelCostCalculator from "./pages/tools/FuelCostCalculator";
 
 // Social Media Tools
 import HashtagGenerator from "./pages/tools/HashtagGenerator";
@@ -397,7 +407,7 @@ const App = () => (
             <Route path="/tools/readability-checker" element={<ReadabilityChecker />} />
             <Route path="/tools/alt-tag-checker" element={<AltTagChecker />} />
             <Route path="/tools/domain-age-calculator" element={<DomainAgeCalculator />} />
-            <Route path="/tools/page-speed" element={<PageSpeedLink />} />
+            <Route path="/tools/page-speed-link" element={<PageSpeedLink />} />
             <Route path="/tools/google-index-checker" element={<GoogleIndexChecker />} />
             <Route path="/tools/mobile-friendly-test" element={<MobileFriendlyTest />} />
             <Route path="/tools/seo-content-analyzer" element={<SeoContentAnalyzer />} />
@@ -463,6 +473,16 @@ const App = () => (
             <Route path="/tools/triangle-calculator" element={<TriangleCalculator />} />
             <Route path="/tools/power-calculator" element={<PowerCalculator />} />
             <Route path="/tools/log-calculator" element={<LogCalculator />} />
+            <Route path="/tools/salary-to-hourly" element={<SalaryToHourly />} />
+            <Route path="/tools/mortgage-calculator" element={<MortgageCalculator />} />
+            <Route path="/tools/retirement-calculator" element={<RetirementCalculator />} />
+            <Route path="/tools/investment-calculator" element={<InvestmentCalculator />} />
+            <Route path="/tools/tax-calculator" element={<TaxCalculator />} />
+            <Route path="/tools/vat-calculator" element={<VatCalculator />} />
+            <Route path="/tools/margin-calculator" element={<MarginCalculator />} />
+            <Route path="/tools/inflation-calculator" element={<InflationCalculator />} />
+            <Route path="/tools/unit-price-calculator" element={<UnitPriceCalculator />} />
+            <Route path="/tools/fuel-cost-calculator" element={<FuelCostCalculator />} />
             
             {/* Social Media Tools */}
             <Route path="/tools/hashtag-generator" element={<HashtagGenerator />} />
@@ -484,7 +504,7 @@ const App = () => (
             <Route path="/tools/youtube-thumbnail" element={<YouTubeThumbnail />} />
             <Route path="/tools/follower-growth" element={<FollowerGrowth />} />
             <Route path="/tools/post-scheduler" element={<PostScheduler />} />
-            <Route path="/tools/facebook-debugger" element={<FacebookDebuggerLink />} />
+            <Route path="/tools/facebook-debugger-link" element={<FacebookDebuggerLink />} />
             
             {/* Utilities */}
             <Route path="/tools/countdown-timer" element={<CountdownTimer />} />
