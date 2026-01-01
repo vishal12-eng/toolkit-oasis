@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, Menu, X, Zap } from "lucide-react";
+import { Search, Menu, X, Zap, ChevronDown } from "lucide-react";
+import { categories } from "@/data/toolCategories";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [showCategories, setShowCategories] = useState(false);
   const navigate = useNavigate();
 
   const handleSearch = (e: React.FormEvent) => {
@@ -35,7 +37,7 @@ const Header = () => {
             </div>
             <span className="text-xl font-bold font-heading">
               <span className="gradient-text">Tool</span>
-              <span className="text-foreground">Hub</span>
+              <span className="text-foreground">nix</span>
             </span>
           </Link>
 
@@ -55,9 +57,39 @@ const Header = () => {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link to="/categories" className="text-muted-foreground hover:text-foreground transition-colors">
-              Categories
+            <Link to="/tools" className="text-muted-foreground hover:text-foreground transition-colors">
+              All Tools
             </Link>
+            <div 
+              className="relative"
+              onMouseEnter={() => setShowCategories(true)}
+              onMouseLeave={() => setShowCategories(false)}
+            >
+              <button className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors">
+                Categories
+                <ChevronDown className="w-4 h-4" />
+              </button>
+              {showCategories && (
+                <div className="absolute top-full left-0 mt-2 w-56 rounded-xl bg-card border border-border shadow-xl p-2">
+                  {categories.map(category => {
+                    const Icon = category.icon;
+                    return (
+                      <Link
+                        key={category.id}
+                        to={`/category/${category.id}`}
+                        className="flex items-center gap-3 p-2 rounded-lg hover:bg-secondary transition-colors"
+                        onClick={() => setShowCategories(false)}
+                      >
+                        <div className={`p-1.5 rounded-lg bg-gradient-to-br ${category.color}`}>
+                          <Icon className="w-4 h-4 text-white" />
+                        </div>
+                        <span className="text-sm">{category.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
             <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors">
               About
             </Link>
@@ -94,6 +126,13 @@ const Header = () => {
             </form>
             <nav className="flex flex-col gap-2">
               <Link
+                to="/tools"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-4 py-2 rounded-lg hover:bg-secondary transition-colors"
+              >
+                All Tools
+              </Link>
+              <Link
                 to="/categories"
                 onClick={() => setIsMenuOpen(false)}
                 className="px-4 py-2 rounded-lg hover:bg-secondary transition-colors"
@@ -107,6 +146,19 @@ const Header = () => {
               >
                 About
               </Link>
+              <div className="border-t border-border mt-2 pt-2">
+                <p className="px-4 py-2 text-xs text-muted-foreground">Browse by Category:</p>
+                {categories.map(category => (
+                  <Link
+                    key={category.id}
+                    to={`/category/${category.id}`}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="px-4 py-2 rounded-lg hover:bg-secondary transition-colors text-sm block"
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
             </nav>
           </motion.div>
         )}
