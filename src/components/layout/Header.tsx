@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, Menu, X, Zap, ChevronDown } from "lucide-react";
+import { Search, Menu, X, ChevronDown } from "lucide-react";
 import { categories } from "@/data/toolCategories";
+import toolnixIcon from "@/assets/toolnix-icon.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,6 +16,7 @@ const Header = () => {
     if (searchQuery.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery("");
+      setIsMenuOpen(false);
     }
   };
 
@@ -28,16 +30,17 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="relative">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary to-accent">
-                <Zap className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary to-accent blur-lg opacity-50 group-hover:opacity-75 transition-opacity" />
-            </div>
-            <span className="text-xl font-bold font-heading">
-              <span className="gradient-text">Tool</span>
-              <span className="text-foreground">nix</span>
+          <Link to="/" className="flex items-center gap-2.5 md:gap-3 group flex-shrink-0">
+            <img 
+              src={toolnixIcon} 
+              alt="Toolnix" 
+              className="w-7 h-7 md:w-8 md:h-8 rounded-lg object-contain"
+            />
+            <span 
+              className="text-lg md:text-xl font-semibold tracking-tight text-foreground"
+              style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif", letterSpacing: "-0.01em" }}
+            >
+              Toolnix
             </span>
           </Link>
 
@@ -50,7 +53,7 @@ const Header = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search 200+ tools..."
-                className="input-field pl-12 pr-4"
+                className="input-field pl-12 pr-4 w-full"
               />
             </div>
           </form>
@@ -120,7 +123,7 @@ const Header = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search tools..."
-                  className="input-field pl-12 pr-4"
+                  className="input-field pl-12 pr-4 w-full"
                 />
               </div>
             </form>
