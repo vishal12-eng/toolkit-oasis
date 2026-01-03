@@ -137,6 +137,9 @@ export const tools: Tool[] = [
   { id: "image-rotator", name: "Image Rotator", description: "Rotate images by degrees", category: "image", keywords: ["rotate", "image", "angle", "turn"], path: "/tools/image-rotator" },
   { id: "png-to-jpg", name: "PNG to JPG Converter", description: "Convert PNG images to JPG", category: "image", keywords: ["png", "jpg", "convert", "image"], path: "/tools/png-to-jpg" },
   { id: "jpg-to-png", name: "JPG to PNG Converter", description: "Convert JPG images to PNG", category: "image", keywords: ["jpg", "png", "convert", "image"], path: "/tools/jpg-to-png" },
+  { id: "watermark-remover", name: "Watermark Remover", description: "Remove watermarks from images using content-aware fill", category: "image", keywords: ["watermark", "remove", "erase", "image", "editor"], path: "/tools/watermark-remover" },
+  { id: "background-remover", name: "Background Remover", description: "Remove backgrounds from images automatically", category: "image", keywords: ["background", "remove", "transparent", "cutout", "image"], path: "/tools/background-remover" },
+  { id: "image-colorizer", name: "Image Colorizer", description: "Add color to black and white photos", category: "image", keywords: ["colorize", "black white", "color", "photo", "vintage"], path: "/tools/image-colorizer" },
 
   // SEO Tools
   { id: "meta-tag-generator", name: "Meta Tag Generator", description: "Generate SEO-friendly meta tags", category: "seo", keywords: ["meta", "tags", "seo", "html"], path: "/tools/meta-tag-generator" },

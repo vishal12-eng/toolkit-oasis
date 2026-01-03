@@ -79,25 +79,27 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
             onSubmit={handleSearch}
-            className="relative max-w-2xl mx-auto mb-12"
+            className="relative w-full max-w-2xl mx-auto mb-12 px-2 sm:px-0"
           >
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity" />
-              <div className="relative flex items-center bg-card rounded-xl border border-border overflow-hidden">
-                <Search className="w-6 h-6 text-muted-foreground ml-5" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search for any tool..."
-                  className="flex-1 px-4 py-5 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-lg"
-                />
+              <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-card rounded-xl border border-border overflow-hidden">
+                <div className="flex items-center flex-1 min-w-0">
+                  <Search className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground ml-3 sm:ml-5 flex-shrink-0" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search for any tool..."
+                    className="flex-1 min-w-0 px-3 sm:px-4 py-4 sm:py-5 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-base sm:text-lg"
+                  />
+                </div>
                 <button
                   type="submit"
-                  className="btn-primary m-2 px-6 py-3"
+                  className="btn-primary mx-2 mb-2 sm:m-2 px-4 sm:px-6 py-3 flex-shrink-0 flex items-center justify-center gap-2"
                 >
-                  <span className="hidden sm:inline">Search</span>
-                  <ArrowRight className="w-5 h-5 sm:hidden" />
+                  <Search className="w-4 h-4 sm:hidden" />
+                  <span>Search</span>
                 </button>
               </div>
             </div>
