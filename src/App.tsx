@@ -100,6 +100,9 @@ import ImageFlipper from "./pages/tools/ImageFlipper";
 import ImageCompressor from "./pages/tools/ImageCompressor";
 import SvgToCss from "./pages/tools/SvgToCss";
 import FaviconGenerator from "./pages/tools/FaviconGenerator";
+import WatermarkRemover from "./pages/tools/WatermarkRemover";
+import BackgroundRemover from "./pages/tools/BackgroundRemover";
+import ImageColorizer from "./pages/tools/ImageColorizer";
 
 // Generators
 import PasswordGenerator from "./pages/tools/PasswordGenerator";
@@ -370,6 +373,9 @@ const App = () => (
             <Route path="/tools/image-compressor" element={<ImageCompressor />} />
             <Route path="/tools/svg-to-css" element={<SvgToCss />} />
             <Route path="/tools/favicon-generator" element={<FaviconGenerator />} />
+            <Route path="/tools/watermark-remover" element={<WatermarkRemover />} />
+            <Route path="/tools/background-remover" element={<BackgroundRemover />} />
+            <Route path="/tools/image-colorizer" element={<ImageColorizer />} />
             
             {/* Generators */}
             <Route path="/tools/password-generator" element={<PasswordGenerator />} />
