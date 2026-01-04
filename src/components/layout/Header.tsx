@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, Menu, X, ChevronDown } from "lucide-react";
+import { Search, Menu, X, ChevronDown, User, Crown } from "lucide-react";
 import { categories } from "@/data/toolCategories";
+import { useAuth } from "@/contexts/AuthContext";
 import toolnixIcon from "@/assets/toolnix-icon.png";
 
 const Header = () => {
@@ -10,6 +11,7 @@ const Header = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [showCategories, setShowCategories] = useState(false);
   const navigate = useNavigate();
+  const { user, isPremium } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,6 +98,20 @@ const Header = () => {
             <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors">
               About
             </Link>
+            <Link to="/pricing" className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+              <Crown className="w-4 h-4" />
+              Pricing
+            </Link>
+            {user ? (
+              <Link to="/profile" className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors">
+                <User className="w-4 h-4" />
+                <span className="text-sm">{isPremium ? 'Premium' : 'Account'}</span>
+              </Link>
+            ) : (
+              <Link to="/auth" className="btn-primary px-4 py-2 text-sm">
+                Sign In
+              </Link>
+            )}
           </nav>
 
           {/* Mobile Menu Button */}
