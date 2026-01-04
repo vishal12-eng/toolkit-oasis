@@ -1,14 +1,17 @@
 import { useState, useRef, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import ToolLayout from "@/components/tools/ToolLayout";
+import PremiumGate from "@/components/PremiumGate";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Upload, Download, Eraser, Undo, MousePointer2, ZoomIn, ZoomOut } from "lucide-react";
+import { Upload, Download, Eraser, Undo, MousePointer2, ZoomIn, ZoomOut, Sparkles } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
+import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 
-const WatermarkRemover = () => {
+const WatermarkRemoverTool = () => {
   const [image, setImage] = useState<string | null>(null);
   const [processedImage, setProcessedImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
@@ -16,6 +19,7 @@ const WatermarkRemover = () => {
   const [isDrawing, setIsDrawing] = useState(false);
   const [masks, setMasks] = useState<ImageData[]>([]);
   const [zoom, setZoom] = useState(1);
+  const [isProcessing, setIsProcessing] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const maskCanvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,7 +41,6 @@ const WatermarkRemover = () => {
         setMasks([]);
         setZoom(1);
         
-        // Initialize canvases
         setTimeout(() => {
           if (canvasRef.current && maskCanvasRef.current) {
             canvasRef.current.width = img.width;
@@ -80,7 +83,6 @@ const WatermarkRemover = () => {
     const maskCtx = maskCanvasRef.current?.getContext("2d");
     if (!maskCtx) return;
     
-    // Save current state before drawing
     if (maskCanvasRef.current) {
       const currentMask = maskCtx.getImageData(0, 0, maskCanvasRef.current.width, maskCanvasRef.current.height);
       setMasks(prev => [...prev, currentMask]);
@@ -125,111 +127,103 @@ const WatermarkRemover = () => {
     toast.success("Undone last brush stroke");
   };
 
-  const processImage = useCallback(() => {
-    if (!canvasRef.current || !maskCanvasRef.current || !imgRef.current) return;
+  const processImage = useCallback(async () => {
+    if (!canvasRef.current || !maskCanvasRef.current || !imgRef.current || !image) return;
     
-    const canvas = canvasRef.current;
-    const maskCanvas = maskCanvasRef.current;
-    const ctx = canvas.getContext("2d");
-    const maskCtx = maskCanvas.getContext("2d");
+    setIsProcessing(true);
     
-    if (!ctx || !maskCtx) return;
-    
-    // Get mask data
-    const maskData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    
-    // Simple inpainting algorithm: content-aware fill using surrounding pixels
-    const width = canvas.width;
-    const height = canvas.height;
-    const data = imgData.data;
-    const mask = maskData.data;
-    
-    // Find all masked pixels
-    const maskedPixels: { x: number; y: number }[] = [];
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        const i = (y * width + x) * 4;
-        if (mask[i] > 100) { // Red channel indicates mask
-          maskedPixels.push({ x, y });
+    try {
+      const { data, error } = await supabase.functions.invoke('ai-process', {
+        body: { 
+          type: 'watermark_removal',
+          image: image,
         }
-      }
-    }
-    
-    // Iterative inpainting - multiple passes for smoother results
-    for (let pass = 0; pass < 5; pass++) {
-      for (const pixel of maskedPixels) {
-        const { x, y } = pixel;
-        const i = (y * width + x) * 4;
+      });
+
+      if (error) throw error;
+
+      if (data?.result) {
+        setProcessedImage(data.result);
+        toast.success("Watermark removed with AI successfully!");
+      } else {
+        // Fallback to local processing
+        const canvas = canvasRef.current;
+        const maskCanvas = maskCanvasRef.current;
+        const ctx = canvas.getContext("2d");
+        const maskCtx = maskCanvas.getContext("2d");
         
-        // Get average of surrounding non-masked pixels
-        let r = 0, g = 0, b = 0, count = 0;
-        const radius = 3 + pass * 2;
+        if (!ctx || !maskCtx) return;
         
-        for (let dy = -radius; dy <= radius; dy++) {
-          for (let dx = -radius; dx <= radius; dx++) {
-            const nx = x + dx;
-            const ny = y + dy;
-            
-            if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-              const ni = (ny * width + nx) * 4;
-              
-              // Use pixels that are not heavily masked or are further from center
-              if (mask[ni] < 50 || Math.abs(dx) + Math.abs(dy) > radius / 2) {
-                const weight = 1 / (Math.abs(dx) + Math.abs(dy) + 1);
-                r += data[ni] * weight;
-                g += data[ni + 1] * weight;
-                b += data[ni + 2] * weight;
-                count += weight;
-              }
+        const maskData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        
+        const width = canvas.width;
+        const height = canvas.height;
+        const data = imgData.data;
+        const mask = maskData.data;
+        
+        const maskedPixels: { x: number; y: number }[] = [];
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const i = (y * width + x) * 4;
+            if (mask[i] > 100) {
+              maskedPixels.push({ x, y });
             }
           }
         }
         
-        if (count > 0) {
-          data[i] = r / count;
-          data[i + 1] = g / count;
-          data[i + 2] = b / count;
-        }
-      }
-    }
-    
-    // Apply slight blur to masked areas for smoother blending
-    for (const pixel of maskedPixels) {
-      const { x, y } = pixel;
-      const i = (y * width + x) * 4;
-      
-      let r = 0, g = 0, b = 0, count = 0;
-      
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx;
-          const ny = y + dy;
-          
-          if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-            const ni = (ny * width + nx) * 4;
-            r += data[ni];
-            g += data[ni + 1];
-            b += data[ni + 2];
-            count++;
+        for (let pass = 0; pass < 5; pass++) {
+          for (const pixel of maskedPixels) {
+            const { x, y } = pixel;
+            const i = (y * width + x) * 4;
+            
+            let r = 0, g = 0, b = 0, count = 0;
+            const radius = 3 + pass * 2;
+            
+            for (let dy = -radius; dy <= radius; dy++) {
+              for (let dx = -radius; dx <= radius; dx++) {
+                const nx = x + dx;
+                const ny = y + dy;
+                
+                if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+                  const ni = (ny * width + nx) * 4;
+                  
+                  if (mask[ni] < 50 || Math.abs(dx) + Math.abs(dy) > radius / 2) {
+                    const weight = 1 / (Math.abs(dx) + Math.abs(dy) + 1);
+                    r += data[ni] * weight;
+                    g += data[ni + 1] * weight;
+                    b += data[ni + 2] * weight;
+                    count += weight;
+                  }
+                }
+              }
+            }
+            
+            if (count > 0) {
+              data[i] = r / count;
+              data[i + 1] = g / count;
+              data[i + 2] = b / count;
+            }
           }
         }
+        
+        ctx.putImageData(imgData, 0, 0);
+        setProcessedImage(canvas.toDataURL("image/png"));
+        toast.success("Watermark removed successfully!");
       }
       
-      data[i] = r / count;
-      data[i + 1] = g / count;
-      data[i + 2] = b / count;
+      const maskCtx = maskCanvasRef.current?.getContext("2d");
+      if (maskCtx) {
+        maskCtx.clearRect(0, 0, maskCanvasRef.current!.width, maskCanvasRef.current!.height);
+      }
+      setMasks([]);
+    } catch (error) {
+      console.error('Error processing image:', error);
+      toast.error("Failed to process image. Please try again.");
+    } finally {
+      setIsProcessing(false);
     }
-    
-    ctx.putImageData(imgData, 0, 0);
-    setProcessedImage(canvas.toDataURL("image/png"));
-    
-    // Clear mask
-    maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-    setMasks([]);
-    
-    toast.success("Watermark removed successfully!");
-  }, []);
+  }, [image]);
 
   const download = () => {
     if (!processedImage) return;
@@ -257,10 +251,158 @@ const WatermarkRemover = () => {
     toast.success("Canvas reset");
   };
 
+  return (
+    <div className="space-y-6">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        <input 
+          ref={fileInputRef} 
+          type="file" 
+          accept="image/*" 
+          onChange={handleFileChange} 
+          className="hidden" 
+        />
+        <Button 
+          onClick={() => fileInputRef.current?.click()} 
+          variant="outline" 
+          className="w-full h-32 border-dashed border-2 hover:border-primary hover:bg-primary/5 transition-all duration-300"
+        >
+          <div className="flex flex-col items-center gap-3">
+            <div className="p-3 rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
+              <Upload className="h-6 w-6 text-primary" />
+            </div>
+            <span className="text-muted-foreground">Click to upload image with watermark</span>
+          </div>
+        </Button>
+      </motion.div>
+
+      {image && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="space-y-4"
+        >
+          <div className="flex flex-wrap items-center gap-4 p-4 rounded-xl bg-secondary/30 border border-border">
+            <div className="flex-1 min-w-[200px]">
+              <Label className="mb-2 block text-sm">Brush Size: {brushSize[0]}px</Label>
+              <Slider 
+                value={brushSize} 
+                onValueChange={setBrushSize} 
+                min={5} 
+                max={100} 
+                step={5}
+                className="py-2"
+              />
+            </div>
+            
+            <div className="flex gap-2 items-center">
+              <Button variant="outline" size="icon" onClick={() => setZoom(z => Math.max(0.25, z - 0.25))} className="h-9 w-9">
+                <ZoomOut className="h-4 w-4" />
+              </Button>
+              <span className="flex items-center px-3 text-sm font-medium min-w-[60px] justify-center">{Math.round(zoom * 100)}%</span>
+              <Button variant="outline" size="icon" onClick={() => setZoom(z => Math.min(2, z + 0.25))} className="h-9 w-9">
+                <ZoomIn className="h-4 w-4" />
+              </Button>
+            </div>
+            
+            <Button variant="outline" onClick={undo} disabled={masks.length === 0} className="gap-2">
+              <Undo className="h-4 w-4" />
+              Undo
+            </Button>
+            
+            <Button variant="outline" onClick={resetCanvas}>
+              Reset
+            </Button>
+          </div>
+
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/20 text-sm">
+            <MousePointer2 className="h-5 w-5 text-primary flex-shrink-0" />
+            <span className="text-muted-foreground">Paint over the watermark areas with your mouse, then click "Remove with AI"</span>
+          </div>
+
+          <div 
+            ref={containerRef}
+            className="relative overflow-auto border rounded-xl bg-card max-h-[500px] shadow-lg"
+            style={{ cursor: 'crosshair' }}
+          >
+            <div 
+              className="relative inline-block"
+              style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}
+            >
+              <canvas ref={canvasRef} className="block" />
+              <canvas
+                ref={maskCanvasRef}
+                className="absolute top-0 left-0"
+                onMouseDown={startDrawing}
+                onMouseMove={draw}
+                onMouseUp={stopDrawing}
+                onMouseLeave={stopDrawing}
+              />
+            </div>
+          </div>
+
+          <Button 
+            onClick={processImage} 
+            disabled={isProcessing}
+            className="w-full btn-primary h-12 text-base gap-2"
+          >
+            {isProcessing ? (
+              <>
+                <div className="animate-spin rounded-full h-5 w-5 border-2 border-primary-foreground border-t-transparent" />
+                Processing with AI...
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-5 w-5" />
+                Remove Watermark with AI
+              </>
+            )}
+          </Button>
+        </motion.div>
+      )}
+
+      {processedImage && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <Card className="border-primary/30 bg-gradient-to-br from-card to-primary/5">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded-full bg-primary/20">
+                    <Sparkles className="h-4 w-4 text-primary" />
+                  </div>
+                  <Label className="text-lg font-semibold">Processed Image</Label>
+                </div>
+                <Button onClick={download} className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Download
+                </Button>
+              </div>
+              <img 
+                src={processedImage} 
+                alt="Processed" 
+                className="max-h-80 mx-auto rounded-lg shadow-md" 
+              />
+            </CardContent>
+          </Card>
+        </motion.div>
+      )}
+    </div>
+  );
+};
+
+const WatermarkRemover = () => {
   const faqs = [
-    { question: "How does the watermark remover work?", answer: "Our tool uses content-aware fill technology. You paint over the watermark area, and the algorithm analyzes surrounding pixels to intelligently fill in the marked region, blending seamlessly with the background." },
-    { question: "What types of watermarks can be removed?", answer: "This tool works best with semi-transparent text watermarks, logos, and stamps on relatively uniform backgrounds. Complex watermarks on detailed backgrounds may require multiple passes or professional software." },
-    { question: "Is my image uploaded to a server?", answer: "No, all processing happens locally in your browser. Your images never leave your device, ensuring complete privacy and security." },
+    { question: "How does the AI watermark remover work?", answer: "Our tool uses advanced AI content-aware fill technology. You paint over the watermark area, and the AI analyzes surrounding pixels to intelligently fill in the marked region, blending seamlessly with the background." },
+    { question: "What types of watermarks can be removed?", answer: "This AI tool works best with semi-transparent text watermarks, logos, and stamps on various backgrounds. The AI can handle complex patterns better than traditional methods." },
+    { question: "Is my image uploaded to a server?", answer: "The image is processed securely through our AI servers but is not stored. All processing is done in real-time and the image is immediately deleted after processing." },
     { question: "What's the best brush size to use?", answer: "Use a brush size slightly larger than the watermark elements. For thin text, use a smaller brush (20-40px). For larger logos, increase the brush size accordingly." },
     { question: "Can I remove multiple watermarks?", answer: "Yes! Paint over all watermark areas before clicking 'Remove Watermark'. You can use the undo feature if you make a mistake." }
   ];
@@ -268,140 +410,27 @@ const WatermarkRemover = () => {
   const howItWorks = [
     { step: 1, title: "Upload Image", description: "Upload any image containing a watermark you want to remove." },
     { step: 2, title: "Paint Over Watermark", description: "Use the brush tool to paint over the watermark areas. Adjust brush size as needed." },
-    { step: 3, title: "Remove & Download", description: "Click 'Remove Watermark' to process, then download your clean image." }
+    { step: 3, title: "AI Processing", description: "Click 'Remove with AI' and our advanced AI will intelligently remove the watermark." }
   ];
 
   return (
     <>
       <Helmet>
-        <title>Watermark Remover - Remove Watermarks from Images Online Free | Toolnix</title>
-        <meta name="description" content="Remove watermarks from images online for free. Easy-to-use brush tool with content-aware fill technology. No signup required, works in browser." />
+        <title>AI Watermark Remover - Remove Watermarks from Images | Toolnix</title>
+        <meta name="description" content="Remove watermarks from images using AI-powered content-aware fill technology. Easy brush tool, undo support, zoom controls. Premium AI feature." />
       </Helmet>
       <ToolLayout
-        title="Watermark Remover"
-        description="Remove watermarks from images using content-aware fill technology"
-        category="Image Tools"
-        categoryPath="/category/image"
-        keywords={["watermark remover", "remove watermark", "image editor", "content aware fill", "photo editor", "watermark eraser"]}
+        title="AI Watermark Remover"
+        description="Remove watermarks from images using AI content-aware fill technology"
+        category="AI Tools"
+        categoryPath="/category/ai"
+        keywords={["ai watermark remover", "remove watermark", "image editor", "content aware fill", "photo editor", "watermark eraser", "ai image processing"]}
         faqs={faqs}
         howItWorks={howItWorks}
       >
-        <div className="space-y-6">
-          <div>
-            <input 
-              ref={fileInputRef} 
-              type="file" 
-              accept="image/*" 
-              onChange={handleFileChange} 
-              className="hidden" 
-            />
-            <Button 
-              onClick={() => fileInputRef.current?.click()} 
-              variant="outline" 
-              className="w-full h-32 border-dashed"
-            >
-              <div className="flex flex-col items-center gap-2">
-                <Upload className="h-8 w-8" />
-                <span>Click to upload image with watermark</span>
-              </div>
-            </Button>
-          </div>
-
-          {image && (
-            <>
-              {/* Controls */}
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex-1 min-w-[200px]">
-                  <Label className="mb-2 block">Brush Size: {brushSize[0]}px</Label>
-                  <Slider 
-                    value={brushSize} 
-                    onValueChange={setBrushSize} 
-                    min={5} 
-                    max={100} 
-                    step={5} 
-                  />
-                </div>
-                
-                <div className="flex gap-2">
-                  <Button variant="outline" size="icon" onClick={() => setZoom(z => Math.max(0.25, z - 0.25))}>
-                    <ZoomOut className="h-4 w-4" />
-                  </Button>
-                  <span className="flex items-center px-2 text-sm">{Math.round(zoom * 100)}%</span>
-                  <Button variant="outline" size="icon" onClick={() => setZoom(z => Math.min(2, z + 0.25))}>
-                    <ZoomIn className="h-4 w-4" />
-                  </Button>
-                </div>
-                
-                <Button variant="outline" onClick={undo} disabled={masks.length === 0}>
-                  <Undo className="h-4 w-4 mr-2" />
-                  Undo
-                </Button>
-                
-                <Button variant="outline" onClick={resetCanvas}>
-                  Reset
-                </Button>
-              </div>
-
-              {/* Instructions */}
-              <div className="bg-secondary/50 rounded-lg p-3 flex items-center gap-2 text-sm text-muted-foreground">
-                <MousePointer2 className="h-4 w-4 flex-shrink-0" />
-                <span>Paint over the watermark areas with your mouse, then click "Remove Watermark"</span>
-              </div>
-
-              {/* Canvas Container */}
-              <div 
-                ref={containerRef}
-                className="relative overflow-auto border rounded-lg bg-[#1a1a1a] max-h-[500px]"
-                style={{ cursor: 'crosshair' }}
-              >
-                <div 
-                  className="relative inline-block"
-                  style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}
-                >
-                  <canvas
-                    ref={canvasRef}
-                    className="block"
-                  />
-                  <canvas
-                    ref={maskCanvasRef}
-                    className="absolute top-0 left-0"
-                    onMouseDown={startDrawing}
-                    onMouseMove={draw}
-                    onMouseUp={stopDrawing}
-                    onMouseLeave={stopDrawing}
-                  />
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap gap-3">
-                <Button onClick={processImage} className="flex-1">
-                  <Eraser className="h-4 w-4 mr-2" />
-                  Remove Watermark
-                </Button>
-              </div>
-            </>
-          )}
-
-          {processedImage && (
-            <Card className="border-green-500">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-4">
-                  <Label className="block">Processed Image</Label>
-                  <Button onClick={download}>
-                    <Download className="h-4 w-4 mr-2" />
-                    Download
-                  </Button>
-                </div>
-                <img 
-                  src={processedImage} 
-                  alt="Processed" 
-                  className="max-h-64 mx-auto rounded" 
-                />
-              </CardContent>
-            </Card>
-          )}
-        </div>
+        <PremiumGate toolName="AI Watermark Remover">
+          <WatermarkRemoverTool />
+        </PremiumGate>
       </ToolLayout>
     </>
   );

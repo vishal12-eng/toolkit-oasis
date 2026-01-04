@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { Check, Sparkles, Zap, Crown, ArrowRight, Star } from "lucide-react";
+import { Check, Sparkles, Zap, Crown, ArrowRight, Star, X, Shield, Clock, Infinity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import Layout from "@/components/layout/Layout";
@@ -44,26 +44,45 @@ const Pricing = () => {
   };
 
   const freeFeatures = [
-    "200+ Free Tools",
-    "Text & Developer Tools",
-    "Image Editing Tools",
-    "SEO & Meta Generators",
-    "Math Calculators",
-    "Unit Converters",
-    "Social Media Tools",
-    "No account required",
+    { text: "200+ Free Tools", included: true },
+    { text: "Text & Developer Tools", included: true },
+    { text: "Image Editing Tools", included: true },
+    { text: "SEO & Meta Generators", included: true },
+    { text: "Math Calculators", included: true },
+    { text: "No account required", included: true },
+    { text: "AI-Powered Tools", included: false },
+    { text: "Priority Support", included: false },
   ];
 
   const premiumFeatures = [
-    "Everything in Free",
-    "AI Watermark Remover",
-    "AI Background Remover",
-    "AI Image Colorizer",
-    "AI Text Generator",
-    "AI Image Enhancer",
-    "AI Smart Crop",
-    "Priority Support",
-    "Early Access to New Tools",
+    { text: "Everything in Free", included: true, highlight: true },
+    { text: "AI Watermark Remover", included: true },
+    { text: "AI Background Remover", included: true },
+    { text: "AI Image Colorizer", included: true },
+    { text: "AI Text Generator", included: true },
+    { text: "AI Image Enhancer", included: true },
+    { text: "AI Smart Crop", included: true },
+    { text: "Priority Support", included: true },
+    { text: "Early Access to New Tools", included: true },
+  ];
+
+  const faqs = [
+    {
+      question: "What AI tools are included in Premium?",
+      answer: "Premium includes AI Watermark Remover, Background Remover, Image Colorizer, Text Generator, Image Enhancer, and Smart Crop—all powered by advanced AI models."
+    },
+    {
+      question: "Can I cancel anytime?",
+      answer: "Yes! You can cancel your subscription at any time. You'll continue to have access until the end of your billing period."
+    },
+    {
+      question: "Are the free tools really free?",
+      answer: "Absolutely! All non-AI tools are completely free forever, with no limits or hidden fees. No account required."
+    },
+    {
+      question: "Do you offer refunds?",
+      answer: "Yes, we offer a 7-day money-back guarantee. If you're not satisfied, contact us for a full refund."
+    }
   ];
 
   return (
@@ -75,62 +94,83 @@ const Pricing = () => {
 
       <section className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
+          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <motion.span 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/20 text-primary text-sm font-medium mb-6"
+            >
               <Sparkles className="w-4 h-4" />
               Simple, Transparent Pricing
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Choose Your <span className="gradient-text">Plan</span>
+            </motion.span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+              Choose Your <span className="gradient-text">Perfect Plan</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Start free with 200+ tools. Upgrade anytime to unlock powerful AI features.
+              Start free with 200+ tools. Upgrade anytime to unlock the full power of AI.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {/* Pricing Cards */}
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
             {/* Free Plan */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="relative rounded-2xl border border-border bg-card p-8"
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="relative rounded-2xl border border-border bg-card/50 backdrop-blur p-8 hover:border-border/80 transition-colors"
             >
               <div className="mb-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-secondary">
+                  <div className="p-3 rounded-xl bg-secondary">
                     <Zap className="w-6 h-6 text-muted-foreground" />
                   </div>
                   <h2 className="text-2xl font-bold">Free</h2>
                 </div>
-                <div className="flex items-baseline gap-2">
+                <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-5xl font-bold">$0</span>
-                  <span className="text-muted-foreground">/forever</span>
+                  <span className="text-muted-foreground text-lg">/forever</span>
                 </div>
-                <p className="mt-4 text-muted-foreground">
+                <p className="text-muted-foreground">
                   Perfect for casual users and basic needs
                 </p>
               </div>
 
               <ul className="space-y-4 mb-8">
                 {freeFeatures.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <div className="flex-shrink-0 w-5 h-5 rounded-full bg-secondary flex items-center justify-center">
-                      <Check className="w-3 h-3 text-muted-foreground" />
+                  <motion.li 
+                    key={index}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 + index * 0.05 }}
+                    className="flex items-center gap-3"
+                  >
+                    <div className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${
+                      feature.included ? 'bg-secondary' : 'bg-muted/50'
+                    }`}>
+                      {feature.included ? (
+                        <Check className="w-3 h-3 text-muted-foreground" />
+                      ) : (
+                        <X className="w-3 h-3 text-muted-foreground/50" />
+                      )}
                     </div>
-                    <span className="text-muted-foreground">{feature}</span>
-                  </li>
+                    <span className={feature.included ? 'text-muted-foreground' : 'text-muted-foreground/50 line-through'}>
+                      {feature.text}
+                    </span>
+                  </motion.li>
                 ))}
               </ul>
 
               <Button
                 variant="outline"
-                className="w-full"
+                className="w-full h-12 text-base"
                 onClick={() => navigate("/tools")}
               >
                 Browse Free Tools
@@ -139,62 +179,79 @@ const Pricing = () => {
 
             {/* Premium Plan */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative rounded-2xl border-2 border-primary bg-card p-8 overflow-hidden"
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="relative rounded-2xl border-2 border-primary bg-gradient-to-br from-card via-card to-primary/5 p-8 overflow-hidden shadow-xl shadow-primary/10"
             >
-              <div className="absolute top-0 right-0 bg-gradient-to-br from-primary to-accent text-primary-foreground px-4 py-1 text-sm font-medium rounded-bl-xl">
-                <div className="flex items-center gap-1">
-                  <Star className="w-3 h-3" />
-                  Popular
+              {/* Popular Badge */}
+              <div className="absolute top-0 right-0">
+                <div className="bg-gradient-to-br from-primary to-accent text-primary-foreground px-5 py-1.5 text-sm font-medium rounded-bl-xl flex items-center gap-1.5">
+                  <Star className="w-4 h-4" />
+                  Most Popular
                 </div>
               </div>
 
-              <div className="mb-8">
+              {/* Glow Effect */}
+              <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl" />
+              <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-accent/20 rounded-full blur-3xl" />
+
+              <div className="relative mb-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-gradient-to-br from-primary to-accent">
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/30">
                     <Crown className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <h2 className="text-2xl font-bold">Premium</h2>
                 </div>
-                <div className="flex items-baseline gap-2">
+                <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-5xl font-bold gradient-text">$9</span>
-                  <span className="text-muted-foreground">/month</span>
+                  <span className="text-muted-foreground text-lg">/month</span>
                 </div>
-                <p className="mt-4 text-muted-foreground">
+                <p className="text-muted-foreground">
                   Unlock the full power of AI tools
                 </p>
               </div>
 
-              <ul className="space-y-4 mb-8">
+              <ul className="relative space-y-4 mb-8">
                 {premiumFeatures.map((feature, index) => (
-                  <li key={index} className="flex items-center gap-3">
+                  <motion.li 
+                    key={index}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4 + index * 0.05 }}
+                    className="flex items-center gap-3"
+                  >
                     <div className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center">
                       <Check className="w-3 h-3 text-primary" />
                     </div>
-                    <span>{feature}</span>
-                  </li>
+                    <span className={feature.highlight ? 'font-medium text-primary' : ''}>
+                      {feature.text}
+                    </span>
+                  </motion.li>
                 ))}
               </ul>
 
               {isPremium ? (
-                <Button className="w-full btn-primary" disabled>
-                  <Crown className="w-4 h-4 mr-2" />
+                <Button className="w-full h-12 text-base btn-primary opacity-80" disabled>
+                  <Crown className="w-5 h-5 mr-2" />
                   Current Plan
                 </Button>
               ) : (
                 <Button
-                  className="w-full btn-primary"
+                  className="w-full h-12 text-base btn-primary gap-2"
                   onClick={handleUpgrade}
                   disabled={isUpgrading}
                 >
                   {isUpgrading ? (
-                    "Upgrading..."
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-2 border-primary-foreground border-t-transparent" />
+                      Upgrading...
+                    </>
                   ) : (
                     <>
+                      <Sparkles className="w-5 h-5" />
                       {user ? "Upgrade to Premium" : "Get Started"}
-                      <ArrowRight className="w-4 h-4 ml-2" />
+                      <ArrowRight className="w-5 h-5" />
                     </>
                   )}
                 </Button>
@@ -202,39 +259,46 @@ const Pricing = () => {
             </motion.div>
           </div>
 
+          {/* Trust Badges */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="flex flex-wrap justify-center gap-6 mb-20"
+          >
+            {[
+              { icon: Shield, text: "Secure Payments" },
+              { icon: Clock, text: "Cancel Anytime" },
+              { icon: Infinity, text: "Unlimited Usage" },
+            ].map((badge) => (
+              <div key={badge.text} className="flex items-center gap-2 text-muted-foreground">
+                <badge.icon className="w-5 h-5 text-primary" />
+                <span className="text-sm font-medium">{badge.text}</span>
+              </div>
+            ))}
+          </motion.div>
+
           {/* FAQ Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-20 text-center"
+            transition={{ duration: 0.5, delay: 0.6 }}
+            className="max-w-4xl mx-auto"
           >
-            <h3 className="text-2xl font-bold mb-8">Frequently Asked Questions</h3>
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
-              <div className="p-6 rounded-xl bg-card border border-border">
-                <h4 className="font-semibold mb-2">What AI tools are included in Premium?</h4>
-                <p className="text-muted-foreground text-sm">
-                  Premium includes AI Watermark Remover, Background Remover, Image Colorizer, Text Generator, Image Enhancer, and Smart Crop—all powered by advanced AI models.
-                </p>
-              </div>
-              <div className="p-6 rounded-xl bg-card border border-border">
-                <h4 className="font-semibold mb-2">Can I cancel anytime?</h4>
-                <p className="text-muted-foreground text-sm">
-                  Yes! You can cancel your subscription at any time. You'll continue to have access until the end of your billing period.
-                </p>
-              </div>
-              <div className="p-6 rounded-xl bg-card border border-border">
-                <h4 className="font-semibold mb-2">Are the free tools really free?</h4>
-                <p className="text-muted-foreground text-sm">
-                  Absolutely! All non-AI tools are completely free forever, with no limits or hidden fees. No account required.
-                </p>
-              </div>
-              <div className="p-6 rounded-xl bg-card border border-border">
-                <h4 className="font-semibold mb-2">Do you offer refunds?</h4>
-                <p className="text-muted-foreground text-sm">
-                  Yes, we offer a 7-day money-back guarantee. If you're not satisfied, contact us for a full refund.
-                </p>
-              </div>
+            <h3 className="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {faqs.map((faq, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7 + index * 0.1 }}
+                  className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors"
+                >
+                  <h4 className="font-semibold mb-3 text-lg">{faq.question}</h4>
+                  <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>

@@ -159,15 +159,47 @@ const Header = () => {
                 Categories
               </Link>
               <Link
+                to="/pricing"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-4 py-2 rounded-lg hover:bg-secondary transition-colors flex items-center gap-2"
+              >
+                <Crown className="w-4 h-4" />
+                Pricing
+              </Link>
+              <Link
                 to="/about"
                 onClick={() => setIsMenuOpen(false)}
                 className="px-4 py-2 rounded-lg hover:bg-secondary transition-colors"
               >
                 About
               </Link>
+              
+              {/* Auth Links */}
+              <div className="border-t border-border mt-2 pt-2">
+                {user ? (
+                  <Link
+                    to="/profile"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors flex items-center gap-2"
+                  >
+                    <User className="w-4 h-4" />
+                    <span>{isPremium ? 'Premium Account' : 'My Account'}</span>
+                    {isPremium && <Crown className="w-3 h-3 text-primary" />}
+                  </Link>
+                ) : (
+                  <Link
+                    to="/auth"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="btn-primary w-full text-center"
+                  >
+                    Sign In
+                  </Link>
+                )}
+              </div>
+              
               <div className="border-t border-border mt-2 pt-2">
                 <p className="px-4 py-2 text-xs text-muted-foreground">Browse by Category:</p>
-                {categories.map(category => (
+                {categories.slice(0, 6).map(category => (
                   <Link
                     key={category.id}
                     to={`/category/${category.id}`}
@@ -177,6 +209,13 @@ const Header = () => {
                     {category.name}
                   </Link>
                 ))}
+                <Link
+                  to="/categories"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="px-4 py-2 text-primary text-sm block"
+                >
+                  View All Categories →
+                </Link>
               </div>
             </nav>
           </motion.div>
