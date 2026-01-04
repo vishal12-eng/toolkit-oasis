@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Category from "./pages/Category";
@@ -15,6 +16,19 @@ import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Sitemap from "./pages/Sitemap";
+import Auth from "./pages/Auth";
+import Pricing from "./pages/Pricing";
+import Profile from "./pages/Profile";
+
+// PDF Tools
+import PdfToImage from "./pages/tools/PdfToImage";
+import MergePdf from "./pages/tools/MergePdf";
+import CompressPdf from "./pages/tools/CompressPdf";
+
+// AI Tools
+import AiTextGenerator from "./pages/tools/AiTextGenerator";
+import AiImageEnhancer from "./pages/tools/AiImageEnhancer";
+import AiSmartCrop from "./pages/tools/AiSmartCrop";
 
 // Text Tools
 import WordCounter from "./pages/tools/WordCounter";
@@ -273,11 +287,15 @@ const queryClient = new QueryClient();
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/profile" element={<Profile />} />
             <Route path="/" element={<Index />} />
             <Route path="/search" element={<Search />} />
             <Route path="/tools" element={<AllTools />} />
@@ -541,12 +559,23 @@ const App = () => (
             <Route path="/tools/phone-formatter" element={<PhoneFormatter />} />
             <Route path="/tools/credit-card-validator" element={<CreditCardValidator />} />
 
+            {/* PDF Tools */}
+            <Route path="/tools/pdf-to-image" element={<PdfToImage />} />
+            <Route path="/tools/merge-pdf" element={<MergePdf />} />
+            <Route path="/tools/compress-pdf" element={<CompressPdf />} />
+
+            {/* AI Tools */}
+            <Route path="/tools/ai-text-generator" element={<AiTextGenerator />} />
+            <Route path="/tools/ai-image-enhancer" element={<AiImageEnhancer />} />
+            <Route path="/tools/ai-smart-crop" element={<AiSmartCrop />} />
+
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
-    </QueryClientProvider>
-  </HelmetProvider>
+    </AuthProvider>
+  </QueryClientProvider>
+</HelmetProvider>
 );
 
 export default App;
