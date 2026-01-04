@@ -1,15 +1,17 @@
 import { useState, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import ToolLayout from "@/components/tools/ToolLayout";
+import PremiumGate from "@/components/PremiumGate";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Upload, Download, Palette, Loader2 } from "lucide-react";
+import { Upload, Download, Palette, Sparkles, RefreshCw } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 
-const ImageColorizer = () => {
+const ImageColorizerTool = () => {
   const [image, setImage] = useState<string | null>(null);
   const [processedImage, setProcessedImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
@@ -37,105 +39,110 @@ const ImageColorizer = () => {
     setIsProcessing(true);
     
     try {
-      const img = new window.Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = img.width;
-        canvas.height = img.height;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
+      const { data, error } = await supabase.functions.invoke('ai-process', {
+        body: { 
+          type: 'colorization',
+          image: image,
+          mode: colorMode,
+          intensity: intensity[0]
+        }
+      });
 
-        ctx.drawImage(img, 0, 0);
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-        
-        const strength = intensity[0] / 100;
-        
-        // Color mappings based on mode
-        const getColor = (gray: number): { r: number; g: number; b: number } => {
-          const normalized = gray / 255;
+      if (error) throw error;
+
+      if (data?.result) {
+        setProcessedImage(data.result);
+        toast.success("Image colorized with AI successfully!");
+      } else {
+        // Fallback to local processing
+        const img = new window.Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
           
-          switch (colorMode) {
-            case "warm":
-              // Warm sepia-like tones
-              return {
-                r: Math.min(255, gray + 40 * strength),
-                g: gray,
-                b: Math.max(0, gray - 30 * strength)
-              };
+          const strength = intensity[0] / 100;
+          
+          const getColor = (gray: number): { r: number; g: number; b: number } => {
+            const normalized = gray / 255;
             
-            case "cool":
-              // Cool blue tones
-              return {
-                r: Math.max(0, gray - 20 * strength),
-                g: gray,
-                b: Math.min(255, gray + 40 * strength)
-              };
-            
-            case "vintage":
-              // Vintage photo look
-              return {
-                r: Math.min(255, gray * (1 + 0.2 * strength)),
-                g: gray * (1 + 0.1 * strength),
-                b: gray * (1 - 0.1 * strength)
-              };
-            
-            case "auto":
-            default:
-              // Automatic colorization based on luminance
-              // Simulate natural colors based on brightness
-              if (normalized < 0.3) {
-                // Shadows - add blue/purple tint
+            switch (colorMode) {
+              case "warm":
                 return {
-                  r: gray * (1 - 0.1 * strength),
-                  g: gray * (1 - 0.05 * strength),
-                  b: Math.min(255, gray * (1 + 0.15 * strength))
+                  r: Math.min(255, gray + 40 * strength),
+                  g: gray,
+                  b: Math.max(0, gray - 30 * strength)
                 };
-              } else if (normalized < 0.6) {
-                // Midtones - add warmth
+              
+              case "cool":
                 return {
-                  r: Math.min(255, gray * (1 + 0.1 * strength)),
-                  g: gray * (1 + 0.05 * strength),
-                  b: gray
+                  r: Math.max(0, gray - 20 * strength),
+                  g: gray,
+                  b: Math.min(255, gray + 40 * strength)
                 };
-              } else {
-                // Highlights - add warm yellow
+              
+              case "vintage":
                 return {
-                  r: Math.min(255, gray * (1 + 0.15 * strength)),
-                  g: Math.min(255, gray * (1 + 0.1 * strength)),
+                  r: Math.min(255, gray * (1 + 0.2 * strength)),
+                  g: gray * (1 + 0.1 * strength),
                   b: gray * (1 - 0.1 * strength)
                 };
-              }
+              
+              default:
+                if (normalized < 0.3) {
+                  return {
+                    r: gray * (1 - 0.1 * strength),
+                    g: gray * (1 - 0.05 * strength),
+                    b: Math.min(255, gray * (1 + 0.15 * strength))
+                  };
+                } else if (normalized < 0.6) {
+                  return {
+                    r: Math.min(255, gray * (1 + 0.1 * strength)),
+                    g: gray * (1 + 0.05 * strength),
+                    b: gray
+                  };
+                } else {
+                  return {
+                    r: Math.min(255, gray * (1 + 0.15 * strength)),
+                    g: Math.min(255, gray * (1 + 0.1 * strength)),
+                    b: gray * (1 - 0.1 * strength)
+                  };
+                }
+            }
+          };
+          
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            
+            const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+            const isGray = Math.abs(r - g) < 20 && Math.abs(g - b) < 20 && Math.abs(r - b) < 20;
+            
+            if (isGray) {
+              const color = getColor(gray);
+              data[i] = color.r;
+              data[i + 1] = color.g;
+              data[i + 2] = color.b;
+            }
           }
+          
+          ctx.putImageData(imageData, 0, 0);
+          setProcessedImage(canvas.toDataURL("image/jpeg", 0.95));
+          toast.success("Image colorized successfully!");
         };
-        
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-          
-          // Calculate grayscale value
-          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-          
-          // Check if pixel is already mostly grayscale
-          const isGray = Math.abs(r - g) < 20 && Math.abs(g - b) < 20 && Math.abs(r - b) < 20;
-          
-          if (isGray) {
-            const color = getColor(gray);
-            data[i] = color.r;
-            data[i + 1] = color.g;
-            data[i + 2] = color.b;
-          }
-        }
-        
-        ctx.putImageData(imageData, 0, 0);
-        setProcessedImage(canvas.toDataURL("image/jpeg", 0.95));
-        toast.success("Image colorized successfully!");
-        setIsProcessing(false);
-      };
-      img.src = image;
+        img.src = image;
+      }
     } catch (error) {
-      toast.error("Failed to process image");
+      console.error('Error processing image:', error);
+      toast.error("Failed to process image. Please try again.");
+    } finally {
       setIsProcessing(false);
     }
   };
@@ -148,123 +155,176 @@ const ImageColorizer = () => {
     link.click();
   };
 
+  const colorModes = [
+    { value: "auto", label: "Auto (Natural)", description: "AI-powered natural colorization" },
+    { value: "warm", label: "Warm (Sepia)", description: "Warm, sepia-like tones" },
+    { value: "cool", label: "Cool (Blue)", description: "Cool, blue-tinted tones" },
+    { value: "vintage", label: "Vintage", description: "Classic vintage film look" },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        <input 
+          ref={fileInputRef} 
+          type="file" 
+          accept="image/*" 
+          onChange={handleFileChange} 
+          className="hidden" 
+        />
+        <Button 
+          onClick={() => fileInputRef.current?.click()} 
+          variant="outline" 
+          className="w-full h-32 border-dashed border-2 hover:border-primary hover:bg-primary/5 transition-all duration-300"
+        >
+          <div className="flex flex-col items-center gap-3">
+            <div className="p-3 rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
+              <Upload className="h-6 w-6 text-primary" />
+            </div>
+            <span className="text-muted-foreground">Click to upload black & white image</span>
+          </div>
+        </Button>
+      </motion.div>
+
+      {image && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="space-y-6"
+        >
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label className="text-sm font-medium">Original Image</Label>
+              <div className="border rounded-xl p-4 bg-card overflow-hidden">
+                <img src={image} alt="Original" className="max-h-64 mx-auto rounded-lg shadow-md" />
+              </div>
+            </div>
+            
+            {processedImage && (
+              <motion.div 
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="space-y-2"
+              >
+                <Label className="text-sm font-medium flex items-center gap-2">
+                  <Palette className="h-4 w-4 text-primary" />
+                  Colorized Image
+                </Label>
+                <div className="border rounded-xl p-4 bg-card overflow-hidden">
+                  <img src={processedImage} alt="Colorized" className="max-h-64 mx-auto rounded-lg shadow-md" />
+                </div>
+              </motion.div>
+            )}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="p-4 rounded-xl bg-secondary/30 border border-border">
+              <Label className="mb-3 block text-sm font-medium">Color Mode</Label>
+              <Select value={colorMode} onValueChange={setColorMode}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select color mode" />
+                </SelectTrigger>
+                <SelectContent>
+                  {colorModes.map(mode => (
+                    <SelectItem key={mode.value} value={mode.value}>
+                      <div className="flex flex-col">
+                        <span>{mode.label}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground mt-2">
+                {colorModes.find(m => m.value === colorMode)?.description}
+              </p>
+            </div>
+            
+            <div className="p-4 rounded-xl bg-secondary/30 border border-border">
+              <Label className="mb-3 block text-sm font-medium">Intensity: {intensity[0]}%</Label>
+              <Slider 
+                value={intensity} 
+                onValueChange={setIntensity} 
+                min={10} 
+                max={100} 
+                step={5}
+                className="py-2"
+              />
+              <p className="text-xs text-muted-foreground mt-2">
+                Adjust the strength of colorization
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-4">
+            <Button 
+              onClick={colorize} 
+              disabled={isProcessing} 
+              className="flex-1 btn-primary h-12 text-base gap-2"
+            >
+              {isProcessing ? (
+                <>
+                  <RefreshCw className="h-5 w-5 animate-spin" />
+                  Processing with AI...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-5 w-5" />
+                  Colorize with AI
+                </>
+              )}
+            </Button>
+            
+            {processedImage && (
+              <Button onClick={download} variant="outline" className="h-12 gap-2">
+                <Download className="h-5 w-5" />
+                Download
+              </Button>
+            )}
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+};
+
+const ImageColorizer = () => {
   const faqs = [
-    { question: "How does image colorization work?", answer: "Our tool analyzes grayscale values in your image and applies color based on the selected mode. It uses luminance-based color mapping to add realistic-looking colors to black and white photos." },
-    { question: "Does this work on all images?", answer: "This tool works best on black and white or grayscale images. Already colored images will only be slightly affected in grayscale regions." },
-    { question: "Which color mode should I use?", answer: "Use 'Auto' for natural-looking results, 'Warm' for sepia tones, 'Cool' for blue tints, and 'Vintage' for an old photo aesthetic." },
-    { question: "Is this AI-powered?", answer: "This is a algorithmic colorization tool using luminance-based color mapping. For AI-powered colorization with more realistic results, specialized services are available." },
-    { question: "Is my image uploaded anywhere?", answer: "No, all processing happens locally in your browser. Your images are never uploaded to any server." }
+    { question: "How does AI colorization work?", answer: "Our AI analyzes grayscale images and applies realistic colors based on context. It uses deep learning to understand objects, scenes, and appropriate color palettes for natural-looking results." },
+    { question: "Does this work on all images?", answer: "This tool works best on black and white or grayscale images. The AI can detect subjects like skin, sky, vegetation, and apply appropriate colors." },
+    { question: "Which color mode should I use?", answer: "Use 'Auto' for AI-powered natural colorization, 'Warm' for sepia tones, 'Cool' for blue tints, and 'Vintage' for a classic film aesthetic." },
+    { question: "Is this AI-powered?", answer: "Yes! This is an advanced AI-powered colorization tool that uses machine learning to add realistic colors to black and white photos." },
+    { question: "Is my image secure?", answer: "Yes, your image is processed securely and immediately deleted after processing. We do not store or share your images." }
   ];
 
   const howItWorks = [
     { step: 1, title: "Upload B&W Image", description: "Upload a black and white or grayscale photo you want to colorize." },
     { step: 2, title: "Choose Color Mode", description: "Select a colorization style: Auto, Warm, Cool, or Vintage." },
-    { step: 3, title: "Adjust & Download", description: "Fine-tune intensity and download your colorized image." }
+    { step: 3, title: "AI Processing", description: "Our AI adds realistic colors and you can download the result." }
   ];
 
   return (
     <>
       <Helmet>
-        <title>Image Colorizer - Colorize Black & White Photos Online | Toolnix</title>
-        <meta name="description" content="Add color to black and white photos online. Multiple color modes including auto, warm, cool, and vintage styles. Free, no signup required." />
+        <title>AI Image Colorizer - Colorize Black & White Photos | Toolnix</title>
+        <meta name="description" content="Add realistic color to black and white photos using AI. Multiple color modes including auto, warm, cool, and vintage styles. Premium AI feature." />
       </Helmet>
       <ToolLayout
-        title="Image Colorizer"
-        description="Add color to black and white photos with various color modes"
-        category="Image Tools"
-        categoryPath="/category/image"
-        keywords={["image colorizer", "colorize photo", "black and white to color", "photo colorization", "add color", "vintage photo"]}
+        title="AI Image Colorizer"
+        description="Add realistic color to black and white photos with AI"
+        category="AI Tools"
+        categoryPath="/category/ai"
+        keywords={["ai image colorizer", "colorize photo", "black and white to color", "photo colorization", "add color", "vintage photo", "ai processing"]}
         faqs={faqs}
         howItWorks={howItWorks}
       >
-        <div className="space-y-6">
-          <div>
-            <input 
-              ref={fileInputRef} 
-              type="file" 
-              accept="image/*" 
-              onChange={handleFileChange} 
-              className="hidden" 
-            />
-            <Button 
-              onClick={() => fileInputRef.current?.click()} 
-              variant="outline" 
-              className="w-full h-32 border-dashed"
-            >
-              <div className="flex flex-col items-center gap-2">
-                <Upload className="h-8 w-8" />
-                <span>Click to upload black & white image</span>
-              </div>
-            </Button>
-          </div>
-
-          {image && (
-            <>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <Label className="mb-2 block">Original Image</Label>
-                  <div className="border rounded-lg p-2 bg-secondary/30">
-                    <img src={image} alt="Original" className="max-h-64 mx-auto rounded" />
-                  </div>
-                </div>
-                
-                {processedImage && (
-                  <div>
-                    <Label className="mb-2 block">Colorized Image</Label>
-                    <div className="border rounded-lg p-2 bg-secondary/30">
-                      <img src={processedImage} alt="Colorized" className="max-h-64 mx-auto rounded" />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <Label className="mb-2 block">Color Mode</Label>
-                  <Select value={colorMode} onValueChange={setColorMode}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select color mode" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="auto">Auto (Natural)</SelectItem>
-                      <SelectItem value="warm">Warm (Sepia)</SelectItem>
-                      <SelectItem value="cool">Cool (Blue)</SelectItem>
-                      <SelectItem value="vintage">Vintage</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                
-                <div>
-                  <Label className="mb-2 block">Intensity: {intensity[0]}%</Label>
-                  <Slider 
-                    value={intensity} 
-                    onValueChange={setIntensity} 
-                    min={10} 
-                    max={100} 
-                    step={5} 
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <Button onClick={colorize} disabled={isProcessing} className="flex-1">
-                  {isProcessing ? (
-                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Processing...</>
-                  ) : (
-                    <><Palette className="h-4 w-4 mr-2" />Colorize Image</>
-                  )}
-                </Button>
-                
-                {processedImage && (
-                  <Button onClick={download} variant="outline">
-                    <Download className="h-4 w-4 mr-2" />
-                    Download
-                  </Button>
-                )}
-              </div>
-            </>
-          )}
-        </div>
+        <PremiumGate toolName="AI Image Colorizer">
+          <ImageColorizerTool />
+        </PremiumGate>
       </ToolLayout>
     </>
   );

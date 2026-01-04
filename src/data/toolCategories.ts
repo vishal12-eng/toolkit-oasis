@@ -1,6 +1,6 @@
 import { 
   Type, Image, Search, Code, Calculator, Share2, RefreshCw, Sparkles,
-  FileText, Palette, Lock, Clock, Globe, Hash, Link, Zap
+  FileText, Palette, Lock, Clock, Globe, Hash, Link, Zap, Wand2
 } from "lucide-react";
 
 export interface Tool {
@@ -10,6 +10,7 @@ export interface Tool {
   category: string;
   keywords: string[];
   path: string;
+  isPremium?: boolean;
 }
 
 export interface Category {
@@ -37,6 +38,22 @@ export const categories: Category[] = [
     icon: Image,
     color: "from-pink-500 to-rose-500",
     toolCount: 20
+  },
+  {
+    id: "pdf",
+    name: "PDF Tools",
+    description: "PDF conversion, merging, compression",
+    icon: FileText,
+    color: "from-red-500 to-orange-500",
+    toolCount: 3
+  },
+  {
+    id: "ai",
+    name: "AI Tools",
+    description: "AI-powered image and text processing",
+    icon: Wand2,
+    color: "from-purple-500 to-pink-500",
+    toolCount: 6
   },
   {
     id: "seo",
@@ -317,10 +334,31 @@ export const tools: Tool[] = [
   { id: "random-time", name: "Random Time Generator", description: "Generate random times", category: "generators", keywords: ["random", "time", "generate", "clock"], path: "/tools/random-time" },
   { id: "random-emoji", name: "Random Emoji Generator", description: "Generate random emojis", category: "generators", keywords: ["random", "emoji", "generate", "fun"], path: "/tools/random-emoji" },
   { id: "dice-roller", name: "Dice Roller", description: "Roll virtual dice", category: "generators", keywords: ["dice", "roll", "random", "game"], path: "/tools/dice-roller" },
+
+  // PDF Tools
+  { id: "pdf-to-image", name: "PDF to Image", description: "Convert PDF pages to images", category: "pdf", keywords: ["pdf", "image", "convert", "export"], path: "/tools/pdf-to-image" },
+  { id: "merge-pdf", name: "Merge PDF", description: "Combine multiple PDF files into one", category: "pdf", keywords: ["pdf", "merge", "combine", "join"], path: "/tools/merge-pdf" },
+  { id: "compress-pdf", name: "Compress PDF", description: "Reduce PDF file size", category: "pdf", keywords: ["pdf", "compress", "reduce", "size"], path: "/tools/compress-pdf" },
+
+  // AI Tools (Premium)
+  { id: "watermark-remover-ai", name: "AI Watermark Remover", description: "Remove watermarks using AI content-aware fill", category: "ai", keywords: ["ai", "watermark", "remove", "image"], path: "/tools/watermark-remover", isPremium: true },
+  { id: "background-remover-ai", name: "AI Background Remover", description: "Remove backgrounds automatically with AI", category: "ai", keywords: ["ai", "background", "remove", "transparent"], path: "/tools/background-remover", isPremium: true },
+  { id: "image-colorizer-ai", name: "AI Image Colorizer", description: "Add color to black and white photos with AI", category: "ai", keywords: ["ai", "colorize", "black white", "color"], path: "/tools/image-colorizer", isPremium: true },
+  { id: "ai-text-generator", name: "AI Text Generator", description: "Generate text content using AI", category: "ai", keywords: ["ai", "text", "generate", "content"], path: "/tools/ai-text-generator", isPremium: true },
+  { id: "ai-image-enhancer", name: "AI Image Enhancer", description: "Enhance image quality with AI", category: "ai", keywords: ["ai", "image", "enhance", "quality"], path: "/tools/ai-image-enhancer", isPremium: true },
+  { id: "ai-smart-crop", name: "AI Smart Crop", description: "Intelligently crop images with AI", category: "ai", keywords: ["ai", "crop", "smart", "image"], path: "/tools/ai-smart-crop", isPremium: true },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
   return tools.filter(tool => tool.category === categoryId);
+};
+
+export const getPremiumTools = (): Tool[] => {
+  return tools.filter(tool => tool.isPremium);
+};
+
+export const getFreeTools = (): Tool[] => {
+  return tools.filter(tool => !tool.isPremium);
 };
 
 export const searchTools = (query: string): Tool[] => {

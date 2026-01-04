@@ -284,19 +284,20 @@ import CreditCardValidator from "./pages/tools/CreditCardValidator";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Routes>
-              <Route path="/auth" element={<Auth />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/profile" element={<Profile />} />
-            <Route path="/" element={<Index />} />
+function App() {
+  return (
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <AuthProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Sonner />
+              <Routes>
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/" element={<Index />} />
             <Route path="/search" element={<Search />} />
             <Route path="/tools" element={<AllTools />} />
             <Route path="/categories" element={<Categories />} />
@@ -571,11 +572,12 @@ const App = () => (
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+            </TooltipProvider>
+          </AuthProvider>
         </BrowserRouter>
-      </TooltipProvider>
-    </AuthProvider>
-  </QueryClientProvider>
-</HelmetProvider>
-);
+      </QueryClientProvider>
+    </HelmetProvider>
+  );
+}
 
 export default App;

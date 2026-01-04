@@ -137,7 +137,7 @@ const HeroSection = () => {
         >
           {[
             { value: "200+", label: "Free Tools" },
-            { value: "8", label: "Categories" },
+            { value: "10", label: "Categories" },
             { value: "100%", label: "Free Forever" },
             { value: "0", label: "Signups Required" }
           ].map((stat, i) => (

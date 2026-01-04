@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Crown, Lock, Sparkles, ArrowRight } from "lucide-react";
+import { Crown, Lock, Sparkles, ArrowRight, Zap, Star, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -16,7 +16,11 @@ const PremiumGate = ({ toolName, children }: PremiumGateProps) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+          className="rounded-full h-10 w-10 border-2 border-primary border-t-transparent"
+        />
       </div>
     );
   }
@@ -32,77 +36,134 @@ const PremiumGate = ({ toolName, children }: PremiumGateProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="max-w-lg mx-auto text-center py-12"
+      className="max-w-2xl mx-auto text-center py-12 px-4"
     >
-      <div className="relative mb-8">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20 blur-3xl rounded-full" />
-        <div className="relative inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-primary to-accent">
-          <Crown className="w-12 h-12 text-primary-foreground" />
-        </div>
+      {/* Animated Background Glow */}
+      <div className="relative mb-10">
+        <motion.div
+          animate={{ 
+            scale: [1, 1.1, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ duration: 3, repeat: Infinity }}
+          className="absolute inset-0 bg-gradient-to-r from-primary/30 via-accent/30 to-primary/30 blur-3xl rounded-full"
+        />
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="relative inline-flex items-center justify-center w-28 h-28 rounded-2xl bg-gradient-to-br from-primary via-primary to-accent shadow-2xl shadow-primary/30"
+        >
+          <motion.div
+            animate={{ rotate: [0, 10, -10, 0] }}
+            transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+          >
+            <Crown className="w-14 h-14 text-primary-foreground" />
+          </motion.div>
+        </motion.div>
       </div>
 
-      <div className="space-y-4 mb-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
+      <div className="space-y-5 mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium"
+        >
           <Lock className="w-4 h-4" />
-          Premium Feature
-        </div>
+          Premium AI Feature
+        </motion.div>
         
-        <h2 className="text-2xl md:text-3xl font-bold">
-          Unlock {toolName}
-        </h2>
+        <motion.h2
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="text-3xl md:text-4xl font-bold"
+        >
+          Unlock <span className="gradient-text">{toolName}</span>
+        </motion.h2>
         
-        <p className="text-muted-foreground max-w-md mx-auto">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="text-lg text-muted-foreground max-w-lg mx-auto"
+        >
           This AI-powered tool is available exclusively for Premium members. 
           Upgrade now to access all AI tools and unlock powerful features.
-        </p>
+        </motion.p>
       </div>
 
-      <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-4 max-w-xs mx-auto text-sm">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>AI-Powered</span>
-          </div>
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>Unlimited Use</span>
-          </div>
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>High Quality</span>
-          </div>
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>Fast Processing</span>
-          </div>
-        </div>
+      {/* Features Grid */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6 }}
+        className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10"
+      >
+        {[
+          { icon: Sparkles, label: "AI-Powered", color: "from-purple-500 to-pink-500" },
+          { icon: Zap, label: "Instant Results", color: "from-yellow-500 to-orange-500" },
+          { icon: Star, label: "Premium Quality", color: "from-blue-500 to-cyan-500" },
+          { icon: Shield, label: "Secure & Private", color: "from-green-500 to-emerald-500" },
+        ].map((feature, index) => (
+          <motion.div
+            key={feature.label}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.7 + index * 0.1 }}
+            className="p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/30 transition-colors"
+          >
+            <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${feature.color} flex items-center justify-center mx-auto mb-2`}>
+              <feature.icon className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-sm font-medium">{feature.label}</span>
+          </motion.div>
+        ))}
+      </motion.div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
-          {user ? (
-            <Button asChild className="btn-primary">
-              <Link to="/pricing">
-                <Crown className="w-4 h-4 mr-2" />
-                Upgrade to Premium
-                <ArrowRight className="w-4 h-4 ml-2" />
+      {/* CTA Buttons */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1 }}
+        className="flex flex-col sm:flex-row gap-4 justify-center"
+      >
+        {user ? (
+          <Button asChild className="btn-primary h-12 px-8 text-base gap-2">
+            <Link to="/pricing">
+              <Crown className="w-5 h-5" />
+              Upgrade to Premium
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </Button>
+        ) : (
+          <>
+            <Button asChild className="btn-primary h-12 px-8 text-base gap-2">
+              <Link to="/auth">
+                <Sparkles className="w-5 h-5" />
+                Sign Up for Premium
+                <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
-          ) : (
-            <>
-              <Button asChild className="btn-primary">
-                <Link to="/auth">
-                  Sign Up for Premium
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/pricing">
-                  View Pricing
-                </Link>
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
+            <Button asChild variant="outline" className="h-12 px-8 text-base">
+              <Link to="/pricing">
+                View Pricing
+              </Link>
+            </Button>
+          </>
+        )}
+      </motion.div>
+
+      {/* Trust Badge */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2 }}
+        className="mt-8 text-sm text-muted-foreground"
+      >
+        ✨ Join thousands of creators using Toolnix AI tools
+      </motion.p>
     </motion.div>
   );
 };
