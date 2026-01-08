@@ -18,14 +18,16 @@ serve(async (req) => {
       throw new Error('AI service is not configured');
     }
 
-    const { action, imageBase64, prompt } = await req.json();
-    console.log(`Processing AI action: ${action}`);
+    const body = await req.json();
+    const { action, type, imageBase64, prompt, ...otherParams } = body;
+    const processType = action || type;
+    console.log(`Processing AI action: ${processType}`);
 
     let systemPrompt = '';
     let userPrompt = '';
     let useImageModel = false;
 
-    switch (action) {
+    switch (processType) {
       case 'remove-watermark':
         systemPrompt = 'You are an expert at image editing. Describe how to remove the watermark from this image and provide guidance.';
         userPrompt = prompt || 'Analyze this image and describe where the watermark is located and how it could be removed while preserving the underlying content.';
@@ -57,8 +59,29 @@ serve(async (req) => {
         userPrompt = prompt || 'Generate some helpful content.';
         break;
       
+      case 'logo-generate':
+        systemPrompt = 'You are an expert graphic designer specializing in logo creation. Create professional, memorable logos.';
+        userPrompt = prompt || 'Create a modern, professional logo design.';
+        useImageModel = true;
+        break;
+      
+      case 'resume-generate':
+        systemPrompt = `You are a professional resume writer and career coach. Create compelling, ATS-friendly resume content that highlights achievements and skills effectively. Write in a ${otherParams.tone || 'professional'} tone.`;
+        userPrompt = `Create professional resume content for someone applying for a ${otherParams.jobTitle || 'position'}. 
+Experience: ${otherParams.experience || 'Not provided'}
+Skills: ${otherParams.skills || 'Not provided'}
+Education: ${otherParams.education || 'Not provided'}
+
+Generate a professional summary, experience bullet points with quantified achievements, and a skills section. Format it cleanly with clear section headers.`;
+        break;
+      
+      case 'code-explain':
+        systemPrompt = `You are an expert programmer and educator. Explain code clearly and thoroughly at a ${otherParams.detailLevel || 'detailed'} level. Language: ${otherParams.language || 'Auto-detect'}.`;
+        userPrompt = `Explain the following code:\n\n${otherParams.code || prompt}\n\nProvide:\n1. A summary of what the code does\n2. Line-by-line or section-by-section explanation\n3. Key concepts used\n4. Potential improvements or issues\n5. Example use cases`;
+        break;
+      
       default:
-        throw new Error(`Unknown action: ${action}`);
+        throw new Error(`Unknown action: ${processType}`);
     }
 
     // Build messages array
@@ -84,7 +107,7 @@ serve(async (req) => {
     console.log('Calling Lovable AI Gateway...');
     
     const requestBody: any = {
-      model: useImageModel ? 'google/gemini-2.5-flash-image' : 'google/gemini-2.5-flash',
+      model: useImageModel ? 'google/gemini-2.5-flash-image-preview' : 'google/gemini-2.5-flash',
       messages,
     };
 
@@ -126,6 +149,7 @@ serve(async (req) => {
     console.log('AI response received successfully');
 
     const result: any = {
+      content: data.choices?.[0]?.message?.content || '',
       text: data.choices?.[0]?.message?.content || '',
     };
 

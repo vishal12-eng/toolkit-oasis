@@ -22,22 +22,17 @@ const Pricing = () => {
 
     setIsUpgrading(true);
     try {
-      // For demo purposes, upgrade directly (in production, integrate Stripe)
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          subscription_plan: 'premium',
-          subscription_start_date: new Date().toISOString(),
-          subscription_end_date: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
-        })
-        .eq('user_id', user.id);
-
+      const { data, error } = await supabase.functions.invoke('create-checkout');
       if (error) throw error;
-
-      await refreshProfile();
-      toast.success("🎉 Welcome to Premium! You now have access to all AI tools.");
+      
+      if (data?.url) {
+        window.open(data.url, '_blank');
+      } else {
+        throw new Error('No checkout URL returned');
+      }
     } catch (error) {
-      toast.error("Failed to upgrade. Please try again.");
+      console.error("Checkout error:", error);
+      toast.error("Failed to start checkout. Please try again.");
     } finally {
       setIsUpgrading(false);
     }

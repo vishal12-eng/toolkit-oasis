@@ -53,7 +53,7 @@ export const categories: Category[] = [
     description: "AI-powered image and text processing",
     icon: Wand2,
     color: "from-purple-500 to-pink-500",
-    toolCount: 6
+    toolCount: 9
   },
   {
     id: "seo",
