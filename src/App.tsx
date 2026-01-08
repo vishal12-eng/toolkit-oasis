@@ -19,6 +19,8 @@ import Sitemap from "./pages/Sitemap";
 import Auth from "./pages/Auth";
 import Pricing from "./pages/Pricing";
 import Profile from "./pages/Profile";
+import Dashboard from "./pages/Dashboard";
+import PaymentSuccess from "./pages/PaymentSuccess";
 
 // PDF Tools
 import PdfToImage from "./pages/tools/PdfToImage";
@@ -29,6 +31,9 @@ import CompressPdf from "./pages/tools/CompressPdf";
 import AiTextGenerator from "./pages/tools/AiTextGenerator";
 import AiImageEnhancer from "./pages/tools/AiImageEnhancer";
 import AiSmartCrop from "./pages/tools/AiSmartCrop";
+import AiLogoMaker from "./pages/tools/AiLogoMaker";
+import AiResumeBuilder from "./pages/tools/AiResumeBuilder";
+import AiCodeExplainer from "./pages/tools/AiCodeExplainer";
 
 // Text Tools
 import WordCounter from "./pages/tools/WordCounter";
@@ -297,6 +302,8 @@ function App() {
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/pricing" element={<Pricing />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/payment-success" element={<PaymentSuccess />} />
                 <Route path="/" element={<Index />} />
             <Route path="/search" element={<Search />} />
             <Route path="/tools" element={<AllTools />} />
