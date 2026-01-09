@@ -59,7 +59,7 @@ const MetaTagGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Meta Tag Generator - Create SEO Meta Tags | ToolHub</title>
+        <title>Meta Tag Generator - Create SEO Meta Tags | Toolnix</title>
         <meta name="description" content="Generate SEO-friendly meta tags for your website. Create Open Graph, Twitter Card, and basic meta tags easily." />
         <meta name="keywords" content="meta tag generator, seo tags, open graph, twitter card, meta description" />
       </Helmet>
