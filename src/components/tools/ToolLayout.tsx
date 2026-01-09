@@ -85,7 +85,7 @@ const ToolLayout = ({
     "@type": "WebApplication",
     "name": title,
     "description": description,
-    "url": `https://toolnix.com${toolSlug}`,
+    "url": `https://www.toolnix.publicvm.com${toolSlug}`,
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "Any",
     "offers": {
@@ -113,9 +113,9 @@ const ToolLayout = ({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolnix.com" },
-      { "@type": "ListItem", "position": 2, "name": category, "item": `https://toolnix.com${categoryPath}` },
-      { "@type": "ListItem", "position": 3, "name": title, "item": `https://toolnix.com${toolSlug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnix.publicvm.com" },
+      { "@type": "ListItem", "position": 2, "name": category, "item": `https://www.toolnix.publicvm.com${categoryPath}` },
+      { "@type": "ListItem", "position": 3, "name": title, "item": `https://www.toolnix.publicvm.com${toolSlug}` }
     ]
   };
 
@@ -125,7 +125,7 @@ const ToolLayout = ({
         <title>{title} - Free Online Tool | Toolnix</title>
         <meta name="description" content={`${description}. Free, fast, and easy to use ${title.toLowerCase()} with no signup required.`} />
         <meta name="keywords" content={keywords.join(", ")} />
-        <link rel="canonical" href={`https://toolnix.com${toolSlug}`} />
+        <link rel="canonical" href={`https://www.toolnix.publicvm.com${toolSlug}`} />
         <script type="application/ld+json">{JSON.stringify(webAppSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
