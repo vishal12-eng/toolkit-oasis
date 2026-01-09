@@ -576,6 +576,9 @@ function App() {
             <Route path="/tools/ai-text-generator" element={<AiTextGenerator />} />
             <Route path="/tools/ai-image-enhancer" element={<AiImageEnhancer />} />
             <Route path="/tools/ai-smart-crop" element={<AiSmartCrop />} />
+            <Route path="/tools/ai-logo-maker" element={<AiLogoMaker />} />
+            <Route path="/tools/ai-resume-builder" element={<AiResumeBuilder />} />
+            <Route path="/tools/ai-code-explainer" element={<AiCodeExplainer />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
