@@ -10,17 +10,17 @@ const About = () => {
     {
       icon: Zap,
       title: "Lightning Fast",
-      description: "All tools run directly in your browser with no server processing. Get instant results every time."
+      description: "Most tools run directly in your browser with no server processing. Get instant results."
     },
     {
       icon: Shield,
-      title: "100% Private & Secure",
-      description: "Your data never leaves your browser. No uploads, no storage, no tracking. Complete privacy guaranteed."
+      title: "Privacy Focused",
+      description: "Client-side tools process data in your browser. We prioritize your privacy."
     },
     {
       icon: Users,
-      title: "No Signup Required",
-      description: "Jump right in and start using any tool. No accounts, no emails, no hassle. Just pure utility."
+      title: "Easy to Access",
+      description: "Most tools require no signup. AI-powered tools need a premium account."
     },
     {
       icon: Clock,
@@ -34,16 +34,16 @@ const About = () => {
     },
     {
       icon: Heart,
-      title: "Free Forever",
-      description: "All 200+ tools are completely free with no hidden costs, premium tiers, or paywalls."
+      title: "Free Core Tools",
+      description: "Most tools are free to use. Premium plans unlock AI-powered features."
     }
   ];
 
   const stats = [
-    { value: "200+", label: "Free Tools" },
-    { value: "8", label: "Categories" },
-    { value: "1M+", label: "Monthly Users" },
-    { value: "100%", label: "Free Forever" }
+    { value: "200+", label: "Tools Available" },
+    { value: "10", label: "Categories" },
+    { value: "Growing", label: "User Community" },
+    { value: "Free", label: "Core Tools" }
   ];
 
   // JSON-LD Schema
@@ -51,28 +51,23 @@ const About = () => {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About Toolnix",
-    "description": "Learn about Toolnix - the all-in-one online tools platform with 200+ free tools for developers, marketers, and everyone.",
+    "description": "Learn about Toolnix - an online tools platform with 200+ tools for developers, marketers, and everyone.",
     "url": "https://www.toolnix.publicvm.com/about",
     "mainEntity": {
       "@type": "Organization",
       "name": "Toolnix",
       "url": "https://www.toolnix.publicvm.com",
       "logo": "https://www.toolnix.publicvm.com/logo.png",
-      "description": "Toolnix provides 200+ free online tools for text manipulation, image editing, SEO optimization, developer utilities, and more.",
-      "sameAs": [
-        "https://twitter.com/toolnix",
-        "https://github.com/toolnix",
-        "https://linkedin.com/company/toolnix"
-      ]
+      "description": "Toolnix provides 200+ online tools for text manipulation, image editing, SEO optimization, developer utilities, and more. Most tools are free."
     }
   };
 
   return (
     <>
       <Helmet>
-        <title>About Toolnix | Free Online Tools Platform - 200+ Tools</title>
-        <meta name="description" content="Learn about Toolnix - the all-in-one free online tools platform. 200+ tools for developers, marketers, writers, and everyone. No signup, 100% free." />
-        <meta name="keywords" content="about toolnix, free online tools, web tools platform, online utilities, text tools, developer tools" />
+        <title>About Toolnix | Online Tools Platform - 200+ Tools</title>
+        <meta name="description" content="Learn about Toolnix - an online tools platform with 200+ tools. Most tools are free. AI-powered features require premium." />
+        <meta name="keywords" content="about toolnix, online tools, web tools platform, online utilities, text tools, developer tools" />
         <link rel="canonical" href="https://www.toolnix.publicvm.com/about" />
         <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
       </Helmet>
@@ -96,9 +91,9 @@ const About = () => {
                 About <span className="gradient-text">Toolnix</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Toolnix is your all-in-one online tools platform, providing 200+ free utilities 
-                for developers, marketers, writers, and everyone who needs quick, reliable tools 
-                without the hassle of downloads or signups.
+                Toolnix is your online tools platform, providing 200+ utilities 
+                for developers, marketers, writers, and everyone. Most tools are free — 
+                premium unlocks AI-powered features.
               </p>
             </motion.div>
 
@@ -190,23 +185,23 @@ const About = () => {
               <div className="max-w-4xl mx-auto text-center">
                 <h2 className="text-3xl font-bold font-heading mb-6">Our Mission</h2>
                 <p className="text-lg text-muted-foreground mb-8">
-                  At Toolnix, we believe that everyone deserves access to powerful online tools 
-                  without barriers. Our mission is to provide the most comprehensive collection 
-                  of free, fast, and privacy-focused utilities that help people work smarter, 
-                  not harder.
+                  At Toolnix, we believe in making powerful online tools accessible to everyone. 
+                  Our mission is to provide a comprehensive collection of utilities that help 
+                  people work smarter. Most tools are free and ad-supported, with premium 
+                  plans for advanced AI features.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="flex items-center gap-3 p-4 rounded-lg bg-secondary/50">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                    <span className="text-sm">No ads or trackers</span>
+                    <span className="text-sm">Free core tools</span>
                   </div>
                   <div className="flex items-center gap-3 p-4 rounded-lg bg-secondary/50">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                    <span className="text-sm">Regular new tools</span>
+                    <span className="text-sm">Premium AI features</span>
                   </div>
                   <div className="flex items-center gap-3 p-4 rounded-lg bg-secondary/50">
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                    <span className="text-sm">Community driven</span>
+                    <span className="text-sm">Regular updates</span>
                   </div>
                 </div>
               </div>
@@ -224,15 +219,16 @@ const About = () => {
                   Ready to Get Started?
                 </h2>
                 <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                  Explore our collection of 200+ free online tools and find the perfect utility for your needs.
+                  Explore our collection of 200+ online tools. Most are free to use — premium unlocks AI features.
                 </p>
+                <p className="text-xs text-muted-foreground mb-4">Free tools are supported by ads.</p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link to="/tools" className="btn-primary">
-                    Browse All Tools
+                    Explore Free Tools
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
-                  <Link to="/categories" className="btn-secondary">
-                    View Categories
+                  <Link to="/pricing" className="btn-secondary">
+                    View Premium Plans
                   </Link>
                 </div>
               </div>
