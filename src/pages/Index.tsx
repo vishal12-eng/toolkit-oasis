@@ -12,11 +12,11 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Toolnix",
-    "url": "https://toolnix.com",
+    "url": "https://www.toolnix.publicvm.com",
     "description": "200+ free online tools for developers, marketers, writers, and everyone. No signup required.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://toolnix.com/search?q={search_term_string}",
+      "target": "https://www.toolnix.publicvm.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -26,8 +26,8 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Toolnix",
-    "url": "https://toolnix.com",
-    "logo": "https://toolnix.com/logo.png",
+    "url": "https://www.toolnix.publicvm.com",
+    "logo": "https://www.toolnix.publicvm.com/logo.png",
     "sameAs": [
       "https://twitter.com/toolnix",
       "https://github.com/toolnix",
@@ -44,11 +44,11 @@ const Index = () => {
         <meta property="og:title" content="Toolnix - 200+ Free Online Tools" />
         <meta property="og:description" content="Access 200+ free online tools for text, image, SEO, developers and more. Fast, easy, and completely free!" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://toolnix.com" />
+        <meta property="og:url" content="https://www.toolnix.publicvm.com" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Toolnix - 200+ Free Online Tools" />
         <meta name="twitter:description" content="Access 200+ free online tools for developers, marketers, and everyone." />
-        <link rel="canonical" href="https://toolnix.com" />
+        <link rel="canonical" href="https://www.toolnix.publicvm.com" />
         <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>

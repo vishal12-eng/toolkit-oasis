@@ -50,7 +50,7 @@ const BenefitsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="section-title">
-            Why Choose <span className="gradient-text">ToolHub</span>
+            Why Choose <span className="gradient-text">Toolnix</span>
           </h2>
           <p className="section-subtitle mx-auto">
             Built for speed, security, and simplicity
