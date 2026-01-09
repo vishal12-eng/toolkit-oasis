@@ -38,7 +38,7 @@ const FeaturedTools = () => {
             Featured <span className="gradient-text">Tools</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Our most used tools loved by thousands of users worldwide
+            Popular tools used by our growing community of users
           </p>
         </motion.div>
 
@@ -93,7 +93,7 @@ const FeaturedTools = () => {
           className="text-center mt-12"
         >
           <Link to="/categories" className="btn-primary">
-            Explore All 200+ Tools
+            Explore Free Tools
             <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>

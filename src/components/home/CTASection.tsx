@@ -19,7 +19,7 @@ const CTASection = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6">
             <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">Start Now - It's Free!</span>
+            <span className="text-sm font-medium">Try Free Tools Now</span>
           </div>
 
           <h2 className="text-3xl md:text-5xl font-bold font-heading mb-6">
@@ -28,19 +28,23 @@ const CTASection = () => {
           </h2>
 
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            Join thousands of users who save hours every day with our free online tools. 
-            No signup required - just pick a tool and start working.
+            Join our growing community of users. Most tools are free to use — 
+            upgrade to premium for AI-powered features.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/categories" className="btn-primary text-lg px-8 py-4">
-              Explore All Tools
+              Explore Free Tools
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link to="/about" className="btn-secondary text-lg px-8 py-4">
-              Learn More
+            <Link to="/pricing" className="btn-secondary text-lg px-8 py-4">
+              Unlock AI Tools
             </Link>
           </div>
+
+          <p className="text-xs text-muted-foreground mt-6">
+            Free tools are supported by ads. AI tools require a premium plan.
+          </p>
         </motion.div>
       </div>
     </section>

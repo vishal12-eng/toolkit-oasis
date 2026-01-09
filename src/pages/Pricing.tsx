@@ -39,12 +39,12 @@ const Pricing = () => {
   };
 
   const freeFeatures = [
-    { text: "200+ Free Tools", included: true },
+    { text: "200+ Tools Available", included: true },
     { text: "Text & Developer Tools", included: true },
     { text: "Image Editing Tools", included: true },
     { text: "SEO & Meta Generators", included: true },
     { text: "Math Calculators", included: true },
-    { text: "No account required", included: true },
+    { text: "Ad-supported experience", included: true },
     { text: "AI-Powered Tools", included: false },
     { text: "Priority Support", included: false },
   ];
@@ -72,11 +72,15 @@ const Pricing = () => {
     },
     {
       question: "Are the free tools really free?",
-      answer: "Absolutely! All non-AI tools are completely free forever, with no limits or hidden fees. No account required."
+      answer: "Yes! Most tools are free to use. Free tools are supported by ads. AI-powered tools require a premium subscription."
     },
     {
       question: "Do you offer refunds?",
       answer: "Yes, we offer a 7-day money-back guarantee. If you're not satisfied, contact us for a full refund."
+    },
+    {
+      question: "Why are there ads on free tools?",
+      answer: "Ads help us keep the core tools free for everyone. Premium users get an ad-free experience along with AI features."
     }
   ];
 

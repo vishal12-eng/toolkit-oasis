@@ -3,63 +3,57 @@ import { Star, Quote, Shield, Zap, Users, Award, CheckCircle } from "lucide-reac
 
 const testimonials = [
   {
-    name: "Sarah Chen",
+    name: "Sarah C.",
     role: "Content Marketing Manager",
-    company: "TechStartup Inc.",
-    content: "Toolnix has become my go-to for quick text formatting and SEO checks. The word counter and meta tag generator save me hours every week.",
+    content: "Toolnix has become my go-to for quick text formatting and SEO checks. The word counter and meta tag generator are really helpful.",
     rating: 5
   },
   {
-    name: "Marcus Johnson",
+    name: "Marcus J.",
     role: "Full Stack Developer",
-    company: "DevAgency",
-    content: "The JSON formatter and Base64 tools are incredibly fast. No signup, no ads, just works. Exactly what developers need.",
+    content: "The JSON formatter and Base64 tools are incredibly fast. Easy to use and gets the job done quickly.",
     rating: 5
   },
   {
-    name: "Emily Rodriguez",
+    name: "Emily R.",
     role: "Social Media Strategist",
-    company: "Brand Studio",
-    content: "I use the hashtag generator and image tools daily. The fact that everything runs in-browser means my content stays private.",
+    content: "I use the hashtag generator and image tools regularly. The browser-based processing is a nice privacy feature.",
     rating: 5
   },
   {
-    name: "David Kim",
+    name: "David K.",
     role: "SEO Specialist",
-    company: "Growth Agency",
-    content: "Finally found a toolkit that has all the SEO utilities I need in one place. The SERP preview tool is incredibly accurate.",
+    content: "Great collection of SEO utilities in one place. The SERP preview tool is quite accurate and useful.",
     rating: 5
   },
   {
-    name: "Lisa Thompson",
+    name: "Lisa T.",
     role: "Freelance Writer",
-    company: "Self-employed",
-    content: "The case converter and character counter are essential for my writing workflow. Clean, simple, and free. What's not to love?",
+    content: "The case converter and character counter are essential for my writing workflow. Clean and simple interface.",
     rating: 5
   },
   {
-    name: "Alex Patel",
+    name: "Alex P.",
     role: "Product Designer",
-    company: "Design Co.",
-    content: "Color picker, gradient generator, contrast checker - all in one place. Toolnix understands what designers actually need.",
+    content: "Color picker, gradient generator, contrast checker - useful design tools all in one place.",
     rating: 5
   }
 ];
 
 const trustBadges = [
-  { icon: Users, label: "1M+", sublabel: "Monthly Users" },
-  { icon: Zap, label: "200+", sublabel: "Free Tools" },
-  { icon: Shield, label: "100%", sublabel: "Privacy Focused" },
-  { icon: Award, label: "4.9/5", sublabel: "User Rating" }
+  { icon: Users, label: "Growing", sublabel: "User Community" },
+  { icon: Zap, label: "200+", sublabel: "Tools Available" },
+  { icon: Shield, label: "Privacy", sublabel: "Focused Design" },
+  { icon: Award, label: "Quality", sublabel: "Built with Care" }
 ];
 
 const features = [
-  "No signup or registration required",
-  "All tools completely free forever",
-  "Your data never leaves your browser",
+  "Most tools require no signup",
+  "Core tools are free to use",
+  "Client-side data processing",
   "Works on all devices and browsers",
-  "No ads or tracking scripts",
-  "Regular updates with new tools"
+  "Free tools are ad-supported",
+  "Premium unlocks AI features"
 ];
 
 const TestimonialsSection = () => {
@@ -102,10 +96,10 @@ const TestimonialsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-            Trusted by <span className="gradient-text">Thousands</span> of Users
+            Trusted by a <span className="gradient-text">Growing Community</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Join developers, marketers, writers, and designers who use Toolnix daily 
+            Join developers, marketers, writers, and designers who use Toolnix 
             to work smarter and faster.
           </p>
         </motion.div>
@@ -137,7 +131,7 @@ const TestimonialsSection = () => {
                 <div>
                   <div className="font-medium text-sm">{testimonial.name}</div>
                   <div className="text-xs text-muted-foreground">
-                    {testimonial.role} at {testimonial.company}
+                    {testimonial.role}
                   </div>
                 </div>
               </div>
@@ -158,8 +152,8 @@ const TestimonialsSection = () => {
                 Why Users Choose Toolnix
               </h3>
               <p className="text-muted-foreground mb-6">
-                We built Toolnix because we were tired of fragmented tools that require 
-                signups, show ads, or compromise privacy. Our tools are designed to just work.
+                We built Toolnix to provide a comprehensive toolkit that's easy to access. 
+                Most tools are free, with premium AI features for those who need advanced capabilities.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {features.map((feature, index) => (
@@ -174,20 +168,25 @@ const TestimonialsSection = () => {
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-full blur-3xl" />
                 <div className="relative p-8 rounded-2xl bg-card border border-border text-center">
-                  <div className="text-6xl font-bold gradient-text mb-2">4.9</div>
+                  <div className="text-4xl font-bold gradient-text mb-2">200+</div>
                   <div className="flex justify-center gap-1 mb-2">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-primary text-primary" />
-                    ))}
+                    <Zap className="w-5 h-5 text-primary" />
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Based on 10,000+ user reviews
+                    Tools available for your productivity
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
+
+        {/* Disclaimer */}
+        <div className="mt-8 text-center">
+          <p className="text-xs text-muted-foreground">
+            Free tools are supported by ads. AI-powered tools are available with premium plans.
+          </p>
+        </div>
       </div>
     </section>
   );
