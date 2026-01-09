@@ -62,7 +62,7 @@ const JsonFormatter = () => {
 
   const loadSample = () => {
     const sample = {
-      name: "ToolHub",
+      name: "Toolnix",
       version: "1.0.0",
       features: ["200+ tools", "free", "no signup"],
       stats: {
@@ -80,7 +80,7 @@ const JsonFormatter = () => {
   return (
     <>
       <Helmet>
-        <title>JSON Formatter & Validator - Free Online Tool | ToolHub</title>
+        <title>JSON Formatter & Validator - Free Online Tool | Toolnix</title>
         <meta name="description" content="Format, validate, and beautify JSON online for free. Minify JSON, detect errors, and make your JSON readable with proper indentation." />
         <meta name="keywords" content="json formatter, json validator, json beautifier, json minifier, pretty print json" />
       </Helmet>

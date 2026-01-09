@@ -58,7 +58,7 @@ const QRGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>QR Code Generator - Create QR Codes Free Online | ToolHub</title>
+        <title>QR Code Generator - Create QR Codes Free Online | Toolnix</title>
         <meta name="description" content="Generate QR codes for URLs, text, and more. Customize colors and download as PNG. Free online QR code generator." />
         <meta name="keywords" content="qr code generator, create qr code, qr maker, barcode generator, free qr" />
       </Helmet>

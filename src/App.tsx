@@ -26,6 +26,12 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 import PdfToImage from "./pages/tools/PdfToImage";
 import MergePdf from "./pages/tools/MergePdf";
 import CompressPdf from "./pages/tools/CompressPdf";
+import SplitPdf from "./pages/tools/SplitPdf";
+import RotatePdf from "./pages/tools/RotatePdf";
+import PdfToWord from "./pages/tools/PdfToWord";
+import WordToPdf from "./pages/tools/WordToPdf";
+import ProtectPdf from "./pages/tools/ProtectPdf";
+import UnlockPdf from "./pages/tools/UnlockPdf";
 
 // AI Tools
 import AiTextGenerator from "./pages/tools/AiTextGenerator";
@@ -34,6 +40,14 @@ import AiSmartCrop from "./pages/tools/AiSmartCrop";
 import AiLogoMaker from "./pages/tools/AiLogoMaker";
 import AiResumeBuilder from "./pages/tools/AiResumeBuilder";
 import AiCodeExplainer from "./pages/tools/AiCodeExplainer";
+import AiGrammarChecker from "./pages/tools/AiGrammarChecker";
+import AiParaphraser from "./pages/tools/AiParaphraser";
+import AiSummarizer from "./pages/tools/AiSummarizer";
+import AiTranslator from "./pages/tools/AiTranslator";
+import AiEmailWriter from "./pages/tools/AiEmailWriter";
+import AiStoryWriter from "./pages/tools/AiStoryWriter";
+import AiHashtagGenerator from "./pages/tools/AiHashtagGenerator";
+import AiProductDescription from "./pages/tools/AiProductDescription";
 
 // Text Tools
 import WordCounter from "./pages/tools/WordCounter";
@@ -571,6 +585,12 @@ function App() {
             <Route path="/tools/pdf-to-image" element={<PdfToImage />} />
             <Route path="/tools/merge-pdf" element={<MergePdf />} />
             <Route path="/tools/compress-pdf" element={<CompressPdf />} />
+            <Route path="/tools/split-pdf" element={<SplitPdf />} />
+            <Route path="/tools/rotate-pdf" element={<RotatePdf />} />
+            <Route path="/tools/pdf-to-word" element={<PdfToWord />} />
+            <Route path="/tools/word-to-pdf" element={<WordToPdf />} />
+            <Route path="/tools/protect-pdf" element={<ProtectPdf />} />
+            <Route path="/tools/unlock-pdf" element={<UnlockPdf />} />
 
             {/* AI Tools */}
             <Route path="/tools/ai-text-generator" element={<AiTextGenerator />} />
@@ -579,6 +599,14 @@ function App() {
             <Route path="/tools/ai-logo-maker" element={<AiLogoMaker />} />
             <Route path="/tools/ai-resume-builder" element={<AiResumeBuilder />} />
             <Route path="/tools/ai-code-explainer" element={<AiCodeExplainer />} />
+            <Route path="/tools/ai-grammar-checker" element={<AiGrammarChecker />} />
+            <Route path="/tools/ai-paraphraser" element={<AiParaphraser />} />
+            <Route path="/tools/ai-summarizer" element={<AiSummarizer />} />
+            <Route path="/tools/ai-translator" element={<AiTranslator />} />
+            <Route path="/tools/ai-email-writer" element={<AiEmailWriter />} />
+            <Route path="/tools/ai-story-writer" element={<AiStoryWriter />} />
+            <Route path="/tools/ai-hashtag-generator" element={<AiHashtagGenerator />} />
+            <Route path="/tools/ai-product-description" element={<AiProductDescription />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

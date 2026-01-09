@@ -71,8 +71,8 @@ const UnlockPdf = () => {
       <ToolLayout
         title="Unlock PDF"
         description="Remove password protection from PDF documents"
+        category="PDF Tools"
         categoryPath="/category/pdf"
-        toolName="Unlock PDF"
       >
         <div className="grid gap-6">
           {/* Upload Area */}

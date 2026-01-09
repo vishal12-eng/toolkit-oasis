@@ -45,7 +45,7 @@ export const categories: Category[] = [
     description: "PDF conversion, merging, compression",
     icon: FileText,
     color: "from-red-500 to-orange-500",
-    toolCount: 3
+    toolCount: 9
   },
   {
     id: "ai",
@@ -53,7 +53,7 @@ export const categories: Category[] = [
     description: "AI-powered image and text processing",
     icon: Wand2,
     color: "from-purple-500 to-pink-500",
-    toolCount: 9
+    toolCount: 17
   },
   {
     id: "seo",
@@ -339,6 +339,12 @@ export const tools: Tool[] = [
   { id: "pdf-to-image", name: "PDF to Image", description: "Convert PDF pages to images", category: "pdf", keywords: ["pdf", "image", "convert", "export"], path: "/tools/pdf-to-image" },
   { id: "merge-pdf", name: "Merge PDF", description: "Combine multiple PDF files into one", category: "pdf", keywords: ["pdf", "merge", "combine", "join"], path: "/tools/merge-pdf" },
   { id: "compress-pdf", name: "Compress PDF", description: "Reduce PDF file size", category: "pdf", keywords: ["pdf", "compress", "reduce", "size"], path: "/tools/compress-pdf" },
+  { id: "split-pdf", name: "Split PDF", description: "Extract specific pages from PDF documents", category: "pdf", keywords: ["pdf", "split", "extract", "pages"], path: "/tools/split-pdf" },
+  { id: "rotate-pdf", name: "Rotate PDF", description: "Rotate PDF pages by any degree", category: "pdf", keywords: ["pdf", "rotate", "turn", "pages"], path: "/tools/rotate-pdf" },
+  { id: "pdf-to-word", name: "PDF to Word", description: "Convert PDF to editable Word documents", category: "pdf", keywords: ["pdf", "word", "docx", "convert"], path: "/tools/pdf-to-word" },
+  { id: "word-to-pdf", name: "Word to PDF", description: "Convert Word documents to PDF", category: "pdf", keywords: ["word", "pdf", "docx", "convert"], path: "/tools/word-to-pdf" },
+  { id: "protect-pdf", name: "Protect PDF", description: "Add password protection to PDF files", category: "pdf", keywords: ["pdf", "protect", "password", "encrypt"], path: "/tools/protect-pdf" },
+  { id: "unlock-pdf", name: "Unlock PDF", description: "Remove password from PDF files", category: "pdf", keywords: ["pdf", "unlock", "decrypt", "password"], path: "/tools/unlock-pdf" },
 
   // AI Tools (Premium)
   { id: "watermark-remover-ai", name: "AI Watermark Remover", description: "Remove watermarks using AI content-aware fill", category: "ai", keywords: ["ai", "watermark", "remove", "image"], path: "/tools/watermark-remover", isPremium: true },
@@ -347,6 +353,17 @@ export const tools: Tool[] = [
   { id: "ai-text-generator", name: "AI Text Generator", description: "Generate text content using AI", category: "ai", keywords: ["ai", "text", "generate", "content"], path: "/tools/ai-text-generator", isPremium: true },
   { id: "ai-image-enhancer", name: "AI Image Enhancer", description: "Enhance image quality with AI", category: "ai", keywords: ["ai", "image", "enhance", "quality"], path: "/tools/ai-image-enhancer", isPremium: true },
   { id: "ai-smart-crop", name: "AI Smart Crop", description: "Intelligently crop images with AI", category: "ai", keywords: ["ai", "crop", "smart", "image"], path: "/tools/ai-smart-crop", isPremium: true },
+  { id: "ai-logo-maker", name: "AI Logo Maker", description: "Create professional logos with AI", category: "ai", keywords: ["ai", "logo", "design", "brand"], path: "/tools/ai-logo-maker", isPremium: true },
+  { id: "ai-resume-builder", name: "AI Resume Builder", description: "Build professional resumes with AI", category: "ai", keywords: ["ai", "resume", "cv", "career"], path: "/tools/ai-resume-builder", isPremium: true },
+  { id: "ai-code-explainer", name: "AI Code Explainer", description: "Explain code in plain language", category: "ai", keywords: ["ai", "code", "explain", "programming"], path: "/tools/ai-code-explainer", isPremium: true },
+  { id: "ai-grammar-checker", name: "AI Grammar Checker", description: "Check and fix grammar with AI", category: "ai", keywords: ["ai", "grammar", "spelling", "writing"], path: "/tools/ai-grammar-checker", isPremium: true },
+  { id: "ai-paraphraser", name: "AI Paraphraser", description: "Rewrite text in different ways", category: "ai", keywords: ["ai", "paraphrase", "rewrite", "text"], path: "/tools/ai-paraphraser", isPremium: true },
+  { id: "ai-summarizer", name: "AI Summarizer", description: "Summarize long texts automatically", category: "ai", keywords: ["ai", "summarize", "summary", "text"], path: "/tools/ai-summarizer", isPremium: true },
+  { id: "ai-translator", name: "AI Translator", description: "Translate text between languages", category: "ai", keywords: ["ai", "translate", "language", "multilingual"], path: "/tools/ai-translator", isPremium: true },
+  { id: "ai-email-writer", name: "AI Email Writer", description: "Generate professional emails with AI", category: "ai", keywords: ["ai", "email", "write", "business"], path: "/tools/ai-email-writer", isPremium: true },
+  { id: "ai-story-writer", name: "AI Story Writer", description: "Generate creative stories with AI", category: "ai", keywords: ["ai", "story", "creative", "writing"], path: "/tools/ai-story-writer", isPremium: true },
+  { id: "ai-hashtag-generator", name: "AI Hashtag Generator", description: "Generate relevant hashtags with AI", category: "ai", keywords: ["ai", "hashtag", "social", "instagram"], path: "/tools/ai-hashtag-generator", isPremium: true },
+  { id: "ai-product-description", name: "AI Product Description", description: "Generate product descriptions with AI", category: "ai", keywords: ["ai", "product", "description", "ecommerce"], path: "/tools/ai-product-description", isPremium: true },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {

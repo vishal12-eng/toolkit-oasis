@@ -68,8 +68,8 @@ const RotatePdf = () => {
       <ToolLayout
         title="Rotate PDF"
         description="Rotate PDF pages by 90, 180, or 270 degrees"
+        category="PDF Tools"
         categoryPath="/category/pdf"
-        toolName="Rotate PDF"
       >
         <div className="grid gap-6">
           {/* Upload Area */}

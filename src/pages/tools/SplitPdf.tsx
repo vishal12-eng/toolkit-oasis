@@ -68,8 +68,8 @@ const SplitPdf = () => {
       <ToolLayout
         title="Split PDF"
         description="Extract specific pages or page ranges from your PDF documents"
+        category="PDF Tools"
         categoryPath="/category/pdf"
-        toolName="Split PDF"
       >
         <div className="grid gap-6">
           {/* Upload Area */}
