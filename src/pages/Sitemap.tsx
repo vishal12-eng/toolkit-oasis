@@ -11,7 +11,7 @@ const Sitemap = () => {
       <Helmet>
         <title>Sitemap | Toolnix - All 200+ Free Online Tools</title>
         <meta name="description" content="Complete sitemap of Toolnix. Browse all 200+ free online tools organized by category including text tools, image tools, SEO tools, and more." />
-        <link rel="canonical" href="https://toolnix.com/sitemap" />
+        <link rel="canonical" href="https://www.toolnix.publicvm.com/sitemap" />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">
