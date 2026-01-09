@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { User, Mail, Crown, Calendar, Settings, LogOut, Loader2, Check } from "lucide-react";
+import { User, Mail, Crown, Calendar, Settings, LogOut, Loader2, Check, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +16,34 @@ const Profile = () => {
   const navigate = useNavigate();
   const [fullName, setFullName] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isLoadingPortal, setIsLoadingPortal] = useState(false);
+
+  const handleManageSubscription = async () => {
+    setIsLoadingPortal(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast.error("Please sign in to manage your subscription");
+        return;
+      }
+
+      const { data, error } = await supabase.functions.invoke('customer-portal', {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      if (error) throw error;
+      if (data?.url) {
+        window.open(data.url, '_blank');
+      }
+    } catch (error) {
+      console.error('Error opening customer portal:', error);
+      toast.error("Failed to open subscription management");
+    } finally {
+      setIsLoadingPortal(false);
+    }
+  };
 
   useEffect(() => {
     if (!loading && !user) {
@@ -188,6 +216,27 @@ const Profile = () => {
                         Renews on {new Date(profile.subscription_end_date).toLocaleDateString()}
                       </span>
                     </div>
+                  )}
+
+                  {isPremium && (
+                    <Button
+                      onClick={handleManageSubscription}
+                      disabled={isLoadingPortal}
+                      variant="outline"
+                      className="w-full mt-4"
+                    >
+                      {isLoadingPortal ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                          Loading...
+                        </>
+                      ) : (
+                        <>
+                          <CreditCard className="w-4 h-4 mr-2" />
+                          Manage Subscription
+                        </>
+                      )}
+                    </Button>
                   )}
 
                   {!isPremium && (
