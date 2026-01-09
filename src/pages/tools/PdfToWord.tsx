@@ -60,8 +60,8 @@ const PdfToWord = () => {
       <ToolLayout
         title="PDF to Word"
         description="Convert PDF documents to editable Word files while preserving formatting"
+        category="PDF Tools"
         categoryPath="/category/pdf"
-        toolName="PDF to Word"
       >
         <div className="grid gap-6">
           {/* Upload Area */}

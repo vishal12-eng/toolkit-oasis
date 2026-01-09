@@ -60,7 +60,7 @@ const PercentageCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Percentage Calculator - Calculate Percentages Online | ToolHub</title>
+        <title>Percentage Calculator - Calculate Percentages Online | Toolnix</title>
         <meta name="description" content="Free online percentage calculator. Calculate percentages, percentage change, and percentage of a number easily." />
         <meta name="keywords" content="percentage calculator, calculate percent, percentage change, percent of number" />
       </Helmet>

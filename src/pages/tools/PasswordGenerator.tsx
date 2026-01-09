@@ -72,7 +72,7 @@ const PasswordGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Password Generator - Create Strong Passwords | ToolHub</title>
+        <title>Password Generator - Create Strong Passwords | Toolnix</title>
         <meta name="description" content="Generate strong, secure passwords online for free. Customize length and character types. Create uncrackable passwords instantly." />
         <meta name="keywords" content="password generator, strong password, secure password, random password, password creator" />
       </Helmet>

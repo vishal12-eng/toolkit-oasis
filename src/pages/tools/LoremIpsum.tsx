@@ -85,7 +85,7 @@ const LoremIpsum = () => {
   return (
     <>
       <Helmet>
-        <title>Lorem Ipsum Generator - Free Placeholder Text | ToolHub</title>
+        <title>Lorem Ipsum Generator - Free Placeholder Text | Toolnix</title>
         <meta name="description" content="Generate lorem ipsum placeholder text for your designs and mockups. Create paragraphs, sentences, or words instantly." />
         <meta name="keywords" content="lorem ipsum, placeholder text, dummy text, filler text, design mockup" />
       </Helmet>

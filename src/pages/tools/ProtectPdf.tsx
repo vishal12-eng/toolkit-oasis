@@ -82,8 +82,8 @@ const ProtectPdf = () => {
       <ToolLayout
         title="Protect PDF"
         description="Add password protection and permissions to your PDF documents"
+        category="PDF Tools"
         categoryPath="/category/pdf"
-        toolName="Protect PDF"
       >
         <div className="grid gap-6">
           {/* Upload Area */}

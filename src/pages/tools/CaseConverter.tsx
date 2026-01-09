@@ -89,7 +89,7 @@ const CaseConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Case Converter - Convert Text Case Online Free | ToolHub</title>
+        <title>Case Converter - Convert Text Case Online Free | Toolnix</title>
         <meta name="description" content="Free online case converter. Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more instantly." />
         <meta name="keywords" content="case converter, uppercase, lowercase, title case, camelCase, snake_case, text converter" />
       </Helmet>

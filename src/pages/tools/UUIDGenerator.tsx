@@ -47,7 +47,7 @@ const UUIDGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>UUID Generator - Generate Unique IDs Online | ToolHub</title>
+        <title>UUID Generator - Generate Unique IDs Online | Toolnix</title>
         <meta name="description" content="Generate random UUIDs (Universally Unique Identifiers) online for free. Create multiple UUIDs at once." />
         <meta name="keywords" content="uuid generator, guid generator, unique id, random uuid, uuid v4" />
       </Helmet>

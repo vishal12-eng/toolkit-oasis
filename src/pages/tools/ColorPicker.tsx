@@ -60,7 +60,7 @@ const ColorPicker = () => {
   return (
     <>
       <Helmet>
-        <title>Color Picker - HEX, RGB, HSL Converter | ToolHub</title>
+        <title>Color Picker - HEX, RGB, HSL Converter | Toolnix</title>
         <meta name="description" content="Free online color picker tool. Pick any color and convert between HEX, RGB, HSL formats. Copy color codes instantly." />
         <meta name="keywords" content="color picker, hex to rgb, rgb to hex, color converter, hsl converter" />
       </Helmet>

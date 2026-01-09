@@ -68,8 +68,8 @@ const WordToPdf = () => {
       <ToolLayout
         title="Word to PDF"
         description="Convert Word documents to professional PDF files"
+        category="PDF Tools"
         categoryPath="/category/pdf"
-        toolName="Word to PDF"
       >
         <div className="grid gap-6">
           {/* Upload Area */}

@@ -37,7 +37,7 @@ const Base64Decode = () => {
   return (
     <>
       <Helmet>
-        <title>Base64 Decoder - Decode Base64 to Text Online | ToolHub</title>
+        <title>Base64 Decoder - Decode Base64 to Text Online | Toolnix</title>
         <meta name="description" content="Free online Base64 decoder. Convert Base64 encoding back to readable text instantly." />
         <meta name="keywords" content="base64 decoder, decode base64, base64 to text, base64 converter" />
       </Helmet>

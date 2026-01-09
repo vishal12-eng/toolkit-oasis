@@ -43,7 +43,7 @@ const WordCounter = () => {
   return (
     <>
       <Helmet>
-        <title>Word Counter - Free Online Word Count Tool | ToolHub</title>
+        <title>Word Counter - Free Online Word Count Tool | Toolnix</title>
         <meta name="description" content="Free online word counter tool. Count words, characters, sentences, and paragraphs instantly. Calculate reading time for your content." />
         <meta name="keywords" content="word counter, character counter, word count, text analysis, reading time calculator" />
       </Helmet>
