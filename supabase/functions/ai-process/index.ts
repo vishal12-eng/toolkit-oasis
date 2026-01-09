@@ -12,10 +12,10 @@ serve(async (req) => {
   }
 
   try {
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      console.error('LOVABLE_API_KEY is not configured');
-      throw new Error('AI service is not configured');
+    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
+    if (!GEMINI_API_KEY) {
+      console.error('GEMINI_API_KEY is not configured');
+      throw new Error('AI service is not configured. Please add your Gemini API key.');
     }
 
     const body = await req.json();
@@ -25,7 +25,6 @@ serve(async (req) => {
 
     let systemPrompt = '';
     let userPrompt = '';
-    let useImageModel = false;
 
     switch (processType) {
       case 'remove-watermark':
@@ -41,7 +40,6 @@ serve(async (req) => {
       case 'colorize':
         systemPrompt = 'You are an expert at colorizing black and white images.';
         userPrompt = prompt || 'Analyze this black and white image and suggest appropriate colors for colorization.';
-        useImageModel = true;
         break;
       
       case 'enhance':
@@ -60,9 +58,8 @@ serve(async (req) => {
         break;
       
       case 'logo-generate':
-        systemPrompt = 'You are an expert graphic designer specializing in logo creation. Create professional, memorable logos.';
-        userPrompt = prompt || 'Create a modern, professional logo design.';
-        useImageModel = true;
+        systemPrompt = 'You are an expert graphic designer specializing in logo creation. Describe a professional, memorable logo design in detail.';
+        userPrompt = prompt || 'Describe a modern, professional logo design concept.';
         break;
       
       case 'resume-generate':
@@ -84,49 +81,56 @@ Generate a professional summary, experience bullet points with quantified achiev
         throw new Error(`Unknown action: ${processType}`);
     }
 
-    // Build messages array
-    const messages: any[] = [
-      { role: 'system', content: systemPrompt },
-    ];
+    // Build the content parts for Gemini API
+    const parts: any[] = [{ text: `${systemPrompt}\n\n${userPrompt}` }];
 
+    // Add image if provided
     if (imageBase64) {
-      messages.push({
-        role: 'user',
-        content: [
-          { type: 'text', text: userPrompt },
-          {
-            type: 'image_url',
-            image_url: { url: imageBase64 }
+      // Extract base64 data and mime type
+      const matches = imageBase64.match(/^data:(.+);base64,(.+)$/);
+      if (matches) {
+        parts.push({
+          inline_data: {
+            mime_type: matches[1],
+            data: matches[2]
           }
-        ]
-      });
-    } else {
-      messages.push({ role: 'user', content: userPrompt });
+        });
+      }
     }
 
-    console.log('Calling Lovable AI Gateway...');
+    console.log('Calling Google Gemini API...');
     
-    const requestBody: any = {
-      model: useImageModel ? 'google/gemini-2.5-flash-image-preview' : 'google/gemini-2.5-flash',
-      messages,
-    };
+    // Use Gemini 1.5 Flash for fast, cost-effective responses
+    const model = 'gemini-1.5-flash';
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
 
-    if (useImageModel) {
-      requestBody.modalities = ['image', 'text'];
-    }
-
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const response = await fetch(geminiUrl, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(requestBody),
+      body: JSON.stringify({
+        contents: [{
+          parts: parts
+        }],
+        generationConfig: {
+          temperature: 0.7,
+          topK: 40,
+          topP: 0.95,
+          maxOutputTokens: 8192,
+        },
+        safetySettings: [
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_MEDIUM_AND_ABOVE" },
+        ]
+      }),
     });
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('AI Gateway error:', response.status, errorText);
+      console.error('Gemini API error:', response.status, errorText);
       
       if (response.status === 429) {
         return new Response(JSON.stringify({ error: 'Rate limit exceeded. Please try again in a moment.' }), {
@@ -135,28 +139,26 @@ Generate a professional summary, experience bullet points with quantified achiev
         });
       }
       
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: 'AI credits exhausted. Please try again later.' }), {
-          status: 402,
+      if (response.status === 403) {
+        return new Response(JSON.stringify({ error: 'Invalid API key or API access denied.' }), {
+          status: 403,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       }
       
-      throw new Error(`AI Gateway error: ${response.status}`);
+      throw new Error(`Gemini API error: ${response.status} - ${errorText}`);
     }
 
     const data = await response.json();
-    console.log('AI response received successfully');
+    console.log('Gemini response received successfully');
 
-    const result: any = {
-      content: data.choices?.[0]?.message?.content || '',
-      text: data.choices?.[0]?.message?.content || '',
+    // Extract the text content from Gemini response
+    const textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+
+    const result = {
+      content: textContent,
+      text: textContent,
     };
-
-    // Check for generated images
-    if (data.choices?.[0]?.message?.images?.[0]?.image_url?.url) {
-      result.image = data.choices[0].message.images[0].image_url.url;
-    }
 
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
