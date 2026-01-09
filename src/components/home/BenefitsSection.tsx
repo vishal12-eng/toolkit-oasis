@@ -5,12 +5,12 @@ const benefits = [
   {
     icon: Zap,
     title: "Lightning Fast",
-    description: "All tools run instantly in your browser with no server delays"
+    description: "Most tools run instantly in your browser with no server delays"
   },
   {
     icon: Shield,
-    title: "100% Secure",
-    description: "Your data never leaves your browser. Complete privacy guaranteed"
+    title: "Privacy Focused",
+    description: "Client-side tools process data in your browser for maximum privacy"
   },
   {
     icon: Globe,
@@ -19,18 +19,18 @@ const benefits = [
   },
   {
     icon: Clock,
-    title: "No Registration",
-    description: "Start using tools immediately. No signup or login required"
+    title: "Easy Access",
+    description: "Most tools require no signup. AI tools need a premium account"
   },
   {
     icon: Heart,
-    title: "Completely Free",
-    description: "All 200+ tools are free to use with no hidden costs"
+    title: "Free Core Tools",
+    description: "Most tools are free to use. Premium unlocks AI-powered features"
   },
   {
     icon: Infinity,
-    title: "Unlimited Usage",
-    description: "No limits on how many times you can use any tool"
+    title: "Flexible Usage",
+    description: "Use free tools as often as you need. Free tools are supported by ads"
   }
 ];
 

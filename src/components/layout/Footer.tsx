@@ -24,7 +24,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-muted-foreground text-sm mb-4">
-              200+ free online tools for developers, marketers, and everyone. No signup required. Fast, secure, and easy to use.
+              Online tools for developers, marketers, and everyone. Most tools are free. AI-powered tools require premium. Free tools are supported by ads.
             </p>
             <div className="flex items-center gap-3">
               <a 
@@ -184,7 +184,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground text-center md:text-left">
-            © {currentYear} Toolnix. All rights reserved. Free online tools for everyone.
+            © {currentYear} Toolnix. All rights reserved. Free tools are ad-supported. AI tools require premium.
           </p>
           <div className="flex items-center gap-6 text-sm">
             <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">

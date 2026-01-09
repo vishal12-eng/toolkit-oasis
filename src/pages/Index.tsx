@@ -39,16 +39,16 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Toolnix - 200+ Free Online Tools | Text, Image, SEO, Developer Utilities</title>
-        <meta name="description" content="Access 200+ free online tools including text converters, image editors, SEO analyzers, developer utilities, calculators, and more. Fast, easy, no signup required!" />
-        <meta name="keywords" content="free online tools, text tools, image tools, SEO tools, developer tools, calculators, converters, generators, password generator, JSON formatter, word counter, base64 encoder, QR code generator, color picker, meta tag generator" />
-        <meta property="og:title" content="Toolnix - 200+ Free Online Tools" />
-        <meta property="og:description" content="Access 200+ free online tools for text, image, SEO, developers and more. Fast, easy, and completely free!" />
+        <title>Toolnix - 200+ Online Tools | Text, Image, SEO, Developer Utilities</title>
+        <meta name="description" content="Access 200+ online tools including text converters, image editors, SEO analyzers, developer utilities, and calculators. Most tools are free. AI tools require premium." />
+        <meta name="keywords" content="online tools, text tools, image tools, SEO tools, developer tools, calculators, converters, generators, password generator, JSON formatter, word counter" />
+        <meta property="og:title" content="Toolnix - 200+ Online Tools" />
+        <meta property="og:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.toolnix.publicvm.com" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Toolnix - 200+ Free Online Tools" />
-        <meta name="twitter:description" content="Access 200+ free online tools for developers, marketers, and everyone." />
+        <meta name="twitter:title" content="Toolnix - 200+ Online Tools" />
+        <meta name="twitter:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
         <link rel="canonical" href="https://www.toolnix.publicvm.com" />
         <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>

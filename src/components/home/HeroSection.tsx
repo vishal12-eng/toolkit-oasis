@@ -46,7 +46,7 @@ const HeroSection = () => {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary mb-8"
           >
             <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">Toolnix — 200+ Free Online Tools</span>
+            <span className="text-sm font-medium">Toolnix — Your Ultimate Online Toolkit</span>
           </motion.div>
 
           {/* Heading */}
@@ -69,8 +69,8 @@ const HeroSection = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto"
           >
-            Free online tools for developers, marketers, writers, and everyone.
-            No signup required. Fast, secure, and easy to use.
+            Most tools are free to use — no signup needed. AI-powered tools require a premium plan.
+            Fast, secure, and built for productivity.
           </motion.p>
 
           {/* Search Bar */}
@@ -136,10 +136,10 @@ const HeroSection = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mt-20 max-w-3xl mx-auto"
         >
           {[
-            { value: "200+", label: "Free Tools" },
+            { value: "200+", label: "Tools Available" },
             { value: "10", label: "Categories" },
-            { value: "100%", label: "Free Forever" },
-            { value: "0", label: "Signups Required" }
+            { value: "Free", label: "Most Tools" },
+            { value: "AI", label: "Premium Features" }
           ].map((stat, i) => (
             <div key={stat.label} className="text-center p-4">
               <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">{stat.value}</div>
