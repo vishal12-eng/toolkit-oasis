@@ -52,11 +52,18 @@ const About = () => {
     "@type": "AboutPage",
     "name": "About Toolnix",
     "description": "Learn about Toolnix - the all-in-one online tools platform with 200+ free tools for developers, marketers, and everyone.",
-    "url": "https://toolnix.com/about",
+    "url": "https://www.toolnix.publicvm.com/about",
     "mainEntity": {
       "@type": "Organization",
       "name": "Toolnix",
-      "description": "Toolnix provides 200+ free online tools for text manipulation, image editing, SEO optimization, developer utilities, and more."
+      "url": "https://www.toolnix.publicvm.com",
+      "logo": "https://www.toolnix.publicvm.com/logo.png",
+      "description": "Toolnix provides 200+ free online tools for text manipulation, image editing, SEO optimization, developer utilities, and more.",
+      "sameAs": [
+        "https://twitter.com/toolnix",
+        "https://github.com/toolnix",
+        "https://linkedin.com/company/toolnix"
+      ]
     }
   };
 
@@ -66,7 +73,7 @@ const About = () => {
         <title>About Toolnix | Free Online Tools Platform - 200+ Tools</title>
         <meta name="description" content="Learn about Toolnix - the all-in-one free online tools platform. 200+ tools for developers, marketers, writers, and everyone. No signup, 100% free." />
         <meta name="keywords" content="about toolnix, free online tools, web tools platform, online utilities, text tools, developer tools" />
-        <link rel="canonical" href="https://toolnix.com/about" />
+        <link rel="canonical" href="https://www.toolnix.publicvm.com/about" />
         <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
       </Helmet>
       <Layout>
