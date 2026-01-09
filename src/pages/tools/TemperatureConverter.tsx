@@ -63,7 +63,7 @@ const TemperatureConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Temperature Converter - Celsius, Fahrenheit, Kelvin | ToolHub</title>
+        <title>Temperature Converter - Celsius, Fahrenheit, Kelvin | Toolnix</title>
         <meta name="description" content="Convert temperatures between Celsius, Fahrenheit, and Kelvin instantly. Free online temperature converter." />
         <meta name="keywords" content="temperature converter, celsius to fahrenheit, fahrenheit to celsius, kelvin converter" />
       </Helmet>
