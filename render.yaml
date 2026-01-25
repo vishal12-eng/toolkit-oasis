@@ -22,7 +22,11 @@ services:
     # SPA fallback routing (CRITICAL FIX)
     routes:
       - type: rewrite
+<<<<<<< HEAD
         source: /.*
+=======
+        source: /*
+>>>>>>> dea5ab3 (initial commit - toolkit oasis)
         destination: /index.html
 
     # Security & caching headers (UNCHANGED)

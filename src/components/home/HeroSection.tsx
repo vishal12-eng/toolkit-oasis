@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+<<<<<<< HEAD
 import { Search, Sparkles, Zap, ArrowRight } from "lucide-react";
+=======
+import { Search, Zap, ArrowRight } from "lucide-react";
+>>>>>>> dea5ab3 (initial commit - toolkit oasis)
 
 const HeroSection = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -18,7 +22,11 @@ const HeroSection = () => {
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card" />
+<<<<<<< HEAD
       
+=======
+
+>>>>>>> dea5ab3 (initial commit - toolkit oasis)
       {/* Animated Grid */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute inset-0" style={{
@@ -38,6 +46,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center max-w-4xl mx-auto"
         >
+<<<<<<< HEAD
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -48,6 +57,9 @@ const HeroSection = () => {
             <Sparkles className="w-4 h-4" />
             <span className="text-sm font-medium">Toolnix — Your Ultimate Online Toolkit</span>
           </motion.div>
+=======
+
+>>>>>>> dea5ab3 (initial commit - toolkit oasis)
 
           {/* Heading */}
           <motion.h1
