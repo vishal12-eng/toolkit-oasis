@@ -19,13 +19,14 @@ services:
       - key: VITE_SUPABASE_PUBLISHABLE_KEY
         sync: false
 
-    # SPA fallback routing (CRITICAL FIX)
+    # SPA fallback routing - ALL unknown paths serve index.html
+    # This is CRITICAL for React Router to handle client-side routing
     routes:
       - type: rewrite
-        source: /*
-        destination: /index.html
+        source: "/*"
+        destination: "/index.html"
 
-    # Security & caching headers (UNCHANGED)
+    # Security & caching headers
     headers:
       - path: /*
         name: X-Frame-Options

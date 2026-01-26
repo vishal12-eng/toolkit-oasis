@@ -6,6 +6,7 @@ import { useState, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { getCategoryById, getToolsByCategory, categories } from "@/data/toolCategories";
 import { Input } from "@/components/ui/input";
+import AdBanner from "@/components/AdBanner";
 
 // Category-specific SEO content
 const categoryContent: Record<string, {
@@ -310,40 +311,58 @@ const Category = () => {
               })}
             </motion.section>
 
-            {/* Tools Grid */}
+            {/* Header Ad */}
+            <div className="mb-8 flex justify-center">
+              <AdBanner placement="header" />
+            </div>
+
+            {/* Tools Grid with Sidebar Ad */}
             <section className="mb-16">
               <h2 className="text-2xl font-bold font-heading mb-6">
                 All {category.name} ({tools.length} Tools)
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {filteredTools.map((tool, index) => (
-                  <motion.div
-                    key={tool.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.02 }}
-                  >
-                    <Link
-                      to={tool.path}
-                      className="block p-5 rounded-xl bg-card border border-border/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group h-full"
-                    >
-                      <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors mb-2 flex items-center gap-2">
-                        {tool.name}
-                        <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                      </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">
-                        {tool.description}
-                      </p>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
+              <div className="flex gap-6">
+                {/* Main Tools Grid */}
+                <div className="flex-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {filteredTools.map((tool, index) => (
+                      <motion.div
+                        key={tool.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.02 }}
+                      >
+                        <Link
+                          to={tool.path}
+                          className="block p-5 rounded-xl bg-card border border-border/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group h-full"
+                        >
+                          <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors mb-2 flex items-center gap-2">
+                            {tool.name}
+                            <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                          </h3>
+                          <p className="text-sm text-muted-foreground line-clamp-2">
+                            {tool.description}
+                          </p>
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
 
-              {filteredTools.length === 0 && (
-                <div className="text-center py-12">
-                  <p className="text-muted-foreground">No tools found matching "{searchQuery}"</p>
+                  {filteredTools.length === 0 && (
+                    <div className="text-center py-12">
+                      <p className="text-muted-foreground">No tools found matching "{searchQuery}"</p>
+                    </div>
+                  )}
                 </div>
-              )}
+
+                {/* Sidebar Ad - Hidden on mobile */}
+                <div className="hidden xl:block w-[300px] flex-shrink-0">
+                  <div className="sticky top-24 space-y-6">
+                    <AdBanner placement="sidebar" />
+                    <AdBanner placement="sidebar" />
+                  </div>
+                </div>
+              </div>
             </section>
 
             {/* Use Cases Section */}

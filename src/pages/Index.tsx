@@ -6,6 +6,7 @@ import FeaturedTools from "@/components/home/FeaturedTools";
 import BenefitsSection from "@/components/home/BenefitsSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import CTASection from "@/components/home/CTASection";
+import AdBanner from "@/components/AdBanner";
 
 const Index = () => {
   // JSON-LD Schema for Website
@@ -55,11 +56,28 @@ const Index = () => {
       </Helmet>
       <Layout>
         <HeroSection />
+        
+        {/* Header Ad Banner */}
+        <div className="container mx-auto px-4 py-4 flex justify-center">
+          <AdBanner placement="header" />
+        </div>
+        
         <CategorySection />
         <FeaturedTools />
+        
+        {/* In-Content Ad */}
+        <div className="container mx-auto px-4 py-8 flex justify-center">
+          <AdBanner placement="in-content" />
+        </div>
+        
         <TestimonialsSection />
         <BenefitsSection />
         <CTASection />
+        
+        {/* Footer Ad Banner */}
+        <div className="container mx-auto px-4 py-6 flex justify-center">
+          <AdBanner placement="footer" />
+        </div>
       </Layout>
     </>
   );
