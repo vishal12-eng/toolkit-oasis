@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-<<<<<<< HEAD
-import { Search, Sparkles, Zap, ArrowRight } from "lucide-react";
-=======
 import { Search, Zap, ArrowRight } from "lucide-react";
->>>>>>> dea5ab3 (initial commit - toolkit oasis)
 
 const HeroSection = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -20,24 +16,29 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-      {/* Background Effects */}
+      {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card" />
-<<<<<<< HEAD
-      
-=======
 
->>>>>>> dea5ab3 (initial commit - toolkit oasis)
       {/* Animated Grid */}
       <div className="absolute inset-0 opacity-20">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `linear-gradient(hsl(var(--border)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `
+              linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+              linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px)
+            `,
+            backgroundSize: "60px 60px",
+          }}
+        />
       </div>
 
       {/* Glow Effects */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1s' }} />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] animate-pulse-glow"
+        style={{ animationDelay: "1s" }}
+      />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
@@ -46,22 +47,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center max-w-4xl mx-auto"
         >
-<<<<<<< HEAD
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary mb-8"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">Toolnix — Your Ultimate Online Toolkit</span>
-          </motion.div>
-=======
-
->>>>>>> dea5ab3 (initial commit - toolkit oasis)
-
-          {/* Heading */}
+          {/* H1 — SEO CRITICAL (UNCHANGED) */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,7 +71,7 @@ const HeroSection = () => {
             Fast, secure, and built for productivity.
           </motion.p>
 
-          {/* Search Bar */}
+          {/* Search */}
           <motion.form
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -108,7 +94,7 @@ const HeroSection = () => {
                 </div>
                 <button
                   type="submit"
-                  className="btn-primary mx-2 mb-2 sm:m-2 px-4 sm:px-6 py-3 flex-shrink-0 flex items-center justify-center gap-2"
+                  className="btn-primary mx-2 mb-2 sm:m-2 px-4 sm:px-6 py-3 flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4 sm:hidden" />
                   <span>Search</span>
@@ -117,7 +103,7 @@ const HeroSection = () => {
             </div>
           </motion.form>
 
-          {/* Quick Links */}
+          {/* Popular Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -125,18 +111,19 @@ const HeroSection = () => {
             className="flex flex-wrap justify-center gap-3"
           >
             <span className="text-sm text-muted-foreground">Popular:</span>
-            {["Word Counter", "JSON Formatter", "Password Generator", "QR Code"].map((tool, i) => (
-              <button
-                key={tool}
-                onClick={() => {
-                  setSearchQuery(tool);
-                  navigate(`/search?q=${encodeURIComponent(tool)}`);
-                }}
-                className="text-sm text-primary hover:text-primary/80 transition-colors"
-              >
-                {tool}
-              </button>
-            ))}
+            {["Word Counter", "JSON Formatter", "Password Generator", "QR Code"].map(
+              (tool) => (
+                <button
+                  key={tool}
+                  onClick={() =>
+                    navigate(`/search?q=${encodeURIComponent(tool)}`)
+                  }
+                  className="text-sm text-primary hover:text-primary/80 transition-colors"
+                >
+                  {tool}
+                </button>
+              )
+            )}
           </motion.div>
         </motion.div>
 
@@ -151,11 +138,15 @@ const HeroSection = () => {
             { value: "200+", label: "Tools Available" },
             { value: "10", label: "Categories" },
             { value: "Free", label: "Most Tools" },
-            { value: "AI", label: "Premium Features" }
-          ].map((stat, i) => (
+            { value: "AI", label: "Premium Features" },
+          ].map((stat) => (
             <div key={stat.label} className="text-center p-4">
-              <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">{stat.value}</div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">
+                {stat.value}
+              </div>
+              <div className="text-sm text-muted-foreground">
+                {stat.label}
+              </div>
             </div>
           ))}
         </motion.div>
