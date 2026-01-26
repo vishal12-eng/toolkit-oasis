@@ -23,6 +23,8 @@ import Pricing from "./pages/Pricing";
 import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard";
 import PaymentSuccess from "./pages/PaymentSuccess";
+import FAQ from "./pages/FAQ";
+import AdminAds from "./pages/AdminAds";
 
 // PDF Tools
 import PdfToImage from "./pages/tools/PdfToImage";
@@ -332,6 +334,8 @@ function App() {
             <Route path="/sitemap" element={<Sitemap />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/admin/ads" element={<AdminAds />} />
             
             {/* Text Tools */}
             <Route path="/tools/word-counter" element={<WordCounter />} />
