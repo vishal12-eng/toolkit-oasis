@@ -1,3 +1,9 @@
-# Render/Netlify SPA redirects
-# All routes redirect to index.html for client-side routing
-/*    /index.html   200
+# Render SPA fallback routing (CRITICAL for client-side routing)
+# This ensures all routes are handled by index.html for React Router
+# The 200 status code serves index.html without changing the URL
+
+# API routes and static assets should not be rewritten
+/api/*  /api/:splat  200
+
+# All other routes fallback to index.html for SPA
+/*      /index.html  200
