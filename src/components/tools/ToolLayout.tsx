@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Share2, ChevronRight, HelpCircle, Lightbulb, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { tools, getCategoryById } from "@/data/toolCategories";
+import AdBanner from "@/components/AdBanner";
 
 interface FAQ {
   question: string;
@@ -192,6 +193,11 @@ const ToolLayout = ({
           >
             {children}
           </motion.div>
+
+          {/* In-Content Ad */}
+          <div className="mb-8 flex justify-center">
+            <AdBanner placement="in-content" />
+          </div>
 
           {/* How It Works Section */}
           <motion.section
