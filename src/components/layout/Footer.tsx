@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Zap, Github, Twitter, Mail, Linkedin, Youtube, ExternalLink } from "lucide-react";
+import { Github, Twitter, Linkedin, Youtube } from "lucide-react";
 import { categories, tools } from "@/data/toolCategories";
+import toolnixLogo from "@/assets/toolnix-logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -14,13 +15,19 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary to-accent">
-                <Zap className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold font-heading">
-                <span className="gradient-text">Tool</span>
-                <span className="text-foreground">nix</span>
+            <Link to="/" className="flex items-center gap-2.5 mb-4">
+              <img 
+                src={toolnixLogo} 
+                alt="Toolnix logo" 
+                className="w-9 h-9 rounded-lg object-contain"
+                width={36}
+                height={36}
+              />
+              <span 
+                className="text-xl font-semibold tracking-tight text-foreground"
+                style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif", letterSpacing: "-0.01em" }}
+              >
+                Toolnix
               </span>
             </Link>
             <p className="text-muted-foreground text-sm mb-4">
