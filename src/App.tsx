@@ -305,6 +305,13 @@ import EmailValidator from "./pages/tools/EmailValidator";
 import PhoneFormatter from "./pages/tools/PhoneFormatter";
 import CreditCardValidator from "./pages/tools/CreditCardValidator";
 
+// New Tools
+import SavingsGoalCalculator from "./pages/tools/SavingsGoalCalculator";
+import BillSplitter from "./pages/tools/BillSplitter";
+import RandomQuote from "./pages/tools/RandomQuote";
+import ColorBlindnessSimulator from "./pages/tools/ColorBlindnessSimulator";
+import TextEncryption from "./pages/tools/TextEncryption";
+
 const queryClient = new QueryClient();
 
 function App() {
@@ -615,6 +622,13 @@ function App() {
             <Route path="/tools/ai-story-writer" element={<AiStoryWriter />} />
             <Route path="/tools/ai-hashtag-generator" element={<AiHashtagGenerator />} />
             <Route path="/tools/ai-product-description" element={<AiProductDescription />} />
+
+            {/* New Tools */}
+            <Route path="/tools/savings-goal-calculator" element={<SavingsGoalCalculator />} />
+            <Route path="/tools/bill-splitter" element={<BillSplitter />} />
+            <Route path="/tools/random-quote" element={<RandomQuote />} />
+            <Route path="/tools/color-blindness-simulator" element={<ColorBlindnessSimulator />} />
+            <Route path="/tools/text-encryption" element={<TextEncryption />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
