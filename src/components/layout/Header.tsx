@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Search, Menu, X, ChevronDown, User, Crown } from "lucide-react";
 import { categories } from "@/data/toolCategories";
 import { useAuth } from "@/contexts/AuthContext";
-import toolnixIcon from "@/assets/toolnix-icon.png";
+import toolnixLogo from "@/assets/toolnix-logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -34,9 +34,11 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 md:gap-3 group flex-shrink-0">
             <img 
-              src={toolnixIcon} 
-              alt="Toolnix" 
+              src={toolnixLogo} 
+              alt="Toolnix logo" 
               className="w-7 h-7 md:w-8 md:h-8 rounded-lg object-contain"
+              width={32}
+              height={32}
             />
             <span 
               className="text-lg md:text-xl font-semibold tracking-tight text-foreground"
