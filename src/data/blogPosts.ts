@@ -1307,6 +1307,1445 @@ Markdown is a lightweight markup language for creating formatted text. It's wide
     publishedAt: "2024-09-15",
     readTime: "4 min read",
     tags: ["markdown", "html converter", "documentation", "developer tools"]
+  },
+
+  // New Blog Posts - Finance & Calculators
+  {
+    id: "21",
+    slug: "loan-calculator-complete-guide-monthly-payments",
+    title: "Loan Calculator Guide: How to Calculate Monthly Payments",
+    excerpt: "Master loan calculations with our comprehensive guide. Learn to calculate monthly payments, total interest, and compare loan options before signing.",
+    content: `
+## Understanding Loan Calculations
+
+Whether you're buying a car, financing education, or taking a personal loan, understanding how loan payments work helps you make smarter financial decisions.
+
+### Key Loan Terms:
+
+1. **Principal**: The original loan amount you borrow
+2. **Interest Rate**: Annual percentage charged on the loan
+3. **Term**: Length of time to repay (months or years)
+4. **Monthly Payment**: Fixed amount you pay each month
+5. **Total Interest**: Extra money paid over the loan term
+
+## How to Calculate Loan Payments
+
+Our loan calculator uses the standard amortization formula:
+
+\`\`\`
+M = P × [r(1+r)^n] / [(1+r)^n - 1]
+
+Where:
+M = Monthly payment
+P = Principal (loan amount)
+r = Monthly interest rate (annual rate ÷ 12)
+n = Total number of payments
+\`\`\`
+
+### Example Calculation:
+
+| Loan Amount | Interest Rate | Term | Monthly Payment |
+|-------------|---------------|------|-----------------|
+| $10,000 | 5% | 3 years | $299.71 |
+| $25,000 | 7% | 5 years | $495.03 |
+| $50,000 | 4% | 7 years | $684.03 |
+
+## Types of Loans:
+
+### Personal Loans:
+- Unsecured, higher rates
+- Fixed terms (2-7 years)
+- Used for debt consolidation, emergencies
+
+### Auto Loans:
+- Secured by vehicle
+- Lower rates (3-10%)
+- Terms: 3-7 years
+
+### Mortgages:
+- Secured by property
+- Lowest rates
+- Long terms (15-30 years)
+
+## Tips for Getting Better Rates:
+
+✅ Improve your credit score before applying
+✅ Compare offers from multiple lenders
+✅ Consider shorter loan terms for less interest
+✅ Make a larger down payment when possible
+✅ Avoid taking the maximum amount offered
+
+## Why Use Our Loan Calculator?
+
+- Instant calculations
+- Compare different scenarios
+- See total interest paid
+- Plan your budget effectively
+- Free to use (ad-supported)
+
+*Free tools are supported by ads. Premium plans available.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-20",
+    readTime: "5 min read",
+    tags: ["loan calculator", "monthly payment", "interest calculator", "finance tools"]
+  },
+  {
+    id: "22",
+    slug: "mortgage-calculator-home-buying-guide",
+    title: "Mortgage Calculator: Complete Home Buying Payment Guide",
+    excerpt: "Calculate your mortgage payments accurately. Learn about down payments, interest rates, PMI, and how to budget for your dream home.",
+    content: `
+## Understanding Mortgage Payments
+
+A mortgage payment consists of more than just principal and interest. Here's what makes up your monthly payment:
+
+### PITI Breakdown:
+
+1. **Principal**: Paying down the loan balance
+2. **Interest**: Cost of borrowing money
+3. **Taxes**: Property taxes (varies by location)
+4. **Insurance**: Homeowner's insurance + PMI
+
+## How to Use Our Mortgage Calculator
+
+1. Enter your home price
+2. Input your down payment amount
+3. Set the interest rate and term
+4. Add estimated taxes and insurance
+5. See your complete monthly payment
+
+### Typical Mortgage Scenarios:
+
+| Home Price | Down Payment | Rate | Term | Monthly Payment |
+|------------|--------------|------|------|-----------------|
+| $300,000 | 20% ($60k) | 6.5% | 30 yr | $1,516 |
+| $400,000 | 10% ($40k) | 7% | 30 yr | $2,395 |
+| $500,000 | 20% ($100k) | 6% | 15 yr | $3,375 |
+
+## Down Payment Guide:
+
+### Conventional Loans:
+- 20% recommended (avoids PMI)
+- Minimum: 3-5%
+- PMI: 0.5-1% of loan annually
+
+### FHA Loans:
+- Minimum: 3.5%
+- Mortgage insurance required
+- Good for first-time buyers
+
+### VA Loans:
+- 0% down for veterans
+- No PMI required
+- Competitive rates
+
+## Hidden Costs to Consider:
+
+- **Closing costs**: 2-5% of home price
+- **HOA fees**: $200-500/month in some areas
+- **Maintenance**: 1-2% of home value yearly
+- **Utilities**: Often higher than renting
+
+## Tips for Homebuyers:
+
+✅ Get pre-approved before house hunting
+✅ Aim for 20% down to avoid PMI
+✅ Keep total housing costs under 28% of income
+✅ Budget for closing costs separately
+✅ Shop multiple lenders for best rates
+
+*Free calculator. Free tools are supported by ads.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-18",
+    readTime: "6 min read",
+    tags: ["mortgage calculator", "home buying", "down payment", "real estate"]
+  },
+  {
+    id: "23",
+    slug: "compound-interest-calculator-grow-wealth",
+    title: "Compound Interest Calculator: Watch Your Money Grow",
+    excerpt: "Discover the power of compound interest. Learn how your investments grow exponentially over time with our free compound interest calculator.",
+    content: `
+## The Magic of Compound Interest
+
+Albert Einstein reportedly called compound interest "the eighth wonder of the world." Understanding how it works is key to building wealth.
+
+### Simple vs Compound Interest:
+
+| Type | How It Works | $10,000 after 10 years (5% rate) |
+|------|--------------|----------------------------------|
+| Simple | Interest on principal only | $15,000 |
+| Compound | Interest on interest | $16,289 |
+
+## The Compound Interest Formula
+
+\`\`\`
+A = P(1 + r/n)^(nt)
+
+Where:
+A = Final amount
+P = Principal (starting amount)
+r = Annual interest rate (decimal)
+n = Compounding frequency per year
+t = Time in years
+\`\`\`
+
+## How to Use Our Calculator
+
+1. Enter your initial investment
+2. Add monthly contributions (optional)
+3. Set the interest rate
+4. Choose compounding frequency
+5. Set the time period
+6. See your projected growth
+
+### Compounding Frequency Comparison:
+
+$10,000 at 8% for 20 years:
+
+| Frequency | Final Value |
+|-----------|-------------|
+| Annually | $46,610 |
+| Quarterly | $48,010 |
+| Monthly | $49,268 |
+| Daily | $49,530 |
+
+## Real-World Examples:
+
+### Retirement Savings:
+- Start: $5,000
+- Monthly contribution: $500
+- Rate: 7%
+- Time: 30 years
+- **Result: $611,729**
+
+### College Fund:
+- Start: $10,000
+- Monthly contribution: $200
+- Rate: 6%
+- Time: 18 years
+- **Result: $92,871**
+
+## The Power of Starting Early:
+
+| Starting Age | Monthly Investment | At Age 65 (7% return) |
+|--------------|-------------------|----------------------|
+| 25 | $300 | $718,977 |
+| 35 | $300 | $340,796 |
+| 45 | $300 | $152,037 |
+
+## Investment Tips:
+
+✅ Start investing as early as possible
+✅ Reinvest dividends and interest
+✅ Increase contributions over time
+✅ Don't withdraw early
+✅ Be patient - compound interest needs time
+
+*Free calculator. Ad-supported.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-15",
+    readTime: "5 min read",
+    tags: ["compound interest", "investment calculator", "savings", "wealth building"]
+  },
+  {
+    id: "24",
+    slug: "pomodoro-timer-productivity-technique",
+    title: "Pomodoro Timer: Boost Productivity with Time Boxing",
+    excerpt: "Master the Pomodoro Technique with our free timer. Learn how 25-minute focused work sessions can dramatically improve your productivity.",
+    content: `
+## What is the Pomodoro Technique?
+
+Developed by Francesco Cirillo in the late 1980s, the Pomodoro Technique uses a timer to break work into focused intervals, traditionally 25 minutes, separated by short breaks.
+
+### The Basic Cycle:
+
+1. **Work**: 25 minutes of focused effort
+2. **Short Break**: 5 minutes
+3. **Repeat**: 4 cycles
+4. **Long Break**: 15-30 minutes
+
+## Why Pomodoro Works
+
+### Science Behind It:
+
+- **Attention spans**: Most people focus best for 20-30 minutes
+- **Urgency effect**: Deadlines improve focus
+- **Recovery**: Breaks prevent mental fatigue
+- **Tracking**: Easy to measure productivity
+
+### Benefits:
+
+✅ Reduces distractions and procrastination
+✅ Prevents burnout with regular breaks
+✅ Makes large tasks manageable
+✅ Improves time awareness
+✅ Creates a sense of accomplishment
+
+## How to Use Our Pomodoro Timer
+
+1. Click "Start" to begin 25-minute work session
+2. Focus completely on one task
+3. Take a 5-minute break when the timer rings
+4. After 4 pomodoros, take a longer break
+5. Track your completed sessions
+
+### Customizing Your Timer:
+
+| Style | Work | Short Break | Long Break |
+|-------|------|-------------|------------|
+| Classic | 25 min | 5 min | 15 min |
+| Extended | 50 min | 10 min | 30 min |
+| Sprint | 15 min | 3 min | 10 min |
+
+## Tips for Success:
+
+### Before Starting:
+- List tasks for the day
+- Estimate pomodoros needed
+- Eliminate distractions (phone, notifications)
+- Prepare everything you need
+
+### During Work Sessions:
+- Focus on ONE task only
+- If distracted, note it and return to work
+- Don't check email or messages
+- If task completes early, review or improve
+
+### During Breaks:
+- Stand up and stretch
+- Get water or snacks
+- Look away from screens
+- Don't start new work tasks
+
+## Best Tasks for Pomodoro:
+
+- Writing and content creation
+- Coding and development
+- Studying and learning
+- Data entry and admin work
+- Creative projects
+
+## Not Ideal For:
+
+- Meetings and calls
+- Collaborative work
+- Tasks requiring deep immersion
+- Very short tasks
+
+*Free timer tool. Supported by ads.*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-12",
+    readTime: "4 min read",
+    tags: ["pomodoro timer", "productivity", "time management", "focus"]
+  },
+  {
+    id: "25",
+    slug: "qr-code-generator-complete-guide",
+    title: "QR Code Generator: Create Custom QR Codes Free",
+    excerpt: "Create professional QR codes for URLs, text, WiFi, contacts, and more. Learn QR code best practices for marketing and business.",
+    content: `
+## What Are QR Codes?
+
+QR (Quick Response) codes are two-dimensional barcodes that can store various types of data. Invented in 1994 by Denso Wave, they've become essential for contactless interactions.
+
+### What QR Codes Can Contain:
+
+1. **URLs**: Links to websites
+2. **Text**: Plain text messages
+3. **WiFi**: Network credentials
+4. **vCard**: Contact information
+5. **Email**: Pre-filled email drafts
+6. **SMS**: Text message templates
+7. **Location**: GPS coordinates
+
+## How to Create QR Codes
+
+### Basic Steps:
+1. Choose content type (URL, text, etc.)
+2. Enter your content/data
+3. Customize colors (optional)
+4. Generate the QR code
+5. Download and use
+
+### QR Code Size Guidelines:
+
+| Use Case | Minimum Size | Recommended |
+|----------|--------------|-------------|
+| Business cards | 0.8 inches | 1 inch |
+| Flyers | 1 inch | 1.5 inches |
+| Posters | 2 inches | 4 inches |
+| Billboards | 10 inches | 15+ inches |
+
+## Best Practices for QR Codes:
+
+### Design Tips:
+✅ Ensure sufficient contrast (dark on light)
+✅ Keep quiet zone (white space around code)
+✅ Test before printing
+✅ Use appropriate error correction level
+
+### Content Tips:
+✅ Use mobile-friendly landing pages
+✅ Track scans with UTM parameters
+✅ Keep URLs short or use shorteners
+✅ Provide context (what will users see?)
+
+## QR Code Use Cases:
+
+### Business:
+- Restaurant menus
+- Product packaging
+- Business cards
+- Event tickets
+- Payment systems
+
+### Marketing:
+- Print ads with digital content
+- Store windows
+- Trade show materials
+- Direct mail campaigns
+
+### Personal:
+- WiFi sharing
+- Contact info sharing
+- Wedding invitations
+- Moving announcements
+
+## QR Code Errors to Avoid:
+
+❌ Too small to scan
+❌ Poor contrast colors
+❌ No quiet zone
+❌ Broken destination URLs
+❌ No call-to-action near code
+
+## Our QR Generator Features:
+
+- Multiple content types
+- Custom colors
+- High-resolution downloads
+- Free to use
+- No signup required
+
+*Free tool. Supported by ads.*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-10",
+    readTime: "5 min read",
+    tags: ["qr code generator", "qr code", "marketing", "contactless"]
+  },
+  {
+    id: "26",
+    slug: "image-compressor-optimize-web-performance",
+    title: "Image Compressor: Optimize Images for Web Performance",
+    excerpt: "Compress images without losing quality. Learn image optimization techniques to improve website speed and SEO rankings.",
+    content: `
+## Why Image Optimization Matters
+
+Images often account for 50-70% of webpage size. Optimizing them improves:
+
+- **Page load speed**: Faster websites retain users
+- **SEO rankings**: Google uses speed as a ranking factor
+- **Bandwidth costs**: Lower hosting expenses
+- **Mobile experience**: Faster on slower connections
+
+### Impact of Image Size:
+
+| Page Size | Load Time (3G) | Bounce Rate Impact |
+|-----------|----------------|-------------------|
+| 1 MB | 3 seconds | Baseline |
+| 3 MB | 8 seconds | +32% bounce |
+| 5 MB | 14 seconds | +90% bounce |
+
+## How Image Compression Works
+
+### Lossy Compression:
+- Removes some image data permanently
+- Smaller file sizes (60-90% reduction)
+- Quality loss may be noticeable at high compression
+- Best for photos and complex images
+
+### Lossless Compression:
+- Preserves all image data
+- Moderate reduction (10-40%)
+- No quality loss
+- Best for graphics, logos, screenshots
+
+## Image Format Guide:
+
+| Format | Best For | Compression | Transparency |
+|--------|----------|-------------|--------------|
+| JPEG | Photos | Lossy | No |
+| PNG | Graphics | Lossless | Yes |
+| WebP | Modern web | Both | Yes |
+| AVIF | Next-gen web | Both | Yes |
+
+## How to Use Our Image Compressor
+
+1. Upload your image (drag & drop or click)
+2. Choose quality level (1-100)
+3. Preview the result
+4. Download compressed image
+5. Compare file sizes
+
+### Recommended Quality Settings:
+
+| Use Case | Quality | Typical Savings |
+|----------|---------|-----------------|
+| Hero images | 80-85% | 40-60% |
+| Product photos | 75-80% | 50-70% |
+| Thumbnails | 60-70% | 70-85% |
+| Backgrounds | 70-75% | 60-75% |
+
+## Advanced Optimization Tips:
+
+### Responsive Images:
+\`\`\`html
+<img srcset="small.jpg 480w,
+             medium.jpg 800w,
+             large.jpg 1200w"
+     sizes="(max-width: 600px) 480px,
+            (max-width: 1000px) 800px,
+            1200px"
+     src="medium.jpg" alt="Description">
+\`\`\`
+
+### Lazy Loading:
+\`\`\`html
+<img loading="lazy" src="image.jpg" alt="Description">
+\`\`\`
+
+## Image Optimization Checklist:
+
+✅ Resize to actual display dimensions
+✅ Choose appropriate format (JPEG for photos, PNG for graphics)
+✅ Compress before uploading
+✅ Use WebP with JPEG/PNG fallback
+✅ Implement lazy loading
+✅ Use CDN for faster delivery
+
+*Free compression tool. Supported by ads.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-08",
+    readTime: "5 min read",
+    tags: ["image compressor", "image optimization", "web performance", "seo"]
+  },
+  {
+    id: "27",
+    slug: "uuid-generator-unique-identifiers-guide",
+    title: "UUID Generator: Create Unique Identifiers for Development",
+    excerpt: "Generate UUIDs/GUIDs instantly for databases, APIs, and applications. Learn UUID versions and best practices for developers.",
+    content: `
+## What is a UUID?
+
+UUID (Universally Unique Identifier) is a 128-bit number used to uniquely identify information in computer systems. Also known as GUID (Globally Unique Identifier).
+
+### UUID Format:
+\`\`\`
+xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx
+
+Example: 550e8400-e29b-41d4-a716-446655440000
+\`\`\`
+
+- 32 hexadecimal characters
+- 4 hyphens separating 5 groups
+- M indicates the version
+- N indicates the variant
+
+## UUID Versions Explained
+
+| Version | Generation Method | Use Case |
+|---------|-------------------|----------|
+| V1 | Timestamp + MAC address | Time-ordered records |
+| V3 | MD5 hash of namespace | Deterministic from input |
+| V4 | Random numbers | Most common, general use |
+| V5 | SHA-1 hash of namespace | Deterministic, more secure |
+| V7 | Timestamp-based (newest) | Sortable, database-friendly |
+
+## How to Use UUIDs
+
+### In Databases:
+\`\`\`sql
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name VARCHAR(255)
+);
+\`\`\`
+
+### In JavaScript:
+\`\`\`javascript
+const uuid = crypto.randomUUID();
+console.log(uuid); // e.g., "550e8400-e29b-41d4-a716-446655440000"
+\`\`\`
+
+### In Python:
+\`\`\`python
+import uuid
+new_uuid = uuid.uuid4()
+print(new_uuid)
+\`\`\`
+
+## UUID vs Auto-Increment IDs
+
+| Feature | UUID | Auto-Increment |
+|---------|------|----------------|
+| Uniqueness | Global | Database only |
+| Predictability | Random | Sequential |
+| Size | 16 bytes | 4-8 bytes |
+| Merge-friendly | Yes | Conflicts |
+| URL-safe | Not by default | Yes |
+
+## When to Use UUIDs:
+
+✅ Distributed systems
+✅ API resources
+✅ Database records needing global uniqueness
+✅ Session tokens
+✅ File naming
+✅ Tracking IDs
+
+## When NOT to Use UUIDs:
+
+❌ Primary keys in high-performance queries
+❌ User-facing IDs (use shorter alternatives)
+❌ When storage space is critical
+❌ Sorting by creation time (use v7 if needed)
+
+## Our UUID Generator Features:
+
+- Generate single or bulk UUIDs
+- Copy with one click
+- Support for UUID v4 (random)
+- No signup required
+- Free to use
+
+*Free developer tool. Supported by ads.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-06",
+    readTime: "4 min read",
+    tags: ["uuid generator", "guid", "unique id", "developer tools"]
+  },
+  {
+    id: "28",
+    slug: "csv-json-converter-data-transformation",
+    title: "CSV to JSON Converter: Transform Data Formats Easily",
+    excerpt: "Convert between CSV and JSON formats instantly. Perfect for developers, data analysts, and anyone working with data files.",
+    content: `
+## Understanding CSV and JSON
+
+Both formats are widely used for data exchange but serve different purposes:
+
+### CSV (Comma-Separated Values):
+- Simple text format
+- Tabular data (rows and columns)
+- Easy to read in spreadsheets
+- Smaller file sizes
+- Limited to flat data structures
+
+### JSON (JavaScript Object Notation):
+- Structured data format
+- Supports nested data
+- Native to JavaScript
+- Used heavily in APIs
+- More flexible but larger files
+
+## Format Comparison
+
+### CSV Example:
+\`\`\`csv
+name,email,age
+John Doe,john@example.com,30
+Jane Smith,jane@example.com,25
+\`\`\`
+
+### JSON Equivalent:
+\`\`\`json
+[
+  {"name": "John Doe", "email": "john@example.com", "age": 30},
+  {"name": "Jane Smith", "email": "jane@example.com", "age": 25}
+]
+\`\`\`
+
+## How to Convert CSV to JSON
+
+1. Paste or upload your CSV data
+2. Verify the preview looks correct
+3. Click "Convert to JSON"
+4. Copy or download the result
+
+### Handling Special Cases:
+
+| CSV Feature | JSON Handling |
+|-------------|---------------|
+| Empty cells | null or "" |
+| Numbers | Automatic type detection |
+| Dates | String format |
+| Commas in data | Quoted strings |
+
+## How to Convert JSON to CSV
+
+1. Paste your JSON array
+2. Select which fields to include
+3. Choose delimiter (comma, tab, etc.)
+4. Click "Convert to CSV"
+5. Download the result
+
+### Nested JSON Handling:
+- Flattens nested objects
+- Uses dot notation for keys
+- Arrays may need manual handling
+
+## Common Use Cases:
+
+### For Developers:
+- API response to spreadsheet
+- Database exports
+- Configuration files
+- Test data generation
+
+### For Data Analysts:
+- Excel to web app format
+- Data transformation pipelines
+- Report generation
+- Data import/export
+
+### For Business Users:
+- Spreadsheet to API format
+- CRM data exports
+- Mailing list preparation
+- Product catalog updates
+
+## Conversion Tips:
+
+✅ Check header row detection
+✅ Verify data types are correct
+✅ Handle encoding (UTF-8 recommended)
+✅ Test with sample data first
+✅ Watch for special characters
+
+*Free converter. Supported by ads.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-04",
+    readTime: "4 min read",
+    tags: ["csv to json", "json to csv", "data converter", "developer tools"]
+  },
+  {
+    id: "29",
+    slug: "countdown-timer-events-productivity",
+    title: "Countdown Timer: Track Events and Boost Productivity",
+    excerpt: "Create custom countdown timers for events, deadlines, and goals. Learn how countdowns improve focus and time management.",
+    content: `
+## The Power of Countdown Timers
+
+Countdown timers create urgency, improve focus, and help you track important events. From product launches to personal goals, they're a powerful productivity tool.
+
+### Why Countdowns Work:
+
+- **Urgency effect**: Visible deadlines motivate action
+- **Progress tracking**: See time passing visually
+- **Focus improvement**: Clear end point reduces procrastination
+- **Event anticipation**: Build excitement for launches
+
+## Types of Countdown Timers
+
+### Event Countdowns:
+- Product launches
+- Holidays and celebrations
+- Wedding dates
+- Vacation departures
+- Birthdays
+
+### Productivity Timers:
+- Project deadlines
+- Work sprints
+- Meeting reminders
+- Break intervals
+- Study sessions
+
+## How to Use Our Countdown Timer
+
+1. Set your target date and time
+2. Optionally add a timer name
+3. Start the countdown
+4. Share or embed if needed
+
+### Timer Display Formats:
+
+| Format | Example | Best For |
+|--------|---------|----------|
+| Days only | 45 days | Long-term events |
+| Full | 45d 12h 30m 15s | General use |
+| Hours only | 1,092 hours | Work projects |
+| Minutes | 65,535 minutes | Short-term |
+
+## Creative Uses for Countdowns
+
+### Marketing:
+- Flash sale endings
+- Limited-time offers
+- Product reveals
+- Cart abandonment urgency
+
+### Personal:
+- Goal tracking
+- Retirement countdown
+- Savings milestones
+- Fitness challenges
+
+### Events:
+- Conference sessions
+- Presentation timing
+- Workshop activities
+- Game time limits
+
+## Countdown Best Practices:
+
+### For Websites:
+✅ Make it visually prominent
+✅ Include clear call-to-action
+✅ Ensure accurate timezone handling
+✅ Test mobile responsiveness
+
+### For Productivity:
+✅ Set realistic deadlines
+✅ Break large goals into milestones
+✅ Review progress regularly
+✅ Celebrate when timer ends
+
+## Our Timer Features:
+
+- Custom date and time
+- Multiple timer formats
+- Fullscreen mode
+- Sound alerts
+- Free to use
+
+*Free timer. Supported by ads.*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-02",
+    readTime: "4 min read",
+    tags: ["countdown timer", "event timer", "productivity", "time management"]
+  },
+  {
+    id: "30",
+    slug: "regex-tester-regular-expressions-guide",
+    title: "Regex Tester: Master Regular Expressions with Examples",
+    excerpt: "Test and debug regular expressions with real-time matching. Learn regex patterns with practical examples for validation and text processing.",
+    content: `
+## What Are Regular Expressions?
+
+Regular expressions (regex) are patterns used to match character combinations in strings. They're essential for text validation, search/replace, and data extraction.
+
+### Basic Syntax:
+
+| Pattern | Meaning | Example Match |
+|---------|---------|---------------|
+| . | Any character | a.c → abc, a1c |
+| * | Zero or more | ab* → a, ab, abb |
+| + | One or more | ab+ → ab, abb |
+| ? | Zero or one | colou?r → color, colour |
+| ^ | Start of string | ^Hello → Hello world |
+| $ | End of string | world$ → Hello world |
+
+## Common Regex Patterns
+
+### Email Validation:
+\`\`\`regex
+^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$
+\`\`\`
+
+### Phone Number (US):
+\`\`\`regex
+^\\(?\\d{3}\\)?[-.]?\\d{3}[-.]?\\d{4}$
+\`\`\`
+
+### URL:
+\`\`\`regex
+^(https?:\\/\\/)?([\\da-z.-]+)\\.([a-z.]{2,6})([\\/\\w .-]*)*\\/?$
+\`\`\`
+
+### Date (YYYY-MM-DD):
+\`\`\`regex
+^\\d{4}-\\d{2}-\\d{2}$
+\`\`\`
+
+## Character Classes:
+
+| Class | Meaning | Equivalent |
+|-------|---------|------------|
+| \\d | Digit | [0-9] |
+| \\w | Word character | [a-zA-Z0-9_] |
+| \\s | Whitespace | [ \\t\\n\\r] |
+| \\D | Non-digit | [^0-9] |
+| \\W | Non-word | [^a-zA-Z0-9_] |
+
+## How to Use Our Regex Tester
+
+1. Enter your regular expression
+2. Add test strings
+3. See matches highlighted in real-time
+4. View captured groups
+5. Test with different flags
+
+### Regex Flags:
+
+| Flag | Name | Purpose |
+|------|------|---------|
+| g | Global | Match all occurrences |
+| i | Case-insensitive | Ignore case |
+| m | Multiline | ^ and $ match line ends |
+| s | Dotall | . matches newlines |
+
+## Practical Examples:
+
+### Extract Numbers:
+Pattern: \`\\d+\`
+Text: "Order #12345 for $99.99"
+Matches: 12345, 99, 99
+
+### Find Words Starting with Capital:
+Pattern: \`\\b[A-Z][a-z]*\\b\`
+Text: "Hello World from JavaScript"
+Matches: Hello, World, JavaScript
+
+### Replace Multiple Spaces:
+Pattern: \`\\s+\`
+Replace: " "
+Result: Single spaces only
+
+## Regex Tips:
+
+✅ Start simple, add complexity gradually
+✅ Use non-capturing groups (?:) when you don't need captures
+✅ Be specific to avoid over-matching
+✅ Test edge cases
+✅ Comment complex patterns
+
+*Free regex tester. Supported by ads.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2024-12-28",
+    readTime: "5 min read",
+    tags: ["regex tester", "regular expressions", "pattern matching", "developer tools"]
+  },
+  {
+    id: "31",
+    slug: "bmi-calculator-healthy-weight-guide",
+    title: "BMI Calculator: Understanding Body Mass Index",
+    excerpt: "Calculate your Body Mass Index and learn what it means for your health. Includes BMI charts, limitations, and healthy weight tips.",
+    content: `
+## What is BMI?
+
+Body Mass Index (BMI) is a simple calculation using height and weight to estimate body fat and categorize weight status.
+
+### The BMI Formula:
+
+\`\`\`
+BMI = weight (kg) / height (m)²
+
+or
+
+BMI = (weight (lbs) / height (in)²) × 703
+\`\`\`
+
+## BMI Categories
+
+| BMI Range | Category | Health Risk |
+|-----------|----------|-------------|
+| Below 18.5 | Underweight | Increased |
+| 18.5 - 24.9 | Normal | Low |
+| 25.0 - 29.9 | Overweight | Increased |
+| 30.0 - 34.9 | Obese Class I | High |
+| 35.0 - 39.9 | Obese Class II | Very High |
+| 40.0+ | Obese Class III | Extremely High |
+
+## How to Use Our BMI Calculator
+
+1. Enter your weight (kg or lbs)
+2. Enter your height (cm or feet/inches)
+3. Click "Calculate"
+4. View your BMI and category
+5. See healthy weight range
+
+### Example Calculations:
+
+| Height | Weight | BMI | Category |
+|--------|--------|-----|----------|
+| 5'10" | 160 lbs | 23.0 | Normal |
+| 5'6" | 180 lbs | 29.1 | Overweight |
+| 6'0" | 200 lbs | 27.1 | Overweight |
+
+## BMI Limitations
+
+### BMI Doesn't Account For:
+
+- Muscle mass (athletes may show as overweight)
+- Bone density
+- Age and gender differences
+- Fat distribution
+- Overall fitness level
+
+### Better for Population Studies:
+BMI is useful for tracking population trends but shouldn't be the only measure of individual health.
+
+## Alternative Measurements:
+
+### Waist Circumference:
+- Men: <40 inches (102 cm)
+- Women: <35 inches (88 cm)
+
+### Waist-to-Hip Ratio:
+- Men: <0.9
+- Women: <0.85
+
+### Body Fat Percentage:
+| Category | Men | Women |
+|----------|-----|-------|
+| Athletes | 6-13% | 14-20% |
+| Fitness | 14-17% | 21-24% |
+| Average | 18-24% | 25-31% |
+
+## Healthy Weight Tips:
+
+✅ Combine BMI with other health metrics
+✅ Focus on overall fitness, not just weight
+✅ Consult healthcare professionals
+✅ Make gradual, sustainable changes
+✅ Consider muscle and body composition
+
+*Free health calculator. Supported by ads.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2024-12-25",
+    readTime: "4 min read",
+    tags: ["bmi calculator", "body mass index", "health calculator", "weight"]
+  },
+  {
+    id: "32",
+    slug: "hashtag-generator-social-media-reach",
+    title: "Hashtag Generator: Boost Your Social Media Reach",
+    excerpt: "Find the perfect hashtags for Instagram, Twitter, TikTok, and LinkedIn. Learn hashtag strategies to increase engagement and followers.",
+    content: `
+## Why Hashtags Matter
+
+Hashtags categorize content and make it discoverable. Using the right hashtags can dramatically increase your reach and engagement.
+
+### Hashtag Impact by Platform:
+
+| Platform | Optimal Number | Reach Increase |
+|----------|----------------|----------------|
+| Instagram | 5-11 | Up to 80% |
+| Twitter | 1-2 | Up to 50% |
+| TikTok | 3-5 | Up to 100% |
+| LinkedIn | 3-5 | Up to 40% |
+
+## Types of Hashtags
+
+### By Popularity:
+1. **Mega** (1M+ posts): High competition, quick burial
+2. **Macro** (100K-1M): Good reach, moderate competition
+3. **Micro** (10K-100K): Targeted audience, longer visibility
+4. **Nano** (<10K): Niche, highest engagement rate
+
+### By Purpose:
+- **Brand**: #Nike, #Toolnix
+- **Community**: #SmallBusiness, #Developers
+- **Content**: #Tutorial, #Tips
+- **Trending**: #MondayMotivation
+- **Location**: #NewYork, #Tokyo
+
+## How to Use Our Hashtag Generator
+
+1. Enter your topic or keywords
+2. Select your platform
+3. Choose hashtag volume preference
+4. Generate relevant hashtags
+5. Copy and use in your posts
+
+### Suggested Hashtag Mix:
+
+| Category | Quantity | Example |
+|----------|----------|---------|
+| Broad | 2-3 | #Photography #Travel |
+| Niche | 3-4 | #TravelPhotography #Wanderlust |
+| Specific | 2-3 | #TokyoTravel #JapanTrip |
+| Brand | 1-2 | #YourBrand #YourCampaign |
+
+## Platform-Specific Tips:
+
+### Instagram:
+- Use up to 30 hashtags (5-11 optimal)
+- Mix in Stories and Reels
+- Create branded hashtags
+- Place in caption or first comment
+
+### Twitter/X:
+- 1-2 hashtags per tweet
+- Use trending hashtags relevantly
+- Don't hashtag every word
+- Include in conversations
+
+### TikTok:
+- Use 3-5 targeted hashtags
+- Check trending sounds + hashtags
+- Combine popular + niche
+- Use #FYP strategically
+
+### LinkedIn:
+- 3-5 professional hashtags
+- Follow industry hashtags
+- Create original tags for series
+- Avoid overuse
+
+## Hashtag Research:
+
+### Check Before Using:
+✅ Verify hashtag meaning
+✅ Look at related content
+✅ Check for banned hashtags
+✅ Analyze competitor usage
+
+*Free generator. AI-powered suggestions available with premium.*
+    `,
+    category: "social",
+    author: "Toolnix Team",
+    publishedAt: "2024-12-22",
+    readTime: "5 min read",
+    tags: ["hashtag generator", "instagram hashtags", "social media", "marketing"]
+  },
+  {
+    id: "33",
+    slug: "world-clock-timezone-converter-guide",
+    title: "World Clock & Timezone Converter: Schedule Across Time Zones",
+    excerpt: "Track time worldwide and convert between time zones. Essential for remote teams, international business, and global travelers.",
+    content: `
+## Understanding Time Zones
+
+The world is divided into 24 primary time zones, each offset from Coordinated Universal Time (UTC). Time zones can have additional offsets of 30 or 45 minutes.
+
+### Major Time Zones:
+
+| Abbreviation | Name | UTC Offset | Major Cities |
+|--------------|------|------------|--------------|
+| PST | Pacific Standard | UTC-8 | Los Angeles, Seattle |
+| EST | Eastern Standard | UTC-5 | New York, Miami |
+| GMT/UTC | Greenwich Mean | UTC+0 | London, Lisbon |
+| CET | Central European | UTC+1 | Paris, Berlin |
+| IST | India Standard | UTC+5:30 | Mumbai, Delhi |
+| JST | Japan Standard | UTC+9 | Tokyo, Osaka |
+| AEST | Australian Eastern | UTC+10 | Sydney, Melbourne |
+
+## How to Use Our World Clock
+
+### View Multiple Times:
+1. Add cities to your dashboard
+2. See current time in each location
+3. Compare across time zones
+4. Customize display format
+
+### Convert Time Zones:
+1. Enter the source time and zone
+2. Select target time zone
+3. See instant conversion
+4. Account for DST automatically
+
+## Daylight Saving Time
+
+### DST Changes:
+- Spring: Clocks move forward 1 hour
+- Fall: Clocks move back 1 hour
+- Not all regions observe DST
+
+### Countries Without DST:
+- Japan
+- China
+- India
+- Most of Africa
+- Most of South America
+
+## Scheduling Across Time Zones
+
+### Best Practices:
+✅ Always specify the time zone
+✅ Use 24-hour format for clarity
+✅ Consider work hours in all regions
+✅ Use scheduling tools that handle conversion
+
+### Golden Hours for Global Teams:
+
+| Regions | Overlap Window (Local) |
+|---------|----------------------|
+| US + Europe | 8-11 AM EST / 2-5 PM CET |
+| US + Asia | 6-8 AM PST / 10 PM - 12 AM JST |
+| Europe + Asia | 8-10 AM CET / 3-5 PM JST |
+
+## Common Time Zone Conversions:
+
+| When it's 9 AM in NYC | Other Cities |
+|----------------------|--------------|
+| Los Angeles | 6:00 AM |
+| London | 2:00 PM |
+| Tokyo | 11:00 PM |
+| Sydney | 1:00 AM (+1 day) |
+
+## Travel Time Zone Tips:
+
+### Reducing Jet Lag:
+- Adjust sleep schedule before travel
+- Stay hydrated during flights
+- Get sunlight at destination times
+- Consider melatonin for major shifts
+
+### Meeting Scheduling:
+- Rotate inconvenient times fairly
+- Record meetings for absent members
+- Use async communication when possible
+
+*Free world clock tool. Supported by ads.*
+    `,
+    category: "converters",
+    author: "Toolnix Team",
+    publishedAt: "2024-12-20",
+    readTime: "4 min read",
+    tags: ["world clock", "timezone converter", "international time", "scheduling"]
+  },
+  {
+    id: "34",
+    slug: "hex-rgb-color-converter-designers",
+    title: "HEX to RGB Converter: Color Codes for Designers",
+    excerpt: "Convert colors between HEX, RGB, HSL, and CMYK formats. Essential guide for web designers and developers working with color systems.",
+    content: `
+## Understanding Color Formats
+
+Different design tools and platforms use different color formats. Here's a comprehensive guide:
+
+### HEX Colors:
+\`\`\`
+Format: #RRGGBB or #RGB
+Example: #FF5733 or #F53
+Range: 00-FF (0-255 in decimal)
+\`\`\`
+
+### RGB Colors:
+\`\`\`
+Format: rgb(red, green, blue)
+Example: rgb(255, 87, 51)
+Range: 0-255 for each channel
+\`\`\`
+
+### HSL Colors:
+\`\`\`
+Format: hsl(hue, saturation, lightness)
+Example: hsl(11, 100%, 60%)
+Hue: 0-360°, Sat/Light: 0-100%
+\`\`\`
+
+## Color Format Comparison
+
+| Format | Best For | Pros | Cons |
+|--------|----------|------|------|
+| HEX | Web/CSS | Compact, widely used | Hard to adjust manually |
+| RGB | Screens | Intuitive mixing | Verbose |
+| HSL | Adjustments | Easy to tweak | Less common |
+| CMYK | Print | Print-accurate | Screen colors vary |
+
+## How to Convert Colors
+
+### HEX to RGB:
+\`\`\`
+#FF5733
+FF = 255 (red)
+57 = 87 (green)
+33 = 51 (blue)
+Result: rgb(255, 87, 51)
+\`\`\`
+
+### RGB to HEX:
+\`\`\`
+rgb(255, 87, 51)
+255 = FF
+87 = 57
+51 = 33
+Result: #FF5733
+\`\`\`
+
+## Common Color Codes:
+
+| Color | HEX | RGB |
+|-------|-----|-----|
+| Red | #FF0000 | rgb(255, 0, 0) |
+| Green | #00FF00 | rgb(0, 255, 0) |
+| Blue | #0000FF | rgb(0, 0, 255) |
+| Black | #000000 | rgb(0, 0, 0) |
+| White | #FFFFFF | rgb(255, 255, 255) |
+| Gray | #808080 | rgb(128, 128, 128) |
+
+## CSS Color Functions
+
+### Modern CSS Colors:
+\`\`\`css
+/* Basic */
+color: #FF5733;
+color: rgb(255, 87, 51);
+color: hsl(11, 100%, 60%);
+
+/* With Alpha (Transparency) */
+color: #FF573380; /* 50% opacity */
+color: rgba(255, 87, 51, 0.5);
+color: hsla(11, 100%, 60%, 0.5);
+
+/* Modern syntax */
+color: rgb(255 87 51 / 50%);
+color: hsl(11 100% 60% / 50%);
+\`\`\`
+
+## Using Our Color Converter
+
+1. Enter any color format
+2. See all format conversions
+3. Preview the color visually
+4. Copy any format with one click
+5. Check contrast ratios
+
+### Pro Tips:
+
+✅ Use HSL for creating color variations
+✅ Always check accessibility contrast
+✅ Save brand colors in a design system
+✅ Test colors in dark and light modes
+
+*Free color converter. Supported by ads.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2024-12-18",
+    readTime: "4 min read",
+    tags: ["hex to rgb", "color converter", "css colors", "design tools"]
+  },
+  {
+    id: "35",
+    slug: "tip-calculator-restaurant-etiquette",
+    title: "Tip Calculator: Restaurant Tipping Guide & Etiquette",
+    excerpt: "Calculate tips easily and learn tipping etiquette for restaurants, services, and travel. Split bills fairly among groups.",
+    content: `
+## Standard Tipping Rates
+
+Tipping customs vary by country and service. Here's a comprehensive guide:
+
+### Restaurant Tipping (USA):
+
+| Service Level | Tip Percentage |
+|---------------|----------------|
+| Poor | 10-15% |
+| Average | 15-18% |
+| Good | 18-20% |
+| Excellent | 20-25% |
+
+## How to Calculate Tips
+
+### Basic Formula:
+\`\`\`
+Tip Amount = Bill Total × (Tip Percentage / 100)
+Total with Tip = Bill + Tip Amount
+\`\`\`
+
+### Quick Mental Math:
+- 10%: Move decimal point left once
+- 15%: Calculate 10%, add half
+- 20%: Calculate 10%, double it
+- 25%: Calculate 20%, add 5%
+
+### Example:
+\`\`\`
+Bill: $65.00
+20% tip: $65.00 × 0.20 = $13.00
+Total: $78.00
+\`\`\`
+
+## Using Our Tip Calculator
+
+1. Enter the bill amount
+2. Select tip percentage
+3. Choose number of people (for splitting)
+4. See tip amount and per-person total
+5. Adjust and round as needed
+
+## Splitting Bills Fairly
+
+### Even Split:
+Total (including tip) ÷ Number of people
+
+### Individual Items:
+1. Calculate each person's subtotal
+2. Apply tax proportionally
+3. Each person tips on their portion
+
+### Example Split:
+| Person | Order | Tax (8%) | Tip (20%) | Total |
+|--------|-------|----------|-----------|-------|
+| Alice | $30 | $2.40 | $6.00 | $38.40 |
+| Bob | $45 | $3.60 | $9.00 | $57.60 |
+| Carol | $25 | $2.00 | $5.00 | $32.00 |
+
+## Service Industry Tipping Guide
+
+| Service | Suggested Tip |
+|---------|---------------|
+| Restaurant server | 18-20% |
+| Bartender | $1-2 per drink or 15-20% |
+| Food delivery | 15-20%, min $3-5 |
+| Taxi/Rideshare | 15-20% |
+| Hair stylist | 15-20% |
+| Spa services | 15-20% |
+| Hotel housekeeping | $2-5 per night |
+| Valet parking | $2-5 |
+
+## International Tipping
+
+| Country | Custom |
+|---------|--------|
+| USA/Canada | 18-20% expected |
+| UK | 10-15% at restaurants |
+| Australia | Not expected, 10% for good service |
+| Japan | Not customary, may be refused |
+| France | Service included, round up |
+| Germany | Round up to nearest euro |
+
+## Tipping Etiquette Tips:
+
+✅ Tip on pre-tax amount
+✅ Cash tips go directly to server
+✅ Adjust for group/party sizes
+✅ Check if gratuity is included
+✅ When in doubt, tip generously
+
+*Free tip calculator. Supported by ads.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2024-12-15",
+    readTime: "4 min read",
+    tags: ["tip calculator", "restaurant tip", "bill splitter", "tipping guide"]
   }
 ];
 

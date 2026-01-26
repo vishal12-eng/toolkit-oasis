@@ -364,6 +364,13 @@ export const tools: Tool[] = [
   { id: "ai-story-writer", name: "AI Story Writer", description: "Generate creative stories with AI", category: "ai", keywords: ["ai", "story", "creative", "writing"], path: "/tools/ai-story-writer", isPremium: true },
   { id: "ai-hashtag-generator", name: "AI Hashtag Generator", description: "Generate relevant hashtags with AI", category: "ai", keywords: ["ai", "hashtag", "social", "instagram"], path: "/tools/ai-hashtag-generator", isPremium: true },
   { id: "ai-product-description", name: "AI Product Description", description: "Generate product descriptions with AI", category: "ai", keywords: ["ai", "product", "description", "ecommerce"], path: "/tools/ai-product-description", isPremium: true },
+
+  // New Utility Tools
+  { id: "savings-goal-calculator", name: "Savings Goal Calculator", description: "Plan savings and calculate time to reach financial goals", category: "math", keywords: ["savings", "goal", "financial", "planning"], path: "/tools/savings-goal-calculator" },
+  { id: "bill-splitter", name: "Bill Splitter", description: "Split bills and tips fairly among friends", category: "math", keywords: ["bill", "split", "tip", "restaurant"], path: "/tools/bill-splitter" },
+  { id: "random-quote", name: "Random Quote Generator", description: "Get inspired with motivational quotes", category: "generators", keywords: ["quote", "motivation", "inspiration", "random"], path: "/tools/random-quote" },
+  { id: "color-blindness-simulator", name: "Color Blindness Simulator", description: "Test designs for color accessibility", category: "image", keywords: ["color", "blindness", "accessibility", "a11y"], path: "/tools/color-blindness-simulator" },
+  { id: "text-encryption", name: "Text Encryption Tool", description: "Encrypt and decrypt text using various methods", category: "developer", keywords: ["encrypt", "decrypt", "cipher", "security"], path: "/tools/text-encryption" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
