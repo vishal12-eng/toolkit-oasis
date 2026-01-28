@@ -1,6 +1,17 @@
 # Toolnix Robots.txt
 # https://www.toolnix.publicvm.com
 
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Disallow private/user areas
+Disallow: /api/
+Disallow: /auth
+Disallow: /profile
+Disallow: /dashboard
+
+# Specific crawler rules
 User-agent: Googlebot
 Allow: /
 Crawl-delay: 1
@@ -24,14 +35,7 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /auth
-Disallow: /profile
-Disallow: /dashboard
-
-# Sitemap
+# XML Sitemap for Search Engines
 Sitemap: https://www.toolnix.publicvm.com/sitemap.xml
 
 # Host
