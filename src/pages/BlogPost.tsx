@@ -1,11 +1,13 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Calendar, Clock, Tag, ArrowLeft, ArrowRight, Share2 } from "lucide-react";
+import { Calendar, Tag, ArrowLeft, ArrowRight, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import Layout from "@/components/layout/Layout";
 import { getBlogPostBySlug, getRelatedPosts } from "@/data/blogPosts";
-import { categories, tools } from "@/data/toolCategories";
+import { categories } from "@/data/toolCategories";
+import RelatedTools from "@/components/blog/RelatedTools";
+import BlogPostSchema from "@/components/blog/BlogPostSchema";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -16,7 +18,6 @@ const BlogPost = () => {
   }
 
   const relatedPosts = getRelatedPosts(post.slug, 3);
-  const categoryTools = tools.filter(t => t.category === post.category).slice(0, 4);
   const category = categories.find(c => c.id === post.category);
 
   const handleShare = async () => {
@@ -26,34 +27,6 @@ const BlogPost = () => {
     } catch {
       toast.error("Failed to copy link");
     }
-  };
-
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": post.title,
-    "description": post.excerpt,
-    "author": {
-      "@type": "Organization",
-      "name": post.author
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Toolnix",
-      "url": "https://www.toolnix.publicvm.com"
-    },
-    "datePublished": post.publishedAt,
-    "url": `https://www.toolnix.publicvm.com/blog/${post.slug}`
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnix.publicvm.com" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.toolnix.publicvm.com/blog" },
-      { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://www.toolnix.publicvm.com/blog/${post.slug}` }
-    ]
   };
 
   // Simple markdown-like content rendering
@@ -84,10 +57,10 @@ const BlogPost = () => {
           return <p key={index} className="mb-2">{line}</p>;
         }
         if (line.startsWith('```')) {
-          return null; // Skip code block markers
+          return null;
         }
         if (line.startsWith('|')) {
-          return null; // Skip table formatting for simplicity
+          return null;
         }
         if (line.startsWith('1. ') || line.match(/^\d+\. /)) {
           return <li key={index} className="ml-4 mb-2 list-decimal">{line.replace(/^\d+\. /, '')}</li>;
@@ -115,9 +88,11 @@ const BlogPost = () => {
         <meta property="og:type" content="article" />
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.excerpt} />
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
+      
+      {/* JSON-LD Schema */}
+      <BlogPostSchema post={post} />
+      
       <Layout>
         <div className="py-12 md:py-20">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -208,33 +183,14 @@ const BlogPost = () => {
               ))}
             </motion.div>
 
-            {/* Related Tools */}
-            {categoryTools.length > 0 && (
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="mb-12"
-              >
-                <h2 className="text-xl font-bold font-heading mb-6">Try These Related Tools</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {categoryTools.map(tool => (
-                    <Link
-                      key={tool.id}
-                      to={tool.path}
-                      className="p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-all group"
-                    >
-                      <h3 className="font-medium group-hover:text-primary transition-colors mb-1">
-                        {tool.name}
-                      </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">
-                        {tool.description}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </motion.section>
-            )}
+            {/* Related Tools - Internal Linking */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              <RelatedTools post={post} maxTools={4} />
+            </motion.div>
 
             {/* Related Posts */}
             {relatedPosts.length > 0 && (
@@ -244,7 +200,10 @@ const BlogPost = () => {
                 transition={{ delay: 0.4 }}
                 className="mb-12"
               >
-                <h2 className="text-xl font-bold font-heading mb-6">Related Articles</h2>
+                <h2 className="text-xl font-bold font-heading mb-6 flex items-center gap-2">
+                  <span className="w-1 h-6 bg-primary rounded-full" />
+                  Related Articles
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {relatedPosts.map(relatedPost => (
                     <Link
