@@ -311,6 +311,14 @@ import BillSplitter from "./pages/tools/BillSplitter";
 import RandomQuote from "./pages/tools/RandomQuote";
 import ColorBlindnessSimulator from "./pages/tools/ColorBlindnessSimulator";
 import TextEncryption from "./pages/tools/TextEncryption";
+import ProfitMarginCalc from "./pages/tools/ProfitMarginCalc";
+import TextCaseStats from "./pages/tools/TextCaseStats";
+import HtmlEntityRef from "./pages/tools/HtmlEntityRef";
+import ColorExtractor from "./pages/tools/ColorExtractor";
+import CurrencyHistory from "./pages/tools/CurrencyHistory";
+import FocusTimer from "./pages/tools/FocusTimer";
+import LoremPicsumImage from "./pages/tools/LoremPicsumImage";
+import AITools from "./pages/AITools";
 
 const queryClient = new QueryClient();
 
@@ -629,6 +637,16 @@ function App() {
             <Route path="/tools/random-quote" element={<RandomQuote />} />
             <Route path="/tools/color-blindness-simulator" element={<ColorBlindnessSimulator />} />
             <Route path="/tools/text-encryption" element={<TextEncryption />} />
+            <Route path="/tools/profit-margin-calc" element={<ProfitMarginCalc />} />
+            <Route path="/tools/text-case-stats" element={<TextCaseStats />} />
+            <Route path="/tools/html-entity-ref" element={<HtmlEntityRef />} />
+            <Route path="/tools/color-extractor" element={<ColorExtractor />} />
+            <Route path="/tools/currency-history" element={<CurrencyHistory />} />
+            <Route path="/tools/focus-timer" element={<FocusTimer />} />
+            <Route path="/tools/lorem-picsum-image" element={<LoremPicsumImage />} />
+            
+            {/* AI Tools Landing Page */}
+            <Route path="/ai-tools" element={<AITools />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

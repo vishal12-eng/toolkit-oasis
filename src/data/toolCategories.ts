@@ -371,6 +371,15 @@ export const tools: Tool[] = [
   { id: "random-quote", name: "Random Quote Generator", description: "Get inspired with motivational quotes", category: "generators", keywords: ["quote", "motivation", "inspiration", "random"], path: "/tools/random-quote" },
   { id: "color-blindness-simulator", name: "Color Blindness Simulator", description: "Test designs for color accessibility", category: "image", keywords: ["color", "blindness", "accessibility", "a11y"], path: "/tools/color-blindness-simulator" },
   { id: "text-encryption", name: "Text Encryption Tool", description: "Encrypt and decrypt text using various methods", category: "developer", keywords: ["encrypt", "decrypt", "cipher", "security"], path: "/tools/text-encryption" },
+
+  // New Tools - Phase 2
+  { id: "profit-margin-calc", name: "Profit Margin Calculator", description: "Calculate gross profit, margin percentage, and markup", category: "math", keywords: ["profit margin", "markup", "gross profit", "business"], path: "/tools/profit-margin-calc" },
+  { id: "text-case-stats", name: "Text Case Statistics", description: "Analyze text case distribution and character types", category: "text", keywords: ["text case", "character analysis", "uppercase", "lowercase"], path: "/tools/text-case-stats" },
+  { id: "html-entity-ref", name: "HTML Entity Reference", description: "Searchable reference for HTML entities and character codes", category: "developer", keywords: ["html entities", "character codes", "symbols", "special characters"], path: "/tools/html-entity-ref" },
+  { id: "color-extractor", name: "Color Palette Extractor", description: "Extract dominant colors from any image", category: "image", keywords: ["color extractor", "color palette", "image colors", "design"], path: "/tools/color-extractor" },
+  { id: "currency-history", name: "Currency Exchange History", description: "View historical exchange rates between currencies", category: "converters", keywords: ["currency history", "exchange rate", "forex", "historical rates"], path: "/tools/currency-history" },
+  { id: "focus-timer", name: "Pomodoro Focus Timer", description: "Boost productivity with timed focus sessions and breaks", category: "generators", keywords: ["pomodoro", "focus timer", "productivity", "time management"], path: "/tools/focus-timer" },
+  { id: "lorem-picsum-image", name: "Lorem Picsum Image Generator", description: "Generate random placeholder images for mockups", category: "image", keywords: ["placeholder image", "lorem picsum", "random image", "mockup"], path: "/tools/lorem-picsum-image" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
