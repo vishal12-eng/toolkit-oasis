@@ -100,6 +100,10 @@ const Header = () => {
             <Link to="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
               Blog
             </Link>
+            <Link to="/ai-tools" className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+              <Crown className="w-4 h-4 text-primary" />
+              AI Tools
+            </Link>
             <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors">
               About
             </Link>

@@ -3643,6 +3643,1491 @@ AI Enhancement can:
     publishedAt: "2024-12-10",
     readTime: "4 min read",
     tags: ["ai image enhancer", "photo enhancement", "image upscaling", "photo editing"]
+  },
+
+  // NEW SEO BLOG POSTS - Diverse Categories
+  {
+    id: "38",
+    slug: "create-strong-passwords-easy-remember",
+    title: "How to Create Strong Passwords That Are Easy to Remember",
+    excerpt: "Learn proven techniques for creating secure passwords you won't forget. Master the art of memorable yet uncrackable passwords with our expert guide.",
+    content: `
+## The Password Paradox
+
+Strong passwords are hard to remember. Easy passwords are easy to crack. So how do you create passwords that are both secure AND memorable? This guide reveals proven techniques.
+
+### Why Password Strength Matters
+
+- **Data breaches** expose millions of passwords annually
+- **Brute force attacks** can crack weak passwords in seconds
+- **Password reuse** means one breach compromises all accounts
+
+## The Passphrase Method
+
+Instead of random characters, use memorable phrases:
+
+### Step 1: Choose a Sentence
+Pick something personal but not obvious:
+- "My first car was a blue 1995 Honda!"
+- "I met my wife in Paris on July 4th 2010"
+
+### Step 2: Convert to Password
+Take first letters and add complexity:
+- \`Mfcwab1995H!\`
+- \`ImmwIPo7/4/10\`
+
+### Why This Works:
+- **16+ characters** from natural sentences
+- **Mixed case** from proper nouns
+- **Numbers** from dates/ages
+- **Symbols** from punctuation
+
+## The Word Combination Method
+
+Combine 4+ unrelated words:
+\`correct-horse-battery-staple\`
+
+### Make It Stronger:
+- Add capitals: \`Correct-Horse-Battery-Staple\`
+- Add numbers: \`Correct2Horse8Battery4Staple\`
+- Add symbols: \`Correct@Horse#Battery$Staple!\`
+
+## Password Manager Integration
+
+For maximum security:
+1. Create ONE strong master password using methods above
+2. Use a password manager for everything else
+3. Generate unique random passwords for each site
+
+## Common Mistakes to Avoid
+
+❌ Using personal info (birthdays, names)
+❌ Simple substitutions (@ for a, 3 for e)
+❌ Short passwords (under 12 characters)
+❌ Dictionary words without modification
+❌ Reusing passwords across sites
+
+## Test Your Password Strength
+
+Our password strength checker analyzes:
+- Length and complexity
+- Pattern detection
+- Dictionary word matching
+- Estimated crack time
+
+*Use our free Password Generator and Strength Checker tools for optimal security.*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-15",
+    readTime: "5 min read",
+    tags: ["password security", "password tips", "strong passwords", "cybersecurity"]
+  },
+  {
+    id: "39",
+    slug: "image-compression-web-performance-guide",
+    title: "Complete Guide to Image Compression for Web Performance",
+    excerpt: "Master image optimization to speed up your website. Learn compression techniques, format choices, and tools to reduce image size without quality loss.",
+    content: `
+## Why Image Compression Matters
+
+Images account for 50-80% of webpage size. Unoptimized images cause:
+- Slow page load times
+- High bounce rates
+- Poor SEO rankings
+- Wasted bandwidth
+
+## Understanding Image Formats
+
+### JPEG (Best for Photos)
+- **Pros**: Small file size, wide support
+- **Cons**: Lossy compression, no transparency
+- **Use for**: Photos, complex images
+
+### PNG (Best for Graphics)
+- **Pros**: Lossless, transparency support
+- **Cons**: Larger files than JPEG
+- **Use for**: Logos, icons, screenshots
+
+### WebP (Best Overall)
+- **Pros**: 25-35% smaller than JPEG/PNG
+- **Cons**: Older browser support
+- **Use for**: Modern web projects
+
+### AVIF (Newest Format)
+- **Pros**: 50% smaller than JPEG
+- **Cons**: Limited browser support
+- **Use for**: Progressive enhancement
+
+## Compression Techniques
+
+### Lossy Compression
+Removes some image data permanently:
+- JPEG quality 70-85 is usually ideal
+- Unnoticeable quality loss, major size reduction
+- Best for photos and complex images
+
+### Lossless Compression
+Reduces file size without quality loss:
+- Removes metadata
+- Optimizes color palettes
+- Best for graphics and screenshots
+
+## Recommended Quality Settings
+
+| Image Type | Format | Quality |
+|------------|--------|---------|
+| Hero images | WebP/JPEG | 80-85% |
+| Thumbnails | WebP/JPEG | 70-75% |
+| Product photos | WebP/JPEG | 85-90% |
+| Icons/logos | PNG/SVG | Lossless |
+| Screenshots | PNG/WebP | 90% |
+
+## Lazy Loading Best Practices
+
+\`\`\`html
+<img src="image.jpg" loading="lazy" alt="Description" />
+\`\`\`
+
+Benefits:
+- Only loads images when needed
+- Reduces initial page weight
+- Improves Core Web Vitals
+
+## CDN and Responsive Images
+
+Serve different sizes for different devices:
+\`\`\`html
+<img srcset="small.jpg 400w, medium.jpg 800w, large.jpg 1200w"
+     sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1200px"
+     src="medium.jpg" alt="Responsive image" />
+\`\`\`
+
+*Use our free Image Compressor tool to optimize images without quality loss.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-14",
+    readTime: "6 min read",
+    tags: ["image optimization", "web performance", "image compression", "web speed"]
+  },
+  {
+    id: "40",
+    slug: "url-encoding-when-why-use",
+    title: "Understanding URL Encoding: When and Why You Need It",
+    excerpt: "Learn what URL encoding is, when to use it, and how it works. Essential knowledge for web developers and anyone working with URLs.",
+    content: `
+## What is URL Encoding?
+
+URL encoding (also called percent-encoding) converts special characters into a format that can be transmitted over the internet. URLs can only contain certain ASCII characters.
+
+### Characters That Need Encoding
+
+| Character | Encoded | Reason |
+|-----------|---------|--------|
+| Space | %20 or + | Not allowed in URLs |
+| & | %26 | Separates parameters |
+| = | %3D | Assigns values |
+| ? | %3F | Starts query string |
+| # | %23 | Fragment identifier |
+| / | %2F | Path separator |
+
+## How URL Encoding Works
+
+1. Character is converted to UTF-8 bytes
+2. Each byte becomes %XX (hex value)
+
+### Example:
+- Input: "Hello World!"
+- Encoded: "Hello%20World%21"
+
+## When to Use URL Encoding
+
+### 1. Query Parameters
+\`\`\`
+https://example.com/search?q=hello%20world
+\`\`\`
+
+### 2. Form Data
+When submitting forms with special characters:
+\`\`\`
+name=John%20Doe&email=john%40example.com
+\`\`\`
+
+### 3. API Requests
+Ensuring data integrity in API calls:
+\`\`\`javascript
+const params = encodeURIComponent("user input with spaces & symbols");
+\`\`\`
+
+### 4. File Names
+URLs to files with special characters:
+\`\`\`
+/files/my%20document%20(2024).pdf
+\`\`\`
+
+## JavaScript Encoding Functions
+
+### encodeURIComponent()
+Encodes everything except: A-Z a-z 0-9 - _ . ! ~ * ' ( )
+\`\`\`javascript
+encodeURIComponent("Hello World!"); // "Hello%20World!"
+\`\`\`
+
+### encodeURI()
+Encodes full URIs, preserving reserved characters:
+\`\`\`javascript
+encodeURI("https://example.com/path?q=hello world");
+// "https://example.com/path?q=hello%20world"
+\`\`\`
+
+## Common Mistakes
+
+❌ Double-encoding already encoded URLs
+❌ Not encoding user input in URLs
+❌ Using + for spaces in path (only valid in query string)
+❌ Manually encoding when libraries handle it
+
+## Decoding URLs
+
+To convert back:
+\`\`\`javascript
+decodeURIComponent("Hello%20World%21"); // "Hello World!"
+\`\`\`
+
+*Use our free URL Encoder and Decoder tools for instant conversion.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-13",
+    readTime: "5 min read",
+    tags: ["url encoding", "percent encoding", "web development", "developer tools"]
+  },
+  {
+    id: "41",
+    slug: "css-gradients-linear-radial-conic",
+    title: "CSS Gradients Explained: Linear, Radial, and Conic",
+    excerpt: "Master CSS gradients with this comprehensive guide. Learn to create stunning linear, radial, and conic gradients for modern web design.",
+    content: `
+## What Are CSS Gradients?
+
+CSS gradients create smooth transitions between colors. They're rendered by the browser (not images), making them:
+- **Scalable** - No pixelation at any size
+- **Performant** - No HTTP requests
+- **Flexible** - Easy to modify with CSS
+
+## Linear Gradients
+
+The most common gradient type. Colors flow in a straight line.
+
+### Basic Syntax:
+\`\`\`css
+background: linear-gradient(direction, color1, color2, ...);
+\`\`\`
+
+### Examples:
+\`\`\`css
+/* Top to bottom (default) */
+background: linear-gradient(#ff6b6b, #4ecdc4);
+
+/* Left to right */
+background: linear-gradient(to right, #667eea, #764ba2);
+
+/* Diagonal */
+background: linear-gradient(45deg, #f093fb, #f5576c);
+
+/* Multiple colors */
+background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffecd2);
+\`\`\`
+
+### Color Stops:
+Control where colors appear:
+\`\`\`css
+background: linear-gradient(
+  to right,
+  #ff6b6b 0%,
+  #ff6b6b 50%,
+  #4ecdc4 50%,
+  #4ecdc4 100%
+);
+\`\`\`
+
+## Radial Gradients
+
+Colors radiate from a center point outward.
+
+### Basic Syntax:
+\`\`\`css
+background: radial-gradient(shape size at position, color1, color2, ...);
+\`\`\`
+
+### Examples:
+\`\`\`css
+/* Circle from center */
+background: radial-gradient(circle, #667eea, #764ba2);
+
+/* Ellipse */
+background: radial-gradient(ellipse, #ff9a9e, #fad0c4);
+
+/* From corner */
+background: radial-gradient(at top left, #a8edea, #fed6e3);
+\`\`\`
+
+## Conic Gradients
+
+Colors rotate around a center point (like a pie chart).
+
+\`\`\`css
+/* Color wheel */
+background: conic-gradient(red, yellow, green, blue, red);
+
+/* Pie chart */
+background: conic-gradient(
+  #ff6b6b 0deg 90deg,
+  #4ecdc4 90deg 180deg,
+  #45b7d1 180deg 270deg,
+  #96ceb4 270deg 360deg
+);
+\`\`\`
+
+## Gradient Tips
+
+### 1. Smooth Transitions
+Add more color stops between contrasting colors.
+
+### 2. Overlay on Images
+\`\`\`css
+background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image.jpg');
+\`\`\`
+
+### 3. Text Gradients
+\`\`\`css
+background: linear-gradient(90deg, #667eea, #764ba2);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+\`\`\`
+
+*Use our free CSS Gradient Generator to create beautiful gradients visually.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-12",
+    readTime: "5 min read",
+    tags: ["css gradients", "gradient generator", "web design", "css tips"]
+  },
+  {
+    id: "42",
+    slug: "sql-formatting-readability-guide",
+    title: "How to Format SQL Queries for Readability",
+    excerpt: "Learn SQL formatting best practices to write clean, readable queries. Improve code maintainability and collaboration with proper SQL style.",
+    content: `
+## Why Format SQL?
+
+Messy SQL is:
+- Hard to debug
+- Difficult to maintain
+- Prone to errors
+- Impossible to review
+
+Well-formatted SQL is self-documenting and team-friendly.
+
+## Basic Formatting Rules
+
+### 1. Keywords in UPPERCASE
+\`\`\`sql
+SELECT name, email
+FROM users
+WHERE active = true
+ORDER BY created_at DESC;
+\`\`\`
+
+### 2. One Clause Per Line
+\`\`\`sql
+-- Bad
+SELECT id, name, email FROM users WHERE active = true ORDER BY name;
+
+-- Good
+SELECT id, name, email
+FROM users
+WHERE active = true
+ORDER BY name;
+\`\`\`
+
+### 3. Indent Subqueries
+\`\`\`sql
+SELECT *
+FROM orders
+WHERE customer_id IN (
+    SELECT id
+    FROM customers
+    WHERE country = 'USA'
+);
+\`\`\`
+
+## Column Formatting
+
+### Multiple Columns
+\`\`\`sql
+SELECT
+    id,
+    first_name,
+    last_name,
+    email,
+    created_at
+FROM users;
+\`\`\`
+
+### With Aliases
+\`\`\`sql
+SELECT
+    u.id AS user_id,
+    u.name AS user_name,
+    COUNT(o.id) AS order_count
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.name;
+\`\`\`
+
+## JOIN Formatting
+
+\`\`\`sql
+SELECT
+    u.name,
+    o.order_date,
+    p.product_name
+FROM users u
+INNER JOIN orders o
+    ON u.id = o.user_id
+INNER JOIN products p
+    ON o.product_id = p.id
+WHERE o.order_date >= '2024-01-01';
+\`\`\`
+
+## CASE Statement Formatting
+
+\`\`\`sql
+SELECT
+    name,
+    CASE
+        WHEN age < 18 THEN 'Minor'
+        WHEN age < 65 THEN 'Adult'
+        ELSE 'Senior'
+    END AS age_group
+FROM users;
+\`\`\`
+
+## Common Table Expressions (CTEs)
+
+\`\`\`sql
+WITH active_users AS (
+    SELECT id, name
+    FROM users
+    WHERE active = true
+),
+recent_orders AS (
+    SELECT user_id, COUNT(*) AS order_count
+    FROM orders
+    WHERE order_date >= '2024-01-01'
+    GROUP BY user_id
+)
+SELECT
+    au.name,
+    COALESCE(ro.order_count, 0) AS orders
+FROM active_users au
+LEFT JOIN recent_orders ro
+    ON au.id = ro.user_id;
+\`\`\`
+
+## Tools for SQL Formatting
+
+- Online SQL formatters (like ours!)
+- IDE plugins (VSCode, DataGrip)
+- Linters (SQLFluff)
+
+*Use our free SQL Formatter to instantly beautify your queries.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-11",
+    readTime: "5 min read",
+    tags: ["sql formatting", "sql beautifier", "database", "developer tips"]
+  },
+  {
+    id: "43",
+    slug: "unit-price-comparison-smart-shopping",
+    title: "Unit Price Comparison: Smart Shopping Calculator Guide",
+    excerpt: "Learn to calculate unit prices and compare products effectively. Save money with smart shopping math and our free unit price calculator.",
+    content: `
+## What is Unit Price?
+
+Unit price is the cost per standard unit of measurement (per ounce, per gram, per item). It's the key to finding the best deal.
+
+### Why Unit Price Matters
+
+Two products at different sizes and prices:
+- Product A: 12 oz for $3.99
+- Product B: 16 oz for $4.79
+
+Which is cheaper? Unit price reveals the answer.
+
+## How to Calculate Unit Price
+
+### Formula:
+\`\`\`
+Unit Price = Total Price ÷ Quantity
+\`\`\`
+
+### Example:
+- Product A: $3.99 ÷ 12 oz = $0.33/oz
+- Product B: $4.79 ÷ 16 oz = $0.30/oz
+
+**Product B is the better deal!**
+
+## Common Unit Price Comparisons
+
+### Grocery Shopping
+| Product | Size | Price | Unit Price |
+|---------|------|-------|------------|
+| Brand A Cereal | 12 oz | $4.49 | $0.37/oz |
+| Brand B Cereal | 18 oz | $5.99 | $0.33/oz |
+| Store Brand | 24 oz | $6.49 | $0.27/oz |
+
+### Household Items
+- Laundry detergent: per load
+- Paper towels: per sheet
+- Toilet paper: per square foot
+
+### Beverages
+- Coffee: per ounce or per cup
+- Soda: per liter or per ounce
+
+## When Bigger Isn't Better
+
+### Consider:
+1. **Shelf life** - Will you use it before it expires?
+2. **Storage space** - Can you store bulk items?
+3. **Quality difference** - Sometimes premium is worth it
+4. **Actual usage** - Cheaper per unit but need more per use?
+
+## Smart Shopping Tips
+
+### 1. Always Compare Unit Prices
+Stores display unit prices on shelf labels, but verify the units match.
+
+### 2. Watch for "Sale" Tricks
+"Buy 2, Get 1 Free" isn't always the best deal.
+
+### 3. Consider Store Brands
+Often 20-40% cheaper per unit, same quality.
+
+### 4. Use a Calculator
+Our unit price calculator makes comparisons instant.
+
+*Use our free Unit Price Calculator to find the best deals on any products.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-10",
+    readTime: "4 min read",
+    tags: ["unit price calculator", "price comparison", "smart shopping", "money saving"]
+  },
+  {
+    id: "44",
+    slug: "discord-timestamp-formatting-guide",
+    title: "Discord Timestamp Formatting: Complete Reference Guide",
+    excerpt: "Master Discord timestamps to display times in any timezone. Learn all timestamp formats and create timezone-friendly messages.",
+    content: `
+## What Are Discord Timestamps?
+
+Discord timestamps automatically convert to each user's local timezone. No more "What time is 3 PM EST in my timezone?"
+
+### Basic Format
+\`\`\`
+<t:UNIX_TIMESTAMP:FORMAT>
+\`\`\`
+
+## Timestamp Formats
+
+| Format | Output Example | Description |
+|--------|----------------|-------------|
+| \`<t:1234567890:t>\` | 5:31 PM | Short time |
+| \`<t:1234567890:T>\` | 5:31:30 PM | Long time |
+| \`<t:1234567890:d>\` | 02/13/2009 | Short date |
+| \`<t:1234567890:D>\` | February 13, 2009 | Long date |
+| \`<t:1234567890:f>\` | February 13, 2009 5:31 PM | Short date/time |
+| \`<t:1234567890:F>\` | Friday, February 13, 2009 5:31 PM | Long date/time |
+| \`<t:1234567890:R>\` | 15 years ago | Relative time |
+
+## How to Get Unix Timestamps
+
+### Method 1: Online Converter
+Use our Discord Timestamp Generator:
+1. Select date and time
+2. Choose format
+3. Copy the code
+
+### Method 2: JavaScript
+\`\`\`javascript
+Math.floor(Date.now() / 1000)
+\`\`\`
+
+### Method 3: Python
+\`\`\`python
+import time
+int(time.time())
+\`\`\`
+
+## Common Use Cases
+
+### Event Announcements
+\`\`\`
+🎮 Game Night starts <t:1704672000:R>!
+📅 That's <t:1704672000:F>
+\`\`\`
+
+### Deadlines
+\`\`\`
+📝 Assignment due <t:1704758400:R>
+⏰ Deadline: <t:1704758400:f>
+\`\`\`
+
+### Meeting Reminders
+\`\`\`
+📞 Call starts <t:1704715200:R>
+🕐 Time: <t:1704715200:T> your time
+\`\`\`
+
+## Tips for Discord Timestamps
+
+### 1. Always Use Relative Time for Context
+Combine relative with absolute:
+\`\`\`
+Event starts <t:1234567890:R> (<t:1234567890:f>)
+\`\`\`
+
+### 2. Test Before Posting
+Timestamps show differently based on format and timezone.
+
+### 3. Use for Recurring Events
+Update the timestamp each week/month.
+
+*Use our free Discord Timestamp Generator for instant conversion.*
+    `,
+    category: "social",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-09",
+    readTime: "4 min read",
+    tags: ["discord timestamps", "discord formatting", "unix timestamp", "social media"]
+  },
+  {
+    id: "45",
+    slug: "number-base-conversion-binary-hex-octal",
+    title: "Converting Between Number Bases: Binary, Hex, Octal",
+    excerpt: "Learn to convert between binary, hexadecimal, octal, and decimal number systems. Essential knowledge for programmers and computer science.",
+    content: `
+## Understanding Number Bases
+
+We use decimal (base-10) daily, but computers use binary (base-2). Programmers often work with hexadecimal (base-16) and octal (base-8).
+
+### Base Comparison
+| Base | Digits Used | Example |
+|------|-------------|---------|
+| Binary (2) | 0, 1 | 1010 |
+| Octal (8) | 0-7 | 12 |
+| Decimal (10) | 0-9 | 10 |
+| Hexadecimal (16) | 0-9, A-F | A |
+
+All represent the same value: 10 in decimal.
+
+## Binary (Base-2)
+
+Computers think in binary. Each digit is a "bit."
+
+### Binary to Decimal
+\`\`\`
+1010 in binary:
+(1×8) + (0×4) + (1×2) + (0×1) = 10
+\`\`\`
+
+### Decimal to Binary
+Divide by 2, track remainders:
+\`\`\`
+10 ÷ 2 = 5 remainder 0
+5 ÷ 2 = 2 remainder 1
+2 ÷ 2 = 1 remainder 0
+1 ÷ 2 = 0 remainder 1
+Read bottom-up: 1010
+\`\`\`
+
+## Hexadecimal (Base-16)
+
+Used for colors, memory addresses, and more. Each hex digit = 4 bits.
+
+### Hex Digits
+0-9 = 0-9, A=10, B=11, C=12, D=13, E=14, F=15
+
+### Hex to Decimal
+\`\`\`
+1A in hex:
+(1×16) + (10×1) = 26
+\`\`\`
+
+### Common Hex Values
+| Hex | Decimal | Binary |
+|-----|---------|--------|
+| 0x00 | 0 | 00000000 |
+| 0xFF | 255 | 11111111 |
+| 0x10 | 16 | 00010000 |
+
+## Octal (Base-8)
+
+Less common today, but used in file permissions (Unix/Linux).
+
+### Octal to Decimal
+\`\`\`
+12 in octal:
+(1×8) + (2×1) = 10
+\`\`\`
+
+### Unix Permissions
+\`\`\`
+chmod 755 = rwxr-xr-x
+7 = 111 (read+write+execute)
+5 = 101 (read+execute)
+\`\`\`
+
+## Quick Conversion Table
+
+| Decimal | Binary | Octal | Hex |
+|---------|--------|-------|-----|
+| 0 | 0000 | 0 | 0 |
+| 1 | 0001 | 1 | 1 |
+| 8 | 1000 | 10 | 8 |
+| 10 | 1010 | 12 | A |
+| 15 | 1111 | 17 | F |
+| 16 | 10000 | 20 | 10 |
+| 255 | 11111111 | 377 | FF |
+
+## Programming Languages
+
+\`\`\`javascript
+// JavaScript
+parseInt("1010", 2)  // 10 (binary to decimal)
+(10).toString(16)    // "a" (decimal to hex)
+
+// Prefixes
+0b1010  // binary literal = 10
+0o12    // octal literal = 10
+0x0A    // hex literal = 10
+\`\`\`
+
+*Use our free Number Base Converter for instant conversions.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-08",
+    readTime: "5 min read",
+    tags: ["binary to hex", "number conversion", "hexadecimal", "computer science"]
+  },
+  {
+    id: "46",
+    slug: "age-calculator-more-than-years",
+    title: "Age Calculator: More Than Just Years Old",
+    excerpt: "Discover everything an age calculator can tell you. Calculate exact age in years, months, days, and find interesting date milestones.",
+    content: `
+## Beyond Simple Age
+
+Your age isn't just a number of years. An age calculator reveals:
+- Exact age in years, months, and days
+- Total days you've been alive
+- Upcoming milestones
+- Day of the week you were born
+
+## How Age Calculation Works
+
+### The Formula
+\`\`\`
+Current Date - Birth Date = Age
+\`\`\`
+
+But it's more complex than subtraction...
+
+### Handling Months and Days
+If today is January 15 and your birthday is March 20:
+- You're not yet a year older
+- You need to "borrow" from years
+
+## Fun Age Statistics
+
+### Days Alive
+At various ages:
+| Age | Days |
+|-----|------|
+| 1 year | 365 |
+| 10 years | 3,652 |
+| 20 years | 7,305 |
+| 30 years | 10,957 |
+| 50 years | 18,262 |
+
+### Hours and Minutes
+- 1 year = 8,760 hours
+- 1 year = 525,600 minutes
+
+## Milestone Birthdays
+
+### Numeric Milestones
+- 1,000 days old (~2.7 years)
+- 10,000 days old (~27.4 years)
+- 20,000 days old (~54.8 years)
+
+### Cultural Milestones
+- Sweet 16
+- Legal adult (18)
+- Drinking age (21 in USA)
+- "Over the hill" (40)
+- Golden birthday (age = birth date)
+
+## Day of Birth Facts
+
+Your birth day of the week might reveal:
+- Monday's child is fair of face
+- Tuesday's child is full of grace
+- Wednesday's child is full of woe...
+
+(Just for fun! 😊)
+
+## Practical Uses
+
+### Legal Requirements
+- Voting eligibility
+- Retirement age
+- License requirements
+- Age-restricted purchases
+
+### Health Tracking
+- Developmental milestones
+- Vaccine schedules
+- Health screenings by age
+
+### Financial Planning
+- Retirement planning
+- Insurance rates
+- Social Security eligibility
+
+*Use our free Age Calculator to discover all your age statistics.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-07",
+    readTime: "4 min read",
+    tags: ["age calculator", "date difference", "birthday calculator", "math tools"]
+  },
+  {
+    id: "47",
+    slug: "social-media-image-sizes-2024-guide",
+    title: "Social Media Image Sizes Guide 2024: Every Platform Covered",
+    excerpt: "Complete reference for social media image dimensions in 2024. Optimal sizes for Instagram, Facebook, Twitter, LinkedIn, TikTok, and more.",
+    content: `
+## Why Image Sizes Matter
+
+Wrong dimensions cause:
+- Cropped important content
+- Blurry stretched images
+- Unprofessional appearance
+- Lower engagement
+
+## Instagram Sizes 2024
+
+### Feed Posts
+- **Square**: 1080 x 1080 px
+- **Portrait**: 1080 x 1350 px (4:5)
+- **Landscape**: 1080 x 566 px (1.91:1)
+
+### Stories/Reels
+- **Stories**: 1080 x 1920 px (9:16)
+- **Reels**: 1080 x 1920 px
+- **Cover**: 1080 x 1920 px (9:16)
+
+### Profile
+- **Profile pic**: 320 x 320 px
+
+## Facebook Sizes 2024
+
+### Feed
+- **Image post**: 1200 x 630 px
+- **Link preview**: 1200 x 630 px
+
+### Cover Photos
+- **Personal**: 851 x 315 px
+- **Page**: 1640 x 856 px
+- **Group**: 1640 x 856 px
+
+### Profile
+- **Profile pic**: 180 x 180 px
+
+## Twitter/X Sizes 2024
+
+### Tweets
+- **Single image**: 1200 x 675 px (16:9)
+- **Two images**: 700 x 800 px each
+- **GIF**: 1280 x 1080 px max
+
+### Profile
+- **Profile pic**: 400 x 400 px
+- **Header**: 1500 x 500 px
+
+## LinkedIn Sizes 2024
+
+### Posts
+- **Image post**: 1200 x 627 px
+- **Article cover**: 1280 x 720 px
+
+### Profile
+- **Profile pic**: 400 x 400 px
+- **Background**: 1584 x 396 px
+- **Company logo**: 300 x 300 px
+
+## TikTok Sizes 2024
+
+### Videos
+- **Video**: 1080 x 1920 px (9:16)
+- **Profile pic**: 200 x 200 px
+
+## YouTube Sizes 2024
+
+### Thumbnails
+- **Thumbnail**: 1280 x 720 px
+
+### Channel
+- **Banner**: 2560 x 1440 px
+- **Profile pic**: 800 x 800 px
+
+## Pinterest Sizes 2024
+
+### Pins
+- **Standard pin**: 1000 x 1500 px (2:3)
+- **Square pin**: 1000 x 1000 px
+
+## Quick Reference Table
+
+| Platform | Post Size | Profile |
+|----------|-----------|---------|
+| Instagram | 1080x1350 | 320x320 |
+| Facebook | 1200x630 | 180x180 |
+| Twitter/X | 1200x675 | 400x400 |
+| LinkedIn | 1200x627 | 400x400 |
+| TikTok | 1080x1920 | 200x200 |
+
+*Use our free Social Media Image Sizes reference tool for all dimensions.*
+    `,
+    category: "social",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-06",
+    readTime: "5 min read",
+    tags: ["social media image sizes", "image dimensions", "instagram size", "facebook size"]
+  },
+  {
+    id: "48",
+    slug: "jwt-token-decoding-authentication",
+    title: "JWT Token Decoding: Understanding Authentication Tokens",
+    excerpt: "Learn what JWT tokens are, how they work, and how to decode them. Essential knowledge for modern web authentication.",
+    content: `
+## What is a JWT?
+
+JSON Web Token (JWT) is a compact, URL-safe way to represent claims between two parties. It's the standard for modern web authentication.
+
+### JWT Structure
+A JWT has three parts separated by dots:
+\`\`\`
+header.payload.signature
+\`\`\`
+
+Each part is Base64URL encoded.
+
+## JWT Parts Explained
+
+### 1. Header
+Contains token type and algorithm:
+\`\`\`json
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+\`\`\`
+
+### 2. Payload
+Contains claims (data):
+\`\`\`json
+{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "iat": 1516239022,
+  "exp": 1516242622
+}
+\`\`\`
+
+### 3. Signature
+Verifies the token hasn't been tampered with:
+\`\`\`
+HMACSHA256(
+  base64UrlEncode(header) + "." + base64UrlEncode(payload),
+  secret
+)
+\`\`\`
+
+## Common JWT Claims
+
+| Claim | Name | Description |
+|-------|------|-------------|
+| sub | Subject | User ID |
+| iat | Issued At | Token creation time |
+| exp | Expiration | Token expiry time |
+| iss | Issuer | Who created the token |
+| aud | Audience | Intended recipient |
+
+## How JWT Authentication Works
+
+1. User logs in with credentials
+2. Server validates and creates JWT
+3. Server sends JWT to client
+4. Client stores JWT (localStorage, cookie)
+5. Client sends JWT with requests
+6. Server validates JWT signature
+7. Server processes request if valid
+
+## Security Considerations
+
+### Do:
+- Use HTTPS only
+- Set short expiration times
+- Validate all claims
+- Use secure algorithms (RS256, ES256)
+
+### Don't:
+- Store sensitive data in payload
+- Use weak secrets
+- Trust tokens without validation
+- Use "none" algorithm
+
+## Decoding vs Verifying
+
+**Decoding**: Reading the payload (anyone can do this)
+**Verifying**: Checking the signature (requires secret/public key)
+
+### JavaScript Example:
+\`\`\`javascript
+// Decode (no verification)
+const payload = JSON.parse(atob(token.split('.')[1]));
+
+// Verify (use a library like jsonwebtoken)
+const decoded = jwt.verify(token, secretKey);
+\`\`\`
+
+*Use our free JWT Decoder to inspect token contents instantly.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-05",
+    readTime: "5 min read",
+    tags: ["jwt decoder", "authentication tokens", "web security", "api authentication"]
+  },
+  {
+    id: "49",
+    slug: "pomodoro-technique-timer-productivity",
+    title: "Pomodoro Technique: How Timer Apps Boost Productivity",
+    excerpt: "Master the Pomodoro Technique to focus better and get more done. Learn the science behind timed work sessions and how to implement them.",
+    content: `
+## What is the Pomodoro Technique?
+
+The Pomodoro Technique is a time management method developed by Francesco Cirillo. It uses focused work sessions with short breaks to maintain productivity.
+
+### The Basic Method:
+1. Choose a task
+2. Set timer for 25 minutes
+3. Work until timer rings
+4. Take 5-minute break
+5. After 4 sessions, take 15-30 minute break
+
+## Why It Works
+
+### 1. Creates Urgency
+A ticking timer motivates action and discourages procrastination.
+
+### 2. Fights Burnout
+Regular breaks prevent mental fatigue.
+
+### 3. Builds Focus
+Training your brain to concentrate for set periods.
+
+### 4. Tracks Progress
+Count sessions to measure productivity.
+
+## The Science Behind It
+
+### Attention Span
+Average focus before attention wanders: 20-25 minutes.
+Pomodoro length matches natural attention cycles.
+
+### Ultradian Rhythms
+Body has 90-120 minute energy cycles.
+Multiple Pomodoros fit within these cycles.
+
+### Working Memory
+Short-term memory works best in focused bursts.
+Breaks allow memory consolidation.
+
+## Customizing Your Pomodoros
+
+### For Different Tasks:
+
+| Task Type | Focus Time | Break |
+|-----------|------------|-------|
+| Deep work | 50 min | 10 min |
+| Standard | 25 min | 5 min |
+| Learning | 30 min | 10 min |
+| Creative | 45 min | 15 min |
+
+### For Different People:
+- **Beginners**: Start with 15-20 minutes
+- **Experienced**: Can extend to 45-50 minutes
+- **ADHD**: Shorter sessions (15-20 min) often work better
+
+## Making Pomodoro Work
+
+### Do:
+- Remove distractions before starting
+- Use a physical or dedicated timer
+- Track completed Pomodoros
+- Respect the breaks
+
+### Don't:
+- Skip breaks to "power through"
+- Interrupt sessions for "quick" tasks
+- Make sessions too long
+- Beat yourself up for failed sessions
+
+## Pomodoro + Digital Tools
+
+### Features to Look For:
+- Customizable times
+- Session tracking
+- Statistics
+- Break reminders
+- Task integration
+
+*Use our free Pomodoro Focus Timer with session tracking and statistics.*
+    `,
+    category: "utility",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-04",
+    readTime: "5 min read",
+    tags: ["pomodoro timer", "productivity", "time management", "focus techniques"]
+  },
+  {
+    id: "50",
+    slug: "color-contrast-accessibility-wcag",
+    title: "Color Contrast and Accessibility: WCAG Guidelines Explained",
+    excerpt: "Understand WCAG color contrast requirements for accessible design. Learn to check and fix contrast issues for inclusive web experiences.",
+    content: `
+## Why Color Contrast Matters
+
+1 in 12 men and 1 in 200 women have color vision deficiency. Low contrast affects:
+- People with visual impairments
+- Aging populations
+- Anyone in bright sunlight
+- Mobile device users
+
+## WCAG Contrast Requirements
+
+### Level AA (Minimum)
+- **Normal text**: 4.5:1 contrast ratio
+- **Large text** (18pt+ or 14pt bold): 3:1 ratio
+- **UI components**: 3:1 ratio
+
+### Level AAA (Enhanced)
+- **Normal text**: 7:1 contrast ratio
+- **Large text**: 4.5:1 ratio
+
+## How Contrast Ratios Work
+
+Contrast ratio compares luminance of two colors:
+- **1:1** = No contrast (same color)
+- **21:1** = Maximum (black on white)
+
+### The Formula:
+\`\`\`
+Contrast Ratio = (L1 + 0.05) / (L2 + 0.05)
+\`\`\`
+Where L1 is lighter color luminance, L2 is darker.
+
+## Common Contrast Mistakes
+
+### 1. Light Gray on White
+\`\`\`css
+/* Bad: 2.5:1 ratio */
+color: #999999;
+background: #ffffff;
+
+/* Good: 4.6:1 ratio */
+color: #767676;
+background: #ffffff;
+\`\`\`
+
+### 2. Colored Text on Colors
+\`\`\`css
+/* Bad: Blue on blue */
+color: #3366cc;
+background: #6699ff;
+
+/* Good: Use sufficient contrast */
+color: #1a365d;
+background: #bee3f8;
+\`\`\`
+
+### 3. Text Over Images
+Always add overlay or background to text on images.
+
+## Checking Contrast
+
+### Tools:
+- Browser DevTools
+- Contrast checker plugins
+- Online tools (like ours!)
+
+### Quick Tests:
+1. Squint test - Can you still read it?
+2. Grayscale test - Remove color, check luminance
+3. Zoom to 200% - Still visible?
+
+## Fixing Contrast Issues
+
+### Strategy 1: Darken/Lighten Colors
+Adjust one color to increase contrast.
+
+### Strategy 2: Increase Font Size
+Large text has lower requirements (3:1).
+
+### Strategy 3: Add Background
+Add semi-transparent overlay behind text.
+
+### Strategy 4: Use Borders
+Add visible borders to UI elements.
+
+## Beyond Color Contrast
+
+### Don't Rely on Color Alone:
+- Add icons to error messages
+- Use patterns in charts
+- Include text labels
+
+*Use our free Color Contrast Checker to verify WCAG compliance.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-03",
+    readTime: "5 min read",
+    tags: ["color contrast", "wcag", "accessibility", "a11y", "web design"]
+  },
+  {
+    id: "51",
+    slug: "data-storage-units-bytes-exabytes",
+    title: "Data Storage Units Explained: From Bytes to Exabytes",
+    excerpt: "Understand digital storage units and convert between bytes, kilobytes, megabytes, gigabytes, terabytes, and beyond.",
+    content: `
+## The Basics: Bits and Bytes
+
+### Bit
+The smallest unit of data: 0 or 1.
+
+### Byte
+8 bits = 1 byte. One character of text.
+
+## Storage Unit Scale
+
+### Decimal (SI) Units
+Used by storage manufacturers:
+
+| Unit | Bytes | Example |
+|------|-------|---------|
+| Kilobyte (KB) | 1,000 | Short email |
+| Megabyte (MB) | 1,000,000 | One MP3 song |
+| Gigabyte (GB) | 1,000,000,000 | One movie |
+| Terabyte (TB) | 1,000,000,000,000 | 200+ movies |
+| Petabyte (PB) | 10^15 | Major data center |
+| Exabyte (EB) | 10^18 | Global internet daily |
+
+### Binary (IEC) Units
+Used by operating systems:
+
+| Unit | Bytes | Equal to |
+|------|-------|----------|
+| Kibibyte (KiB) | 1,024 | 2^10 bytes |
+| Mebibyte (MiB) | 1,048,576 | 2^20 bytes |
+| Gibibyte (GiB) | 1,073,741,824 | 2^30 bytes |
+| Tebibyte (TiB) | 2^40 bytes | 1.1 TB |
+
+## Why the Confusion?
+
+A "500 GB" drive shows ~465 GB in your OS because:
+- Manufacturers: 500,000,000,000 bytes ÷ 1,000^3 = 500 GB
+- Operating system: 500,000,000,000 bytes ÷ 1,024^3 = 465 GiB
+
+## Real-World Storage Examples
+
+### How Much Can You Store?
+
+| Storage | Photos (12MP) | Songs | HD Movies |
+|---------|--------------|-------|-----------|
+| 1 GB | 250 | 200 | 0 |
+| 16 GB | 4,000 | 3,200 | 4 |
+| 128 GB | 32,000 | 25,600 | 32 |
+| 1 TB | 250,000 | 200,000 | 250 |
+
+### Common File Sizes
+
+| File Type | Typical Size |
+|-----------|--------------|
+| Word document | 20-50 KB |
+| JPEG photo | 2-5 MB |
+| MP3 song | 3-5 MB |
+| 4K video (1 min) | 300-500 MB |
+| Video game | 30-100 GB |
+| OS installation | 10-30 GB |
+
+## Data Center Scale
+
+### Petabyte Examples:
+- Facebook: 300+ PB of user data
+- Google: 15+ EB across services
+- Netflix: 60+ PB of video content
+
+### Exabyte Perspective:
+- All words ever spoken by humans ≈ 5 EB
+- Global internet traffic per day ≈ 5 EB
+
+## Converting Units
+
+### Quick Conversions:
+\`\`\`
+1 TB = 1,000 GB = 1,000,000 MB
+1 TiB = 1,024 GiB = 1,048,576 MiB
+\`\`\`
+
+*Use our free Data Storage Converter for instant conversions.*
+    `,
+    category: "converters",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-02",
+    readTime: "5 min read",
+    tags: ["data storage converter", "bytes to gigabytes", "storage units", "digital storage"]
+  },
+  {
+    id: "52",
+    slug: "engagement-rate-calculator-social-media",
+    title: "Engagement Rate Calculator: Measuring Social Media Success",
+    excerpt: "Learn to calculate and interpret social media engagement rates. Understand what makes a good engagement rate and how to improve yours.",
+    content: `
+## What is Engagement Rate?
+
+Engagement rate measures how actively your audience interacts with your content relative to your following or reach.
+
+### Why It Matters More Than Followers
+
+- 10K followers with 1% engagement = 100 interactions
+- 1K followers with 10% engagement = 100 interactions
+
+Engaged audiences drive real business results.
+
+## Engagement Rate Formulas
+
+### By Followers (ERR)
+\`\`\`
+ER = (Total Engagements / Followers) × 100
+\`\`\`
+
+### By Reach (ERR)
+\`\`\`
+ER = (Total Engagements / Reach) × 100
+\`\`\`
+
+### By Impressions
+\`\`\`
+ER = (Total Engagements / Impressions) × 100
+\`\`\`
+
+## What Counts as Engagement?
+
+| Platform | Engagements |
+|----------|-------------|
+| Instagram | Likes, comments, saves, shares |
+| Twitter/X | Likes, retweets, replies, clicks |
+| Facebook | Reactions, comments, shares, clicks |
+| LinkedIn | Likes, comments, shares, clicks |
+| TikTok | Likes, comments, shares, saves |
+
+## Benchmark Engagement Rates
+
+### Instagram (2024)
+| Followers | Average ER |
+|-----------|------------|
+| < 1K | 8.0% |
+| 1K-10K | 4.0% |
+| 10K-100K | 2.4% |
+| 100K-1M | 1.8% |
+| > 1M | 1.6% |
+
+### Twitter/X
+- Average: 0.5-1%
+- Good: 1-3%
+- Excellent: 3%+
+
+### LinkedIn
+- Average: 2-3%
+- Good: 4-6%
+- Excellent: 6%+
+
+## How to Improve Engagement
+
+### 1. Post at Optimal Times
+Use analytics to find when your audience is active.
+
+### 2. Ask Questions
+Encourage comments with conversation starters.
+
+### 3. Use Calls-to-Action
+Tell people what to do: "Double tap if you agree!"
+
+### 4. Respond to Comments
+Engagement begets engagement.
+
+### 5. Create Shareable Content
+Memes, infographics, and valuable tips get shared.
+
+### 6. Use Relevant Hashtags
+Reach new audiences who engage with those topics.
+
+## Red Flags: Fake Engagement
+
+Watch for:
+- Sudden engagement spikes
+- Generic comments ("Nice!" "Great post!")
+- High follower count, low engagement
+- Engagement from suspicious accounts
+
+## Tracking Over Time
+
+- Calculate weekly/monthly averages
+- Compare similar content types
+- Note changes after strategy updates
+- Benchmark against competitors
+
+*Use our free Engagement Rate Calculator to measure your social performance.*
+    `,
+    category: "social",
+    author: "Toolnix Team",
+    publishedAt: "2025-01-01",
+    readTime: "5 min read",
+    tags: ["engagement rate", "social media metrics", "instagram analytics", "social media marketing"]
   }
 ];
 
