@@ -380,6 +380,13 @@ export const tools: Tool[] = [
   { id: "currency-history", name: "Currency Exchange History", description: "View historical exchange rates between currencies", category: "converters", keywords: ["currency history", "exchange rate", "forex", "historical rates"], path: "/tools/currency-history" },
   { id: "focus-timer", name: "Pomodoro Focus Timer", description: "Boost productivity with timed focus sessions and breaks", category: "generators", keywords: ["pomodoro", "focus timer", "productivity", "time management"], path: "/tools/focus-timer" },
   { id: "lorem-picsum-image", name: "Lorem Picsum Image Generator", description: "Generate random placeholder images for mockups", category: "image", keywords: ["placeholder image", "lorem picsum", "random image", "mockup"], path: "/tools/lorem-picsum-image" },
+
+  // New Tools - Phase 3
+  { id: "date-formatter", name: "Date Formatter", description: "Convert dates between ISO, Unix, and regional formats", category: "converters", keywords: ["date formatter", "date converter", "unix timestamp", "iso 8601"], path: "/tools/date-formatter" },
+  { id: "bmr-calculator", name: "BMR Calculator", description: "Calculate Basal Metabolic Rate and daily calorie needs", category: "math", keywords: ["bmr calculator", "basal metabolic rate", "tdee", "calories"], path: "/tools/bmr-calculator" },
+  { id: "json-diff", name: "JSON Diff Checker", description: "Compare two JSON objects and find differences", category: "developer", keywords: ["json diff", "json compare", "json difference", "compare json"], path: "/tools/json-diff" },
+  { id: "reading-time", name: "Reading Time Calculator", description: "Calculate reading and speaking time for your content", category: "text", keywords: ["reading time", "word count", "speaking time", "content length"], path: "/tools/reading-time" },
+  { id: "color-mixer", name: "Color Mixer", description: "Mix multiple colors together with adjustable weights", category: "image", keywords: ["color mixer", "blend colors", "mix colors", "color blending"], path: "/tools/color-mixer" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {

@@ -320,6 +320,13 @@ import FocusTimer from "./pages/tools/FocusTimer";
 import LoremPicsumImage from "./pages/tools/LoremPicsumImage";
 import AITools from "./pages/AITools";
 
+// New Tools Phase 3
+import DateFormatter from "./pages/tools/DateFormatter";
+import BmrCalculator from "./pages/tools/BmrCalculator";
+import JsonDiff from "./pages/tools/JsonDiff";
+import ReadingTimeCalculator from "./pages/tools/ReadingTimeCalculator";
+import ColorMixer from "./pages/tools/ColorMixer";
+
 const queryClient = new QueryClient();
 
 function App() {
@@ -647,6 +654,13 @@ function App() {
             
             {/* AI Tools Landing Page */}
             <Route path="/ai-tools" element={<AITools />} />
+
+            {/* New Tools Phase 3 */}
+            <Route path="/tools/date-formatter" element={<DateFormatter />} />
+            <Route path="/tools/bmr-calculator" element={<BmrCalculator />} />
+            <Route path="/tools/json-diff" element={<JsonDiff />} />
+            <Route path="/tools/reading-time" element={<ReadingTimeCalculator />} />
+            <Route path="/tools/color-mixer" element={<ColorMixer />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
