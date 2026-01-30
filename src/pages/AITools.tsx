@@ -4,11 +4,12 @@ import { motion } from "framer-motion";
 import { 
   Sparkles, Check, X, Crown, ArrowRight, Wand2, Brain, 
   FileText, Code, Mail, Palette, Zap, Globe, PenTool,
-  Image, Mic, BookOpen, Hash, ShoppingBag
+  Image, Mic, BookOpen, Hash, ShoppingBag, Settings
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Layout from "@/components/layout/Layout";
+import { useAuth } from "@/contexts/AuthContext";
 
 const aiTools = [
   { name: "AI Grammar Checker", description: "Fix grammar, spelling, and punctuation errors instantly", icon: FileText, path: "/tools/ai-grammar-checker" },
@@ -59,6 +60,8 @@ const faqs = [
 ];
 
 const AITools = () => {
+  const { isPremium, user } = useAuth();
+  
   return (
     <Layout>
       <Helmet>
@@ -97,18 +100,37 @@ const AITools = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/pricing">
-                <Button size="lg" className="gap-2 text-lg px-8 bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
-                  <Crown className="w-5 h-5" />
-                  Get Premium - $9/month
-                </Button>
-              </Link>
-              <Link to="/tools">
-                <Button size="lg" variant="outline" className="gap-2 text-lg px-8">
-                  Browse Free Tools
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
+              {isPremium ? (
+                <>
+                  <Link to="/tools">
+                    <Button size="lg" className="gap-2 text-lg px-8 bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
+                      <Sparkles className="w-5 h-5" />
+                      Explore AI Tools
+                    </Button>
+                  </Link>
+                  <Link to="/profile">
+                    <Button size="lg" variant="outline" className="gap-2 text-lg px-8">
+                      <Settings className="w-5 h-5" />
+                      Manage Subscription
+                    </Button>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to="/pricing">
+                    <Button size="lg" className="gap-2 text-lg px-8 bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
+                      <Crown className="w-5 h-5" />
+                      Get Premium - $9/month
+                    </Button>
+                  </Link>
+                  <Link to="/tools">
+                    <Button size="lg" variant="outline" className="gap-2 text-lg px-8">
+                      Browse Free Tools
+                      <ArrowRight className="w-5 h-5" />
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
           </motion.div>
         </div>
@@ -224,19 +246,21 @@ const AITools = () => {
             </Card>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mt-8"
-          >
-            <Link to="/pricing">
-              <Button size="lg" className="gap-2 bg-gradient-to-r from-primary to-purple-500">
-                <Crown className="w-5 h-5" />
-                Upgrade to Premium - $9/month
-              </Button>
-            </Link>
-          </motion.div>
+          {!isPremium && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mt-8"
+            >
+              <Link to="/pricing">
+                <Button size="lg" className="gap-2 bg-gradient-to-r from-primary to-purple-500">
+                  <Crown className="w-5 h-5" />
+                  Upgrade to Premium - $9/month
+                </Button>
+              </Link>
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -325,19 +349,35 @@ const AITools = () => {
           >
             <Zap className="w-12 h-12 mx-auto mb-6 text-primary" />
             <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-              Ready to Work Smarter?
+              {isPremium ? "You're All Set!" : "Ready to Work Smarter?"}
             </h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              Join thousands using AI tools to save hours every week.
-              <br />
-              <span className="text-foreground font-medium">$9/month • Cancel anytime • 30-day money-back guarantee</span>
-            </p>
-            <Link to="/pricing">
-              <Button size="lg" className="gap-2 text-lg px-10 bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
-                <Crown className="w-5 h-5" />
-                Start Premium Today
-              </Button>
-            </Link>
+            {isPremium ? (
+              <>
+                <p className="text-xl text-muted-foreground mb-8">
+                  Thank you for being a Premium member! You have full access to all AI tools.
+                </p>
+                <Link to="/tools">
+                  <Button size="lg" className="gap-2 text-lg px-10 bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
+                    <Sparkles className="w-5 h-5" />
+                    Start Using AI Tools
+                  </Button>
+                </Link>
+              </>
+            ) : (
+              <>
+                <p className="text-xl text-muted-foreground mb-8">
+                  Join thousands using AI tools to save hours every week.
+                  <br />
+                  <span className="text-foreground font-medium">$9/month • Cancel anytime • 30-day money-back guarantee</span>
+                </p>
+                <Link to="/pricing">
+                  <Button size="lg" className="gap-2 text-lg px-10 bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90">
+                    <Crown className="w-5 h-5" />
+                    Start Premium Today
+                  </Button>
+                </Link>
+              </>
+            )}
           </motion.div>
         </div>
       </section>
