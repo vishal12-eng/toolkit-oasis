@@ -80,10 +80,10 @@ const ToolLayout = ({
   // Generate slug from pathname
   const toolSlug = typeof window !== "undefined" ? window.location.pathname : `/tools/${title.toLowerCase().replace(/\s+/g, "-")}`;
   
-  // Schema markup
-  const webAppSchema = {
+  // SoftwareApplication Schema (enhanced from WebApplication)
+  const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     "name": title,
     "description": description,
     "url": `https://www.toolnix.publicvm.com${toolSlug}`,
@@ -94,7 +94,35 @@ const ToolLayout = ({
       "price": "0",
       "priceCurrency": "USD"
     },
-    "browserRequirements": "Requires JavaScript enabled"
+    "browserRequirements": "Requires JavaScript enabled",
+    "softwareVersion": "1.0",
+    "author": {
+      "@type": "Organization",
+      "name": "Toolnix",
+      "url": "https://www.toolnix.publicvm.com"
+    },
+    "datePublished": "2024-01-01",
+    "dateModified": new Date().toISOString().split('T')[0]
+  };
+
+  // HowTo Schema for enhanced rich snippets
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": `How to Use ${title}`,
+    "description": `Step-by-step guide to using the ${title} tool on Toolnix`,
+    "totalTime": "PT2M",
+    "tool": {
+      "@type": "HowToTool",
+      "name": title
+    },
+    "step": displayHowItWorks.map((step, index) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "name": step.title,
+      "text": step.description,
+      "url": `https://www.toolnix.publicvm.com${toolSlug}#step-${step.step}`
+    }))
   };
 
   const faqSchema = {
@@ -127,7 +155,28 @@ const ToolLayout = ({
         <meta name="description" content={`${description}. Free, fast, and easy to use ${title.toLowerCase()} with no signup required.`} />
         <meta name="keywords" content={keywords.join(", ")} />
         <link rel="canonical" href={`https://www.toolnix.publicvm.com${toolSlug}`} />
-        <script type="application/ld+json">{JSON.stringify(webAppSchema)}</script>
+        
+        {/* Open Graph */}
+        <meta property="og:title" content={`${title} - Free Online Tool | Toolnix`} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`https://www.toolnix.publicvm.com${toolSlug}`} />
+        <meta property="og:image" content="https://www.toolnix.publicvm.com/og-image.png" />
+        <meta property="og:site_name" content="Toolnix" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${title} - Free Online Tool`} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content="https://www.toolnix.publicvm.com/og-image.png" />
+        
+        {/* Article metadata */}
+        <meta property="article:section" content={category} />
+        <meta property="article:tag" content={keywords.slice(0, 5).join(", ")} />
+        
+        {/* Schema.org JSON-LD */}
+        <script type="application/ld+json">{JSON.stringify(softwareAppSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
