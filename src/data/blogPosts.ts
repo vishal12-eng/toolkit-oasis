@@ -5128,6 +5128,1145 @@ Watch for:
     publishedAt: "2025-01-01",
     readTime: "5 min read",
     tags: ["engagement rate", "social media metrics", "instagram analytics", "social media marketing"]
+  },
+
+  // New Blog Posts - Phase 3
+  {
+    id: "51",
+    slug: "ultimate-guide-to-date-formatting",
+    title: "Ultimate Guide to Date Formatting: ISO 8601, Unix Timestamps & More",
+    excerpt: "Master date formatting across different standards. Learn about ISO 8601, Unix timestamps, and regional date formats for international applications.",
+    content: `
+## Understanding Date Formats
+
+Date formatting is critical for international applications, APIs, and data interchange. Different systems use different formats, and understanding them is essential for developers and data professionals.
+
+### Common Date Format Standards
+
+1. **ISO 8601**: The international standard (2024-01-30T14:30:00Z)
+2. **Unix Timestamp**: Seconds since January 1, 1970
+3. **RFC 2822**: Email and HTTP headers format
+4. **Regional Formats**: US (MM/DD/YYYY), EU (DD/MM/YYYY)
+
+## Why ISO 8601 Matters
+
+ISO 8601 is the gold standard for date-time representation because:
+
+- **Unambiguous**: No confusion between MM/DD and DD/MM
+- **Sortable**: Alphabetical sorting equals chronological sorting
+- **Timezone-aware**: Includes UTC offset information
+- **Machine-readable**: Easy to parse programmatically
+
+### ISO 8601 Examples:
+- Date only: 2024-01-30
+- Date with time: 2024-01-30T14:30:00
+- With timezone: 2024-01-30T14:30:00+05:30
+- UTC time: 2024-01-30T14:30:00Z
+
+## Unix Timestamps Explained
+
+Unix timestamps represent time as seconds since the Unix Epoch (January 1, 1970, 00:00:00 UTC).
+
+### Benefits of Unix Timestamps:
+- **Simple math**: Calculate differences by subtraction
+- **Timezone neutral**: Always in UTC
+- **Compact**: Single number representation
+- **Universal**: Works across all programming languages
+
+### Converting Unix Timestamps:
+- 1706621400 → January 30, 2024 14:30:00 UTC
+- Current timestamp: Use Date.now() / 1000
+
+## Regional Date Formats
+
+Different regions prefer different formats:
+
+| Region | Format | Example |
+|--------|--------|---------|
+| USA | MM/DD/YYYY | 01/30/2024 |
+| Europe | DD/MM/YYYY | 30/01/2024 |
+| Japan | YYYY/MM/DD | 2024/01/30 |
+| ISO | YYYY-MM-DD | 2024-01-30 |
+
+## Best Practices
+
+1. **Store in UTC**: Always store dates in UTC timezone
+2. **Display locally**: Convert to user's timezone for display
+3. **Use ISO for APIs**: Standard format for data exchange
+4. **Include timezone**: Prevent ambiguity in international apps
+
+## Using Our Date Formatter Tool
+
+Our Date Formatter instantly converts your dates to 12+ formats. Simply enter a date and see all conversions at once—perfect for developers, analysts, and anyone working with dates.
+
+*Try our free Date Formatter tool to convert dates between any format instantly.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "6 min read",
+    tags: ["date formatting", "iso 8601", "unix timestamp", "datetime", "developer tools"]
+  },
+  {
+    id: "52",
+    slug: "bmr-calculator-guide-metabolism",
+    title: "BMR Calculator Guide: Understanding Your Metabolism",
+    excerpt: "Learn how to calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) for effective weight management and nutrition planning.",
+    content: `
+## What is Basal Metabolic Rate (BMR)?
+
+Your Basal Metabolic Rate (BMR) is the number of calories your body burns at complete rest. It represents the minimum energy needed to keep your body functioning—breathing, circulating blood, regulating temperature, and cell production.
+
+### Why BMR Matters
+
+Understanding your BMR is the foundation of effective nutrition planning:
+
+- **Weight Loss**: Know your baseline to create a calorie deficit
+- **Weight Gain**: Calculate surplus calories for muscle building
+- **Maintenance**: Find your maintenance calories for stable weight
+
+## The Science Behind BMR Calculation
+
+The most accurate formula used today is the **Mifflin-St Jeor Equation**:
+
+**For Men:**
+BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age) + 5
+
+**For Women:**
+BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age) - 161
+
+### Example Calculation
+
+For a 30-year-old male, 75kg, 180cm:
+- BMR = (10 × 75) + (6.25 × 180) - (5 × 30) + 5
+- BMR = 750 + 1125 - 150 + 5
+- BMR = **1730 calories/day**
+
+## Understanding TDEE
+
+Total Daily Energy Expenditure (TDEE) accounts for your activity level:
+
+| Activity Level | Multiplier | Description |
+|---------------|------------|-------------|
+| Sedentary | 1.2 | Little to no exercise |
+| Light | 1.375 | Light exercise 1-3 days |
+| Moderate | 1.55 | Moderate exercise 3-5 days |
+| Active | 1.725 | Hard exercise 6-7 days |
+| Extra Active | 1.9 | Very hard exercise + physical job |
+
+## Practical Applications
+
+### For Weight Loss
+- Create a 500 calorie deficit from TDEE
+- Lose approximately 0.5kg (1lb) per week
+- Never go below BMR for extended periods
+
+### For Muscle Gain
+- Add 300-500 calories above TDEE
+- Combine with strength training
+- Expect 0.25-0.5kg gain per week
+
+### For Maintenance
+- Eat at your TDEE level
+- Adjust based on weekly weight trends
+- Account for changes in activity
+
+## Factors That Affect BMR
+
+- **Age**: Decreases about 2% per decade after 20
+- **Muscle Mass**: More muscle = higher BMR
+- **Genetics**: Can vary up to 10% between individuals
+- **Hormones**: Thyroid function significantly impacts BMR
+- **Temperature**: Cold environments increase BMR
+
+## Using Our BMR Calculator
+
+Our BMR Calculator uses the Mifflin-St Jeor equation for accurate results. Enter your stats and get:
+- Your BMR (resting calories)
+- Your TDEE (total daily calories)
+- Calorie targets for different goals
+
+*Calculate your BMR now with our free online calculator.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "7 min read",
+    tags: ["bmr calculator", "metabolism", "calories", "tdee", "nutrition", "fitness"]
+  },
+  {
+    id: "53",
+    slug: "json-diff-comparing-json-objects",
+    title: "JSON Diff: How to Compare JSON Objects for Differences",
+    excerpt: "Learn how to compare JSON objects and find differences efficiently. Essential for developers working with APIs, configuration files, and data migrations.",
+    content: `
+## Why Compare JSON Objects?
+
+JSON (JavaScript Object Notation) is the backbone of modern web development. Comparing JSON objects is essential for:
+
+- **API Development**: Verify response changes between versions
+- **Configuration Management**: Track config file changes
+- **Data Migration**: Ensure data integrity during transfers
+- **Debugging**: Find unexpected data changes
+
+## Types of JSON Differences
+
+When comparing two JSON objects, differences fall into three categories:
+
+### 1. Added Properties
+Properties that exist in the new JSON but not in the original.
+
+\`\`\`json
+// Original
+{"name": "John"}
+
+// New
+{"name": "John", "age": 30}
+// "age" was added
+\`\`\`
+
+### 2. Removed Properties
+Properties that existed in the original but are missing in the new version.
+
+\`\`\`json
+// Original
+{"name": "John", "email": "john@example.com"}
+
+// New
+{"name": "John"}
+// "email" was removed
+\`\`\`
+
+### 3. Changed Values
+Properties that exist in both but have different values.
+
+\`\`\`json
+// Original
+{"status": "active"}
+
+// New
+{"status": "inactive"}
+// "status" changed from "active" to "inactive"
+\`\`\`
+
+## Deep vs Shallow Comparison
+
+### Shallow Comparison
+Only compares top-level properties:
+- Fast but misses nested changes
+- Suitable for flat objects
+
+### Deep Comparison (Recommended)
+Recursively compares all nested properties:
+- Shows full path to changed values
+- Essential for complex JSON structures
+
+## Practical Use Cases
+
+### API Version Testing
+Compare API responses between versions to ensure backward compatibility:
+
+1. Save response from v1
+2. Save response from v2
+3. Diff to find breaking changes
+
+### Database Migration Validation
+After migrating data:
+
+1. Export sample from old database
+2. Export same record from new database
+3. Compare to verify data integrity
+
+### Configuration Auditing
+Track changes in config files:
+
+1. Keep previous version
+2. Compare with current version
+3. Document what changed and why
+
+## Best Practices
+
+1. **Format JSON first**: Use consistent formatting before comparing
+2. **Sort keys**: Alphabetical key order prevents false positives
+3. **Ignore whitespace**: Focus on actual value differences
+4. **Check types**: "123" vs 123 are different types
+
+## Using Our JSON Diff Tool
+
+Our JSON Diff Checker performs deep comparison and shows:
+- Full path to each difference
+- Color-coded results (green=added, red=removed, yellow=changed)
+- Original and new values side by side
+
+Perfect for developers, QA engineers, and DevOps professionals.
+
+*Compare your JSON objects now with our free JSON Diff tool.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "5 min read",
+    tags: ["json diff", "json compare", "api testing", "developer tools", "debugging"]
+  },
+  {
+    id: "54",
+    slug: "reading-time-calculator-content-planning",
+    title: "Reading Time Calculator: Plan Your Content Length Perfectly",
+    excerpt: "Learn how to estimate reading time for your content. Optimize article length for better user engagement and SEO performance.",
+    content: `
+## Why Reading Time Matters
+
+Displaying estimated reading time improves user experience and engagement:
+
+- **Sets expectations**: Readers know what they're committing to
+- **Reduces bounce rate**: No surprise at article length
+- **Improves engagement**: Users more likely to finish
+- **Boosts SEO**: Higher time-on-page signals quality
+
+## Average Reading Speeds
+
+Reading speed varies by content type and reader skill:
+
+| Content Type | Words Per Minute | Notes |
+|-------------|------------------|-------|
+| Technical docs | 150-200 WPM | Complex vocabulary |
+| Average content | 200-250 WPM | Blog posts, news |
+| Light reading | 250-300 WPM | Fiction, casual |
+| Skimming | 400-700 WPM | Headlines, scanning |
+
+### The Standard: 238 WPM
+
+Research suggests the average adult reads at approximately **238 words per minute**. This is the baseline most reading time calculators use.
+
+## Optimal Content Length by Platform
+
+### Blog Posts
+- **Short form**: 300-600 words (2-3 min read)
+- **Standard**: 1000-1500 words (4-6 min read)
+- **Long form**: 2000-3000 words (8-12 min read)
+- **Pillar content**: 3000+ words (12+ min read)
+
+### Social Media
+- **Twitter/X**: 280 characters
+- **LinkedIn posts**: 1300 characters optimal
+- **Facebook**: 40-80 characters for highest engagement
+
+### Email Newsletters
+- **Quick updates**: 200-300 words
+- **Standard newsletter**: 500-700 words
+- **Deep dives**: 1000+ words
+
+## Speaking Time vs Reading Time
+
+For video scripts and presentations:
+
+- **Speaking**: ~150 words per minute
+- **Presentation**: ~100-150 WPM with pauses
+- **Podcast**: ~150-180 WPM natural pace
+
+### Content Length for Video
+
+| Video Length | Word Count |
+|-------------|------------|
+| 1 minute | 150 words |
+| 5 minutes | 750 words |
+| 10 minutes | 1500 words |
+| 30 minutes | 4500 words |
+
+## How to Calculate Reading Time
+
+Basic formula:
+**Reading Time = Word Count ÷ WPM**
+
+Example:
+- 2000 words ÷ 238 WPM = 8.4 minutes
+- Display as "8 min read"
+
+### Adjustments to Consider
+
+1. **Images**: Add 12 seconds per image
+2. **Code blocks**: Read at 150 WPM
+3. **Tables**: Add 5 seconds per row
+4. **Headings**: Scanning time ~2 seconds each
+
+## Using Our Reading Time Calculator
+
+Our tool provides:
+- Instant reading time calculation
+- Speaking time for presentations
+- Adjustable WPM slider
+- Detailed text statistics
+
+*Calculate your content's reading time now with our free tool.*
+    `,
+    category: "text",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "5 min read",
+    tags: ["reading time", "content length", "word count", "blog writing", "content planning"]
+  },
+  {
+    id: "55",
+    slug: "color-mixing-theory-designers",
+    title: "Color Mixing Theory for Designers: Create Perfect Palettes",
+    excerpt: "Master color mixing fundamentals. Learn how to blend colors digitally and create harmonious color palettes for your design projects.",
+    content: `
+## Understanding Digital Color Mixing
+
+Unlike physical paints, digital colors mix using light (additive) or mathematical averaging (subtractive simulation). Understanding both helps create better designs.
+
+### Additive vs Subtractive Mixing
+
+**Additive (Light)**
+- Red + Green = Yellow
+- Red + Blue = Magenta
+- Green + Blue = Cyan
+- All colors = White
+
+**Subtractive (Pigment/Digital Averaging)**
+- Red + Blue = Purple
+- Blue + Yellow = Green
+- Red + Yellow = Orange
+- All colors = Dark/Black
+
+## RGB Color Mixing Basics
+
+Digital screens use RGB (Red, Green, Blue):
+
+- Values range from 0-255
+- 0,0,0 = Black
+- 255,255,255 = White
+- 255,0,0 = Pure Red
+
+### Mixing RGB Colors
+
+Average method (weighted):
+\`\`\`
+mixed_R = (R1 × weight1 + R2 × weight2) / total_weight
+mixed_G = (G1 × weight1 + G2 × weight2) / total_weight
+mixed_B = (B1 × weight1 + B2 × weight2) / total_weight
+\`\`\`
+
+## Practical Color Mixing Examples
+
+### Creating Pastels
+Mix any color with white (255,255,255):
+- Red (255,0,0) + White = Pink (255,127,127)
+- Blue (0,0,255) + White = Light Blue (127,127,255)
+
+### Creating Shades
+Mix any color with black (0,0,0):
+- Red + Black = Maroon
+- Blue + Black = Navy
+
+### Creating Tones
+Mix with gray (127,127,127):
+- Adds sophistication
+- Reduces saturation
+- Creates muted palettes
+
+## Color Harmony Principles
+
+### Complementary Colors
+Colors opposite on the color wheel:
+- Red ↔ Cyan
+- Blue ↔ Yellow
+- Green ↔ Magenta
+
+### Analogous Colors
+Colors adjacent on the wheel:
+- Blue, Blue-Green, Green
+- Creates cohesive palettes
+
+### Triadic Colors
+Three colors equally spaced:
+- Red, Yellow, Blue
+- Creates vibrant contrast
+
+## Design Applications
+
+### UI Design
+- Mix brand color with neutrals
+- Create hover states (10-20% lighter)
+- Create active states (10-20% darker)
+
+### Gradients
+- Blend complementary colors carefully
+- Use intermediate colors to avoid muddy results
+- Test at various opacities
+
+### Accessibility
+- Maintain sufficient contrast
+- Test color combinations
+- Consider color blindness
+
+## Using Our Color Mixer Tool
+
+Our Color Mixer lets you:
+- Mix 2+ colors with adjustable weights
+- See real-time RGB and HEX values
+- Copy colors for immediate use
+- Visualize color contributions
+
+*Start mixing colors now with our free Color Mixer tool.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "6 min read",
+    tags: ["color mixing", "color theory", "design", "rgb", "color palette", "ui design"]
+  },
+  {
+    id: "56",
+    slug: "best-online-tools-productivity-2024",
+    title: "Best Free Online Tools for Productivity in 2024",
+    excerpt: "Discover the most useful free online tools to boost your productivity. From calculators to converters, these tools save hours every week.",
+    content: `
+## Essential Online Tools Everyone Needs
+
+The right tools can transform your workflow. Here are categories of essential online utilities that boost productivity.
+
+## Text & Writing Tools
+
+### Word Counters
+Essential for:
+- Meeting word limits
+- SEO optimization
+- Academic requirements
+
+### Case Converters
+Instantly convert:
+- UPPERCASE to lowercase
+- Title Case formatting
+- Sentence case for readability
+
+### Text Diff Checkers
+Compare documents to find:
+- Content changes
+- Version differences
+- Collaboration edits
+
+## Developer Essentials
+
+### JSON Formatters
+Format messy JSON into readable structure:
+- Syntax highlighting
+- Error detection
+- Collapsible trees
+
+### Base64 Encoders/Decoders
+Handle binary data in text:
+- Image embedding
+- API authentication
+- Data URI generation
+
+### Regex Testers
+Test patterns before coding:
+- Real-time matching
+- Capture group highlighting
+- Common pattern library
+
+## Design Tools
+
+### Color Pickers
+Extract and convert colors:
+- HEX, RGB, HSL formats
+- Color harmony suggestions
+- Palette generation
+
+### Image Converters
+Quick format conversions:
+- PNG to JPG
+- WebP optimization
+- Base64 encoding
+
+### Gradient Generators
+Create CSS gradients:
+- Linear and radial
+- Multiple color stops
+- Copy-paste code
+
+## Calculators
+
+### Financial Calculators
+- Loan payments
+- Investment returns
+- Tip splitting
+
+### Health Calculators
+- BMI and BMR
+- Calorie needs
+- Age calculators
+
+### Math Utilities
+- Percentage calculations
+- Unit conversions
+- Scientific functions
+
+## SEO Tools
+
+### Meta Tag Generators
+Create optimized:
+- Title tags
+- Meta descriptions
+- Open Graph tags
+
+### Keyword Analyzers
+Check your content for:
+- Keyword density
+- Readability scores
+- Heading structure
+
+## Time Savers
+
+### Date/Time Converters
+Convert between:
+- Timezones
+- Unix timestamps
+- Date formats
+
+### Unit Converters
+Quick conversions for:
+- Length, weight, temperature
+- Data storage units
+- Currency (with rates)
+
+## Why Use Free Online Tools?
+
+1. **No installation required**
+2. **Cross-platform access**
+3. **Always up-to-date**
+4. **Privacy-focused** (client-side processing)
+5. **Instant results**
+
+## Toolnix: Your Productivity Hub
+
+Toolnix offers 200+ free tools covering all these categories and more. Bookmark it as your go-to resource for everyday utilities.
+
+*Explore all 200+ free tools at Toolnix today.*
+    `,
+    category: "utility",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "6 min read",
+    tags: ["productivity", "online tools", "free tools", "developer tools", "utilities"]
+  },
+  {
+    id: "57",
+    slug: "api-response-testing-json-comparison",
+    title: "API Response Testing: How to Compare JSON Responses",
+    excerpt: "Learn best practices for testing API responses by comparing JSON data. Essential guide for QA engineers and backend developers.",
+    content: `
+## API Testing Fundamentals
+
+API testing ensures your backend works correctly. Comparing JSON responses between expected and actual results is a core testing practice.
+
+## Why Compare API Responses?
+
+### Regression Testing
+Ensure updates don't break existing functionality:
+- Compare v1 vs v2 responses
+- Catch unintended changes
+- Validate backward compatibility
+
+### Contract Testing
+Verify APIs meet specifications:
+- Schema validation
+- Required fields present
+- Data type consistency
+
+### Integration Testing
+Confirm systems work together:
+- Third-party API changes
+- Microservice communication
+- Data transformation accuracy
+
+## What to Compare
+
+### 1. Status Codes
+First check HTTP status:
+- 200, 201 for success
+- 4xx for client errors
+- 5xx for server errors
+
+### 2. Response Structure
+Verify JSON structure:
+- Required fields exist
+- No unexpected fields (unless allowed)
+- Correct nesting depth
+
+### 3. Data Types
+Check value types:
+- Strings vs numbers
+- Arrays vs objects
+- Null handling
+
+### 4. Business Logic
+Validate calculations:
+- Totals correct
+- Dates formatted properly
+- IDs match references
+
+## Common Testing Scenarios
+
+### Scenario 1: New Feature Testing
+1. Define expected response
+2. Call API with test data
+3. Compare actual vs expected
+4. Flag any differences
+
+### Scenario 2: Bug Verification
+1. Reproduce bug with specific request
+2. Fix the code
+3. Compare old (buggy) vs new response
+4. Confirm fix without side effects
+
+### Scenario 3: Performance Comparison
+1. Baseline response time
+2. After optimization
+3. Ensure response unchanged
+4. Document speed improvement
+
+## Best Practices
+
+### 1. Ignore Dynamic Fields
+Some fields change each call:
+- Timestamps
+- Generated IDs
+- Session tokens
+
+Configure your comparator to ignore these.
+
+### 2. Normalize Before Comparing
+- Sort arrays consistently
+- Format dates uniformly
+- Trim whitespace
+
+### 3. Use Descriptive Assertions
+Bad: "Objects don't match"
+Good: "user.email missing in response"
+
+### 4. Version Your Expected Responses
+Store expected responses in version control alongside tests.
+
+## Automation Tips
+
+### CI/CD Integration
+- Run comparison tests on every commit
+- Fail builds on unexpected changes
+- Generate diff reports
+
+### Snapshot Testing
+1. Capture "golden" response
+2. Compare future responses
+3. Update snapshots intentionally
+
+## Tools and Techniques
+
+### Manual Comparison
+Use our JSON Diff tool for quick checks:
+- Paste two JSON objects
+- See color-coded differences
+- Copy diff report
+
+### Automated Testing
+Popular frameworks:
+- Jest (JavaScript)
+- PyTest (Python)
+- JUnit (Java)
+
+*Try our free JSON Diff tool for quick API response comparisons.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "7 min read",
+    tags: ["api testing", "json comparison", "qa testing", "backend development", "regression testing"]
+  },
+  {
+    id: "58",
+    slug: "understanding-calories-tdee-weight-management",
+    title: "Understanding Calories, TDEE, and Weight Management",
+    excerpt: "A comprehensive guide to understanding calories, Total Daily Energy Expenditure (TDEE), and how to use them for effective weight management.",
+    content: `
+## The Science of Calories
+
+A calorie is a unit of energy. When we talk about food calories, we're measuring how much energy that food provides to your body.
+
+### Macronutrient Calories
+- **Protein**: 4 calories per gram
+- **Carbohydrates**: 4 calories per gram
+- **Fat**: 9 calories per gram
+- **Alcohol**: 7 calories per gram
+
+## Your Daily Energy Needs
+
+Your total daily calorie needs come from several components:
+
+### 1. Basal Metabolic Rate (BMR)
+~60-70% of daily calories. Energy for:
+- Breathing
+- Blood circulation
+- Cell production
+- Brain function
+
+### 2. Thermic Effect of Food (TEF)
+~10% of daily calories. Energy to:
+- Digest food
+- Absorb nutrients
+- Process meals
+
+### 3. Physical Activity
+~15-30% of daily calories. Energy for:
+- Exercise
+- Walking
+- Daily movement
+- Sports
+
+### 4. Non-Exercise Activity (NEAT)
+Includes:
+- Fidgeting
+- Standing
+- Household tasks
+- Typing
+
+## Calculating TDEE
+
+TDEE = BMR × Activity Factor
+
+| Activity Level | Factor |
+|---------------|--------|
+| Sedentary | 1.2 |
+| Light exercise | 1.375 |
+| Moderate exercise | 1.55 |
+| Heavy exercise | 1.725 |
+| Athlete | 1.9 |
+
+### Example Calculation
+- BMR: 1700 calories
+- Activity: Moderate (1.55)
+- TDEE: 1700 × 1.55 = 2635 calories/day
+
+## Weight Loss Principles
+
+### The Calorie Deficit
+To lose weight, consume fewer calories than you burn:
+- 500 calorie deficit = ~0.5 kg loss/week
+- 1000 calorie deficit = ~1 kg loss/week
+
+### Sustainable Approach
+- Never go below BMR
+- Aim for 0.5-1 kg per week
+- Include protein to preserve muscle
+- Stay hydrated
+
+## Weight Gain Principles
+
+### The Calorie Surplus
+To gain weight, consume more than you burn:
+- 300-500 surplus for lean gains
+- Combine with resistance training
+- Focus on protein intake
+
+### Healthy Gaining
+- Prioritize nutrient-dense foods
+- Train consistently
+- Sleep adequately
+- Be patient
+
+## Tracking Your Progress
+
+### Weekly Weigh-Ins
+- Same time each day
+- After bathroom, before eating
+- Average weekly weight
+
+### Adjusting Calories
+- No change in 2 weeks? Adjust by 100-200
+- Losing too fast? Add calories
+- Gaining too fast? Reduce slightly
+
+## Common Mistakes
+
+1. **Underestimating intake**: Measure portions
+2. **Overestimating burns**: Exercise calories are often inflated
+3. **Ignoring liquid calories**: Drinks count too
+4. **Weekend indulgence**: Can negate weekday progress
+5. **Impatience**: Sustainable change takes time
+
+## Using Our BMR Calculator
+
+Calculate your personalized numbers:
+- Accurate BMR using Mifflin-St Jeor
+- TDEE based on activity level
+- Targets for different goals
+
+*Start your journey with our free BMR Calculator.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "8 min read",
+    tags: ["calories", "tdee", "weight loss", "weight management", "nutrition", "fitness"]
+  },
+  {
+    id: "59",
+    slug: "hex-color-codes-complete-guide",
+    title: "HEX Color Codes: The Complete Guide for Designers",
+    excerpt: "Master HEX color codes with this comprehensive guide. Learn how hexadecimal colors work and how to use them effectively in your designs.",
+    content: `
+## What Are HEX Color Codes?
+
+HEX (hexadecimal) color codes are the standard way to represent colors in web design and digital applications. They look like: #FF5733
+
+### Structure of a HEX Code
+
+\`\`\`
+#RRGGBB
+│ │ │ └── Blue (00-FF)
+│ │ └──── Green (00-FF)
+│ └────── Red (00-FF)
+└──────── Pound/Hash symbol
+\`\`\`
+
+## Understanding Hexadecimal
+
+Hexadecimal is base-16 numbering:
+- Digits: 0-9 and A-F
+- A=10, B=11, C=12, D=13, E=14, F=15
+- FF = 255 in decimal
+- 00 = 0 in decimal
+
+### Conversion Examples
+| HEX | Decimal | Meaning |
+|-----|---------|---------|
+| 00 | 0 | Minimum |
+| 80 | 128 | Middle |
+| FF | 255 | Maximum |
+
+## Common HEX Colors
+
+### Primary Colors
+- Red: #FF0000
+- Green: #00FF00
+- Blue: #0000FF
+
+### Secondary Colors
+- Yellow: #FFFF00
+- Cyan: #00FFFF
+- Magenta: #FF00FF
+
+### Neutrals
+- White: #FFFFFF
+- Black: #000000
+- Gray: #808080
+
+## Shorthand HEX
+
+When pairs are identical, use shorthand:
+- #FF5500 → #F50
+- #AABBCC → #ABC
+- #000000 → #000
+
+Only works when RR, GG, BB are same digits.
+
+## HEX with Alpha (Transparency)
+
+8-digit HEX includes alpha:
+\`\`\`
+#RRGGBBAA
+        └── Alpha (00=transparent, FF=opaque)
+\`\`\`
+
+Examples:
+- #FF000080 = 50% transparent red
+- #0000FF40 = 25% transparent blue
+
+## Converting HEX to RGB
+
+Formula: Convert each pair from hex to decimal
+
+Example: #FF5733
+- FF = 255 (Red)
+- 57 = 87 (Green)
+- 33 = 51 (Blue)
+- Result: rgb(255, 87, 51)
+
+## Choosing HEX Colors
+
+### Color Harmony
+- Complementary: Opposite on wheel
+- Analogous: Adjacent colors
+- Triadic: Three equal spaces
+
+### Accessibility Tips
+- Minimum contrast ratio 4.5:1 for text
+- Test with color blindness simulators
+- Don't rely on color alone
+
+### Brand Colors
+- Use exact HEX from brand guidelines
+- Save frequently used colors
+- Create consistent palettes
+
+## Tools for Working with HEX
+
+1. **Color Picker**: Select any color visually
+2. **HEX to RGB Converter**: Quick conversions
+3. **Color Palette Generator**: Create harmonious schemes
+4. **Contrast Checker**: Verify accessibility
+
+## HEX in CSS
+
+\`\`\`css
+.element {
+  color: #333333;
+  background-color: #F5F5F5;
+  border: 1px solid #DDDDDD;
+}
+\`\`\`
+
+## Best Practices
+
+1. **Use lowercase**: #ff5733 (consistent)
+2. **Comment colors**: /* Brand primary */
+3. **Use CSS variables**: --primary: #FF5733;
+4. **Test across devices**: Colors vary by display
+
+*Convert colors instantly with our free HEX to RGB tool.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "6 min read",
+    tags: ["hex colors", "color codes", "web design", "css colors", "design guide"]
+  },
+  {
+    id: "60",
+    slug: "content-length-seo-optimization",
+    title: "Content Length and SEO: How Long Should Your Articles Be?",
+    excerpt: "Discover the optimal content length for SEO success. Learn how article length affects rankings and how to determine the right word count for your content.",
+    content: `
+## Does Content Length Affect SEO?
+
+Yes, but it's nuanced. Length itself isn't a ranking factor, but longer content tends to:
+
+- Cover topics more comprehensively
+- Earn more backlinks
+- Keep users engaged longer
+- Target more keywords naturally
+
+## Ideal Content Length by Type
+
+### Blog Posts
+| Type | Word Count | Purpose |
+|------|------------|---------|
+| News/Updates | 300-600 | Quick information |
+| Standard | 1000-1500 | General topics |
+| Comprehensive | 2000-3000 | In-depth coverage |
+| Pillar/Guide | 3000-5000+ | Authority content |
+
+### Landing Pages
+- Product pages: 500-1000 words
+- Service pages: 800-1500 words
+- Sales pages: 1500-3000 words
+
+### eCommerce
+- Category pages: 300-500 words
+- Product descriptions: 150-300 words
+- Buying guides: 1500-2500 words
+
+## Quality Over Quantity
+
+Google's Helpful Content Update emphasizes:
+
+1. **User Intent**: Answer what searchers want
+2. **Expertise**: Demonstrate knowledge
+3. **Completeness**: Cover the topic fully
+4. **Originality**: Add unique value
+
+### The Right Length Formula
+**Optimal length = Whatever fully answers the query**
+
+A 500-word post can outrank 3000 words if it better serves the user.
+
+## Research-Backed Insights
+
+### Studies Show:
+- Top 10 results average 1447 words (Backlinko)
+- Long-form content gets 77% more backlinks
+- 3000+ word posts get 3x more traffic
+
+### But Consider:
+- Correlation isn't causation
+- Topic difficulty matters
+- Search intent varies
+
+## How to Determine Your Length
+
+### 1. Analyze Competitors
+- Search your target keyword
+- Check top 10 results' word counts
+- Aim to be more comprehensive
+
+### 2. Consider Search Intent
+- Informational: Longer, educational
+- Transactional: Concise, action-focused
+- Navigational: Brief, direct
+
+### 3. Match Topic Complexity
+- Simple topics: Shorter works
+- Complex topics: Longer justified
+- Expert audiences: Denser content
+
+## Content Length Best Practices
+
+### Do:
+- ✅ Write naturally for your topic
+- ✅ Use headers to organize long content
+- ✅ Include visuals to break up text
+- ✅ Answer related questions
+- ✅ Update and expand over time
+
+### Don't:
+- ❌ Add fluff to hit word counts
+- ❌ Repeat information unnecessarily
+- ❌ Ignore user experience
+- ❌ Sacrifice quality for length
+- ❌ Copy competitor structure exactly
+
+## Measuring Content Performance
+
+Track these metrics:
+- **Time on page**: Are users reading?
+- **Scroll depth**: How far do they go?
+- **Bounce rate**: Do they engage?
+- **Conversions**: Do they act?
+
+## Tools for Content Planning
+
+1. **Word Counter**: Track your length
+2. **Reading Time Calculator**: Estimate engagement
+3. **Keyword Density Checker**: Avoid over-optimization
+4. **Readability Analyzer**: Ensure accessibility
+
+## Conclusion
+
+The ideal content length depends on:
+- Your specific topic
+- Search intent
+- Competitor analysis
+- Your expertise to share
+
+Focus on being the best answer, not the longest one.
+
+*Check your content's word count and reading time with our free tools.*
+    `,
+    category: "seo",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "7 min read",
+    tags: ["content length", "seo", "blog writing", "content strategy", "word count", "search rankings"]
   }
 ];
 
