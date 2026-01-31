@@ -387,6 +387,14 @@ export const tools: Tool[] = [
   { id: "json-diff", name: "JSON Diff Checker", description: "Compare two JSON objects and find differences", category: "developer", keywords: ["json diff", "json compare", "json difference", "compare json"], path: "/tools/json-diff" },
   { id: "reading-time", name: "Reading Time Calculator", description: "Calculate reading and speaking time for your content", category: "text", keywords: ["reading time", "word count", "speaking time", "content length"], path: "/tools/reading-time" },
   { id: "color-mixer", name: "Color Mixer", description: "Mix multiple colors together with adjustable weights", category: "image", keywords: ["color mixer", "blend colors", "mix colors", "color blending"], path: "/tools/color-mixer" },
+  
+  // New Tools Phase 4
+  { id: "color-wheel", name: "Color Wheel Generator", description: "Create color harmonies using the color wheel", category: "image", keywords: ["color wheel", "harmony", "complementary", "triadic"], path: "/tools/color-wheel" },
+  { id: "typing-speed-test", name: "Typing Speed Test", description: "Test your typing speed and accuracy", category: "generators", keywords: ["typing", "wpm", "speed", "test"], path: "/tools/typing-speed-test" },
+  { id: "ip-subnet-calculator", name: "IP Subnet Calculator", description: "Calculate subnet details from IP and CIDR", category: "developer", keywords: ["subnet", "ip", "cidr", "network"], path: "/tools/ip-subnet-calculator" },
+  { id: "css-box-shadow", name: "CSS Box Shadow Generator", description: "Create CSS box shadows visually", category: "developer", keywords: ["box shadow", "css", "shadow", "generator"], path: "/tools/css-box-shadow" },
+  { id: "screenshot-mockup", name: "Screenshot Mockup Generator", description: "Create device mockups for screenshots", category: "image", keywords: ["mockup", "screenshot", "device", "frame"], path: "/tools/screenshot-mockup" },
+  { id: "text-to-speech", name: "Text to Speech", description: "Convert text to spoken audio", category: "text", keywords: ["tts", "speech", "voice", "audio"], path: "/tools/text-to-speech" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {

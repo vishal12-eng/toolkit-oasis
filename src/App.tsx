@@ -327,6 +327,14 @@ import JsonDiff from "./pages/tools/JsonDiff";
 import ReadingTimeCalculator from "./pages/tools/ReadingTimeCalculator";
 import ColorMixer from "./pages/tools/ColorMixer";
 
+// New Tools Phase 4
+import ColorWheelGenerator from "./pages/tools/ColorWheelGenerator";
+import TypingSpeedTest from "./pages/tools/TypingSpeedTest";
+import IpSubnetCalculator from "./pages/tools/IpSubnetCalculator";
+import CssBoxShadow from "./pages/tools/CssBoxShadow";
+import ScreenshotMockup from "./pages/tools/ScreenshotMockup";
+import TextToSpeech from "./pages/tools/TextToSpeech";
+
 const queryClient = new QueryClient();
 
 function App() {
@@ -661,6 +669,14 @@ function App() {
             <Route path="/tools/json-diff" element={<JsonDiff />} />
             <Route path="/tools/reading-time" element={<ReadingTimeCalculator />} />
             <Route path="/tools/color-mixer" element={<ColorMixer />} />
+
+            {/* New Tools Phase 4 */}
+            <Route path="/tools/color-wheel" element={<ColorWheelGenerator />} />
+            <Route path="/tools/typing-speed-test" element={<TypingSpeedTest />} />
+            <Route path="/tools/ip-subnet-calculator" element={<IpSubnetCalculator />} />
+            <Route path="/tools/css-box-shadow" element={<CssBoxShadow />} />
+            <Route path="/tools/screenshot-mockup" element={<ScreenshotMockup />} />
+            <Route path="/tools/text-to-speech" element={<TextToSpeech />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
