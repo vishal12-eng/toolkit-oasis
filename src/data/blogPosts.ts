@@ -6267,6 +6267,388 @@ Focus on being the best answer, not the longest one.
     publishedAt: "2026-01-30",
     readTime: "7 min read",
     tags: ["content length", "seo", "blog writing", "content strategy", "word count", "search rankings"]
+  },
+  {
+    id: "46",
+    slug: "typing-speed-improvement-guide",
+    title: "How to Improve Your Typing Speed: Complete Guide to 100+ WPM",
+    excerpt: "Learn techniques and exercises to dramatically improve your typing speed. From touch typing basics to advanced speed tips for professionals.",
+    content: `
+## Why Typing Speed Matters
+
+In the digital age, typing is a fundamental skill. Whether you're a programmer, writer, or office worker, faster typing means higher productivity.
+
+### Average Typing Speeds by Profession:
+- **General users**: 40-50 WPM
+- **Office workers**: 50-70 WPM
+- **Professional typists**: 70-100 WPM
+- **Expert typists**: 100+ WPM
+
+## Touch Typing Fundamentals
+
+The key to fast typing is touch typing—typing without looking at the keyboard.
+
+### Home Row Position:
+- Left hand: A, S, D, F (pinky to index)
+- Right hand: J, K, L, ; (index to pinky)
+- Thumbs rest on the space bar
+
+### Finger Assignments:
+Each finger is responsible for specific keys. Learn these assignments and practice until they become muscle memory.
+
+## Exercises to Increase Speed
+
+### 1. Daily Practice
+- Start with 15-30 minutes daily
+- Use typing test tools to track progress
+- Focus on accuracy first, then speed
+
+### 2. Targeted Practice
+- Practice commonly mistyped words
+- Work on weak finger combinations
+- Type pangrams like "The quick brown fox"
+
+### 3. Speed Drills
+- Time yourself on specific passages
+- Gradually increase difficulty
+- Use our Typing Speed Test tool to measure progress
+
+## Common Mistakes to Avoid
+
+❌ Looking at the keyboard
+❌ Using only index fingers (hunt and peck)
+❌ Poor posture
+❌ Ignoring accuracy for speed
+❌ Not taking breaks
+
+## Ergonomic Setup
+
+- Keyboard at elbow height
+- Wrists straight, not bent
+- Screen at eye level
+- Take regular breaks
+
+*Test your typing speed with our free Typing Speed Test tool!*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "6 min read",
+    tags: ["typing speed", "productivity", "touch typing", "keyboard skills", "wpm"]
+  },
+  {
+    id: "47",
+    slug: "color-theory-for-web-designers",
+    title: "Color Theory for Web Designers: Creating Harmonious Palettes",
+    excerpt: "Master color theory principles to create visually stunning websites. Learn about color wheels, harmony, and how to use color tools effectively.",
+    content: `
+## Understanding the Color Wheel
+
+The color wheel is the foundation of color theory. Understanding it helps you create visually pleasing designs.
+
+### Primary Colors
+Red, Yellow, Blue - Cannot be created by mixing other colors
+
+### Secondary Colors
+Orange, Green, Purple - Created by mixing primary colors
+
+### Tertiary Colors
+Created by mixing primary and secondary colors
+
+## Color Harmonies
+
+### Complementary
+Colors opposite on the wheel (e.g., blue and orange). Creates high contrast and vibrant designs.
+
+### Analogous
+Colors adjacent on the wheel (e.g., blue, blue-green, green). Creates serene, comfortable designs.
+
+### Triadic
+Three colors equally spaced on the wheel. Creates balanced, vibrant palettes.
+
+### Split-Complementary
+A color plus the two colors adjacent to its complement. Less tension than complementary.
+
+## Using Color in Web Design
+
+### 60-30-10 Rule
+- 60% dominant color
+- 30% secondary color
+- 10% accent color
+
+### Contrast Considerations
+- Ensure text is readable
+- Meet WCAG accessibility guidelines
+- Test with color blindness simulators
+
+## Color Psychology
+
+- **Blue**: Trust, professionalism
+- **Green**: Growth, nature
+- **Red**: Urgency, passion
+- **Purple**: Luxury, creativity
+- **Orange**: Energy, friendliness
+
+*Use our Color Wheel Generator to create perfect color harmonies!*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "7 min read",
+    tags: ["color theory", "web design", "color wheel", "color harmony", "design"]
+  },
+  {
+    id: "48",
+    slug: "ip-subnetting-explained",
+    title: "IP Subnetting Explained: CIDR Notation and Network Design",
+    excerpt: "Understand IP subnetting, CIDR notation, and how to design efficient network architectures. Essential knowledge for network administrators.",
+    content: `
+## What is Subnetting?
+
+Subnetting divides a network into smaller, more manageable segments. It improves performance, security, and IP address management.
+
+### Why Subnet?
+- Better network organization
+- Improved security through isolation
+- Efficient IP address utilization
+- Reduced broadcast traffic
+
+## Understanding CIDR Notation
+
+CIDR (Classless Inter-Domain Routing) uses slash notation: 192.168.1.0/24
+
+### Common CIDR Blocks:
+| CIDR | Subnet Mask | Usable Hosts |
+|------|-------------|--------------|
+| /8 | 255.0.0.0 | 16,777,214 |
+| /16 | 255.255.0.0 | 65,534 |
+| /24 | 255.255.255.0 | 254 |
+| /25 | 255.255.255.128 | 126 |
+| /26 | 255.255.255.192 | 62 |
+| /27 | 255.255.255.224 | 30 |
+
+## Calculating Subnets
+
+### Key Formulas:
+- Number of subnets: 2^(borrowed bits)
+- Hosts per subnet: 2^(host bits) - 2
+
+### Example:
+For 192.168.1.0/26:
+- Network: 192.168.1.0
+- First host: 192.168.1.1
+- Last host: 192.168.1.62
+- Broadcast: 192.168.1.63
+
+## Network Design Best Practices
+
+1. Plan for growth
+2. Use private IP ranges internally
+3. Document your subnet scheme
+4. Reserve IPs for infrastructure
+
+*Use our IP Subnet Calculator to quickly calculate network details!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "8 min read",
+    tags: ["subnetting", "cidr", "ip address", "network design", "networking"]
+  },
+  {
+    id: "49",
+    slug: "css-shadows-complete-guide",
+    title: "CSS Box Shadows: Complete Guide with Visual Examples",
+    excerpt: "Master CSS box-shadow property with this comprehensive guide. Learn to create modern shadows, inset effects, and layered shadow techniques.",
+    content: `
+## Understanding box-shadow
+
+The CSS box-shadow property adds shadow effects to elements. It's essential for creating depth and visual hierarchy.
+
+### Syntax:
+\`\`\`css
+box-shadow: offset-x offset-y blur spread color inset;
+\`\`\`
+
+## Shadow Components
+
+### Offset X & Y
+Controls shadow position. Positive values move right/down.
+
+### Blur Radius
+Higher values create softer shadows. 0 creates sharp edges.
+
+### Spread Radius
+Positive values expand the shadow; negative values shrink it.
+
+### Color
+Use rgba() for opacity control. Avoid pure black for natural-looking shadows.
+
+## Modern Shadow Techniques
+
+### Soft Shadows
+\`\`\`css
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+\`\`\`
+
+### Floating Effect
+\`\`\`css
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+\`\`\`
+
+### Layered Shadows
+\`\`\`css
+box-shadow: 
+  0 2px 4px rgba(0,0,0,0.1),
+  0 8px 16px rgba(0,0,0,0.1);
+\`\`\`
+
+### Inset Shadows
+\`\`\`css
+box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+\`\`\`
+
+## Best Practices
+
+- Use subtle shadows for professional designs
+- Match shadow direction consistently
+- Consider dark mode variations
+- Don't overuse shadows
+
+*Create perfect shadows with our CSS Box Shadow Generator!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "6 min read",
+    tags: ["css", "box shadow", "web design", "frontend", "visual design"]
+  },
+  {
+    id: "50",
+    slug: "creating-product-mockups",
+    title: "Creating Professional Product Mockups: Designer's Guide",
+    excerpt: "Learn how to create stunning product mockups for presentations and marketing. Tips for device frames, backgrounds, and composition.",
+    content: `
+## Why Mockups Matter
+
+Mockups help stakeholders visualize how designs will look in real-world contexts. They're essential for presentations, marketing, and app stores.
+
+### Use Cases:
+- App store screenshots
+- Portfolio presentations
+- Marketing materials
+- Client presentations
+
+## Types of Mockups
+
+### Device Mockups
+Place screenshots in phone, tablet, or laptop frames.
+
+### Environmental Mockups
+Show products in realistic settings.
+
+### Floating Mockups
+Devices at angles with shadows for depth.
+
+## Creating Effective Mockups
+
+### 1. Choose the Right Device
+Match your target audience:
+- iPhone for iOS apps
+- Various Android devices for Play Store
+- MacBook for web apps
+
+### 2. Background Selection
+- Gradient backgrounds add depth
+- Solid colors keep focus on product
+- Matching brand colors reinforce identity
+
+### 3. Composition Tips
+- Rule of thirds for placement
+- Consistent lighting direction
+- Avoid cluttered backgrounds
+
+## Quick Mockup Creation
+
+Without Photoshop, you can use:
+1. Online mockup generators
+2. Screenshot-to-mockup tools
+3. Browser extensions
+
+*Create instant device mockups with our Screenshot Mockup Generator!*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "5 min read",
+    tags: ["mockups", "design", "product presentation", "marketing", "screenshots"]
+  },
+  {
+    id: "51",
+    slug: "text-to-speech-accessibility",
+    title: "Text to Speech for Accessibility and Productivity",
+    excerpt: "Discover how text-to-speech technology improves accessibility and productivity. Learn about browser-based TTS and best practices.",
+    content: `
+## What is Text to Speech?
+
+Text to Speech (TTS) converts written text into spoken audio. It's crucial for accessibility and has many productivity applications.
+
+### Who Benefits from TTS?
+- Visually impaired users
+- People with reading difficulties
+- Multitaskers and commuters
+- Language learners
+- Content creators
+
+## Browser-Based TTS
+
+Modern browsers include the Web Speech API, enabling TTS without downloads.
+
+### Advantages:
+- No installation required
+- Works offline (with cached voices)
+- Privacy-focused (local processing)
+- Multiple voice options
+
+## TTS Applications
+
+### Accessibility
+- Screen readers for web content
+- Document reading assistance
+- Navigation assistance
+
+### Productivity
+- Proofreading by listening
+- Consuming content while multitasking
+- Learning pronunciation
+
+### Content Creation
+- Video narration drafts
+- Podcast script testing
+- Presentation practice
+
+## Optimizing TTS Output
+
+### Adjust Speed
+- Slower for complex content
+- Faster for familiar material
+
+### Choose Appropriate Voice
+- Match voice to content tone
+- Consider accent for audience
+
+### Format Text Properly
+- Use punctuation for natural pauses
+- Break long paragraphs
+- Avoid excessive abbreviations
+
+*Try our Text to Speech tool to convert any text to audio!*
+    `,
+    category: "text",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "5 min read",
+    tags: ["text to speech", "accessibility", "tts", "productivity", "audio"]
   }
 ];
 
