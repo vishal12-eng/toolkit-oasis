@@ -335,6 +335,13 @@ import CssBoxShadow from "./pages/tools/CssBoxShadow";
 import ScreenshotMockup from "./pages/tools/ScreenshotMockup";
 import TextToSpeech from "./pages/tools/TextToSpeech";
 
+// New Tools Phase 5
+import EmojiFrequency from "./pages/tools/EmojiFrequency";
+import WhitespaceCleaner from "./pages/tools/WhitespaceCleaner";
+import MarkdownTableGenerator from "./pages/tools/MarkdownTableGenerator";
+import RegexCheatsheet from "./pages/tools/RegexCheatsheet";
+import QrCodeReader from "./pages/tools/QrCodeReader";
+
 const queryClient = new QueryClient();
 
 function App() {
@@ -677,6 +684,13 @@ function App() {
             <Route path="/tools/css-box-shadow" element={<CssBoxShadow />} />
             <Route path="/tools/screenshot-mockup" element={<ScreenshotMockup />} />
             <Route path="/tools/text-to-speech" element={<TextToSpeech />} />
+
+            {/* New Tools Phase 5 */}
+            <Route path="/tools/emoji-frequency" element={<EmojiFrequency />} />
+            <Route path="/tools/whitespace-cleaner" element={<WhitespaceCleaner />} />
+            <Route path="/tools/markdown-table" element={<MarkdownTableGenerator />} />
+            <Route path="/tools/regex-cheatsheet" element={<RegexCheatsheet />} />
+            <Route path="/tools/qr-reader" element={<QrCodeReader />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

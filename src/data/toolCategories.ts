@@ -395,6 +395,13 @@ export const tools: Tool[] = [
   { id: "css-box-shadow", name: "CSS Box Shadow Generator", description: "Create CSS box shadows visually", category: "developer", keywords: ["box shadow", "css", "shadow", "generator"], path: "/tools/css-box-shadow" },
   { id: "screenshot-mockup", name: "Screenshot Mockup Generator", description: "Create device mockups for screenshots", category: "image", keywords: ["mockup", "screenshot", "device", "frame"], path: "/tools/screenshot-mockup" },
   { id: "text-to-speech", name: "Text to Speech", description: "Convert text to spoken audio", category: "text", keywords: ["tts", "speech", "voice", "audio"], path: "/tools/text-to-speech" },
+  
+  // New Tools Phase 5
+  { id: "emoji-frequency", name: "Emoji Frequency Counter", description: "Analyze emoji usage in text with frequency statistics", category: "text", keywords: ["emoji counter", "emoji frequency", "emoji analyzer", "text analysis"], path: "/tools/emoji-frequency" },
+  { id: "whitespace-cleaner", name: "Whitespace Cleaner", description: "Remove extra spaces, blank lines, and normalize whitespace", category: "text", keywords: ["whitespace cleaner", "remove spaces", "trim text", "clean text"], path: "/tools/whitespace-cleaner" },
+  { id: "markdown-table", name: "Markdown Table Generator", description: "Create formatted Markdown tables visually", category: "developer", keywords: ["markdown table", "table generator", "github markdown", "readme table"], path: "/tools/markdown-table" },
+  { id: "regex-cheatsheet", name: "Regex Cheatsheet", description: "Quick reference guide for regular expression patterns", category: "developer", keywords: ["regex cheatsheet", "regular expressions", "regex patterns", "regex reference"], path: "/tools/regex-cheatsheet" },
+  { id: "qr-reader", name: "QR Code Reader", description: "Upload and decode QR code images to extract data", category: "generators", keywords: ["qr code reader", "qr scanner", "decode qr", "qr decoder"], path: "/tools/qr-reader" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
