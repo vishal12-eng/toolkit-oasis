@@ -402,6 +402,13 @@ export const tools: Tool[] = [
   { id: "markdown-table", name: "Markdown Table Generator", description: "Create formatted Markdown tables visually", category: "developer", keywords: ["markdown table", "table generator", "github markdown", "readme table"], path: "/tools/markdown-table" },
   { id: "regex-cheatsheet", name: "Regex Cheatsheet", description: "Quick reference guide for regular expression patterns", category: "developer", keywords: ["regex cheatsheet", "regular expressions", "regex patterns", "regex reference"], path: "/tools/regex-cheatsheet" },
   { id: "qr-reader", name: "QR Code Reader", description: "Upload and decode QR code images to extract data", category: "generators", keywords: ["qr code reader", "qr scanner", "decode qr", "qr decoder"], path: "/tools/qr-reader" },
+  
+  // New Tools Phase 6
+  { id: "char-limit-truncator", name: "Character Limit Truncator", description: "Truncate text to fit character limits for social media", category: "text", keywords: ["truncate", "character limit", "shorten text", "twitter limit"], path: "/tools/char-limit-truncator" },
+  { id: "due-date-calculator", name: "Due Date Calculator", description: "Calculate pregnancy due date from last period", category: "math", keywords: ["due date", "pregnancy calculator", "baby due date", "conception"], path: "/tools/due-date-calculator" },
+  { id: "hex-color-blender", name: "Hex Color Blender", description: "Blend two colors and generate smooth transitions", category: "image", keywords: ["color blend", "gradient colors", "color mixer", "hex colors"], path: "/tools/hex-color-blender" },
+  { id: "json-path-finder", name: "JSON Path Finder", description: "Find and extract paths to any value in JSON data", category: "developer", keywords: ["json path", "json query", "data extraction", "api testing"], path: "/tools/json-path-finder" },
+  { id: "website-carbon", name: "Website Carbon Estimator", description: "Estimate the carbon footprint of your website", category: "seo", keywords: ["carbon footprint", "green web", "sustainability", "eco-friendly"], path: "/tools/website-carbon" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
