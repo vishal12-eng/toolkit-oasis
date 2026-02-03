@@ -342,6 +342,13 @@ import MarkdownTableGenerator from "./pages/tools/MarkdownTableGenerator";
 import RegexCheatsheet from "./pages/tools/RegexCheatsheet";
 import QrCodeReader from "./pages/tools/QrCodeReader";
 
+// New Tools Phase 6
+import CharLimitTruncator from "./pages/tools/CharLimitTruncator";
+import DueDateCalculator from "./pages/tools/DueDateCalculator";
+import HexColorBlender from "./pages/tools/HexColorBlender";
+import JsonPathFinder from "./pages/tools/JsonPathFinder";
+import WebsiteCarbonEstimator from "./pages/tools/WebsiteCarbonEstimator";
+
 const queryClient = new QueryClient();
 
 function App() {
@@ -691,6 +698,13 @@ function App() {
             <Route path="/tools/markdown-table" element={<MarkdownTableGenerator />} />
             <Route path="/tools/regex-cheatsheet" element={<RegexCheatsheet />} />
             <Route path="/tools/qr-reader" element={<QrCodeReader />} />
+
+            {/* New Tools Phase 6 */}
+            <Route path="/tools/char-limit-truncator" element={<CharLimitTruncator />} />
+            <Route path="/tools/due-date-calculator" element={<DueDateCalculator />} />
+            <Route path="/tools/hex-color-blender" element={<HexColorBlender />} />
+            <Route path="/tools/json-path-finder" element={<JsonPathFinder />} />
+            <Route path="/tools/website-carbon" element={<WebsiteCarbonEstimator />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -7060,6 +7060,394 @@ Track these metrics:
     publishedAt: "2026-02-01",
     readTime: "7 min read",
     tags: ["qr codes", "business", "marketing", "payments", "security"]
+  },
+  
+  // New Blog Posts Phase 6
+  {
+    id: "121",
+    slug: "character-limits-social-media-platforms-2026",
+    title: "Character Limits for All Social Media Platforms in 2026",
+    excerpt: "Complete guide to character limits across Twitter, Instagram, LinkedIn, TikTok, and more. Learn how to optimize your content for maximum engagement.",
+    content: `
+## Understanding Character Limits
+
+Every social media platform has different character limits that directly impact how you craft your message. Staying within these limits while maximizing engagement is a crucial skill for marketers and content creators.
+
+### Platform Character Limits (2026)
+
+| Platform | Post Type | Character Limit |
+|----------|-----------|-----------------|
+| Twitter/X | Tweet | 280 characters |
+| Twitter/X | Bio | 160 characters |
+| Instagram | Caption | 2,200 characters |
+| Instagram | Bio | 150 characters |
+| LinkedIn | Post | 3,000 characters |
+| LinkedIn | About | 2,600 characters |
+| TikTok | Caption | 4,000 characters |
+| Facebook | Post | 63,206 characters |
+| YouTube | Description | 5,000 characters |
+
+## Why Character Limits Matter
+
+### Engagement Optimization
+- Shorter posts often perform better
+- Twitter: 71-100 characters get 17% more engagement
+- LinkedIn: Posts under 150 characters see 36% higher engagement
+
+### Mobile Experience
+- 80%+ of social media usage is mobile
+- Truncation affects readability
+- First 125 characters are most crucial
+
+## Best Practices by Platform
+
+### Twitter/X
+- Front-load key information
+- Use thread formatting for longer content
+- Leave room for retweets with comments
+
+### Instagram
+- First 125 characters appear in feed
+- Use line breaks for readability
+- Hashtags can go in first comment
+
+### LinkedIn
+- First 140 characters are preview
+- Use "See more" strategically
+- Professional tone preferred
+
+## Tools for Managing Limits
+
+Use our Character Limit Truncator to:
+- Preview how text appears on each platform
+- Automatically truncate while preserving words
+- Add ellipsis for clean cutoffs
+- Optimize for engagement metrics
+
+*Master social media character limits with our free truncation tool!*
+    `,
+    category: "social",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-03",
+    readTime: "6 min read",
+    tags: ["social media", "character limits", "twitter", "instagram", "linkedin", "content marketing"]
+  },
+  {
+    id: "122",
+    slug: "pregnancy-due-date-calculation-methods",
+    title: "How Pregnancy Due Dates Are Calculated: Methods and Accuracy",
+    excerpt: "Understand the science behind pregnancy due date calculations, including Naegele's rule, ultrasound dating, and factors affecting accuracy.",
+    content: `
+## The Science of Due Date Calculation
+
+Calculating a pregnancy due date seems simple, but it involves understanding menstrual cycles, ovulation timing, and fetal development patterns.
+
+### Naegele's Rule
+
+The most common method, developed by Franz Naegele in 1812:
+
+**Formula**: LMP + 280 days (40 weeks)
+
+This assumes:
+- 28-day menstrual cycle
+- Ovulation on day 14
+- Conception around ovulation
+
+### Adjusted Calculations
+
+For non-standard cycles:
+- Add days for longer cycles
+- Subtract days for shorter cycles
+- Ovulation typically occurs 14 days before next period
+
+### Ultrasound Dating
+
+Modern ultrasounds measure:
+- Crown-rump length (CRL) in first trimester
+- Biparietal diameter (BPD) later
+- More accurate than LMP in many cases
+
+## Trimester Milestones
+
+### First Trimester (Weeks 1-12)
+- Fertilization and implantation
+- Organ formation begins
+- Heartbeat detectable
+
+### Second Trimester (Weeks 13-27)
+- Movement felt
+- Gender can be determined
+- Rapid growth phase
+
+### Third Trimester (Weeks 28-40)
+- Lung development
+- Brain development accelerates
+- Preparation for birth
+
+## Accuracy Considerations
+
+Only about 5% of babies arrive on their due date. Normal delivery range:
+- 37-42 weeks considered full term
+- First babies often arrive later
+- Subsequent pregnancies may be earlier
+
+## Modern Tracking Tools
+
+Use our Due Date Calculator to:
+- Calculate based on LMP
+- Adjust for cycle length
+- See trimester milestones
+- Track weeks remaining
+
+*Try our free pregnancy due date calculator for accurate estimates!*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-03",
+    readTime: "7 min read",
+    tags: ["pregnancy", "due date", "health calculator", "naegele rule", "trimester"]
+  },
+  {
+    id: "123",
+    slug: "color-blending-techniques-design",
+    title: "Color Blending Techniques for Stunning Design Gradients",
+    excerpt: "Master color blending for beautiful gradients. Learn color theory, blending modes, and how to create professional color transitions.",
+    content: `
+## The Art of Color Blending
+
+Color blending is fundamental to creating visually appealing designs. Whether for gradients, illustrations, or branding, understanding how colors interact is essential.
+
+### Color Blending Methods
+
+#### Linear Interpolation (Lerp)
+The most common method:
+- Calculates intermediate values between two colors
+- Works in RGB, HSL, or other color spaces
+- Creates smooth, predictable transitions
+
+#### Perceptual Blending
+More natural-looking results:
+- Uses LAB or OKLCH color spaces
+- Accounts for human color perception
+- Avoids muddy midpoints
+
+### Choosing Colors to Blend
+
+#### Complementary Pairs
+- Create vibrant, high-contrast gradients
+- May pass through gray/muddy tones
+- Good for attention-grabbing designs
+
+#### Analogous Colors
+- Smooth, natural transitions
+- Lower contrast, harmonious feel
+- Ideal for subtle backgrounds
+
+#### Monochromatic
+- Same hue, different saturation/lightness
+- Always works well
+- Professional, cohesive appearance
+
+## Gradient Best Practices
+
+### Avoid Common Mistakes
+- Too many color stops
+- Harsh transitions
+- Muddy middle tones
+- Clashing colors
+
+### Pro Tips
+1. Use odd numbers of color stops (3, 5, 7)
+2. Test on different screens
+3. Consider accessibility
+4. Check in both light and dark modes
+
+## Applications
+
+### Web Design
+- Hero sections
+- Button states
+- Background effects
+- Loading states
+
+### Branding
+- Logo variations
+- Marketing materials
+- Social media assets
+
+*Use our Hex Color Blender to create perfect gradient palettes!*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-03",
+    readTime: "6 min read",
+    tags: ["color blending", "gradients", "design", "color theory", "web design"]
+  },
+  {
+    id: "124",
+    slug: "json-path-expressions-guide",
+    title: "JSON Path Expressions: A Complete Developer Guide",
+    excerpt: "Learn JSON path syntax for querying and extracting data from JSON documents. Essential for API testing, data processing, and automation.",
+    content: `
+## What is JSON Path?
+
+JSON Path is a query language for JSON, similar to XPath for XML. It allows you to navigate and extract specific data from complex JSON structures.
+
+### Basic Syntax
+
+| Expression | Description |
+|------------|-------------|
+| $ | Root element |
+| . | Child operator |
+| [] | Array subscript |
+| * | Wildcard (all elements) |
+| .. | Recursive descent |
+| @ | Current element |
+
+### Examples
+
+Given this JSON:
+
+{
+  "store": {
+    "books": [
+      {"title": "Book 1", "price": 10},
+      {"title": "Book 2", "price": 15}
+    ]
+  }
+}
+
+
+Paths:
+- $.store.books[0].title → "Book 1"
+- $.store.books[*].price → [10, 15]
+- $..title → ["Book 1", "Book 2"]
+
+## Use Cases
+
+### API Testing
+- Validate response structure
+- Extract specific values
+- Write assertions
+
+### Data Processing
+- Filter large datasets
+- Transform nested structures
+- Build data pipelines
+
+### Configuration
+- Dynamic config access
+- Environment-based settings
+- Feature flags
+
+## Tools and Libraries
+
+### JavaScript
+- JSONPath-Plus
+- lodash.get
+- object-path
+
+### Python
+- jsonpath-ng
+- jmespath
+
+### Java
+- Jayway JsonPath
+
+## Best Practices
+
+1. **Be specific**: Use exact paths when possible
+2. **Handle missing data**: Check for null/undefined
+3. **Use recursion carefully**: Can be slow on large data
+4. **Test thoroughly**: Edge cases matter
+
+*Use our JSON Path Finder to explore and extract paths from any JSON!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-03",
+    readTime: "8 min read",
+    tags: ["json path", "api testing", "data extraction", "javascript", "developer tools"]
+  },
+  {
+    id: "125",
+    slug: "website-carbon-footprint-sustainability",
+    title: "Website Carbon Footprint: Building Sustainable Web Experiences",
+    excerpt: "Understand how websites contribute to carbon emissions and learn practical strategies to reduce your digital environmental impact.",
+    content: `
+## The Digital Carbon Problem
+
+The internet accounts for approximately 3.7% of global carbon emissions—equivalent to the entire airline industry. Every website visit consumes energy.
+
+### How Websites Generate Carbon
+
+1. **Data Centers**: Servers running 24/7
+2. **Networks**: Data transmission infrastructure
+3. **User Devices**: Energy to display content
+4. **CDNs**: Content distribution systems
+
+### Measuring Website Carbon
+
+**Standard formula**:
+
+CO2 per visit = Page size (MB) × 0.5g
+
+
+Average website: 2.5MB = 1.25g CO2 per view
+High-traffic site: 1M visits = 1,250 kg CO2/year
+
+## Optimization Strategies
+
+### Image Optimization
+- Use WebP/AVIF formats (30-50% smaller)
+- Lazy load below-fold images
+- Responsive images for different screens
+- Compress without visible quality loss
+
+### Code Optimization
+- Minify CSS, JavaScript, HTML
+- Remove unused code (tree shaking)
+- Use modern bundlers (Vite, esbuild)
+- Implement code splitting
+
+### Hosting Choices
+- Green hosting providers (renewable energy)
+- Efficient CDN usage
+- Server-side caching
+- Static site generation when possible
+
+### Design Decisions
+- Reduce HTTP requests
+- Limit custom fonts
+- Consider dark mode (saves OLED energy)
+- Progressive enhancement
+
+## Carbon Grading System
+
+| Grade | CO2/Visit | Performance |
+|-------|-----------|-------------|
+| A+ | < 0.2g | Excellent |
+| A | 0.2-0.5g | Very Good |
+| B | 0.5-0.8g | Good |
+| C | 0.8-1.2g | Average |
+| D | 1.2-2.0g | Below Average |
+| F | > 2.0g | Poor |
+
+## Benefits Beyond Environment
+
+- Faster load times
+- Better user experience
+- Lower hosting costs
+- Improved SEO rankings
+- Reduced bounce rates
+
+*Estimate your website's carbon footprint with our free calculator!*
+    `,
+    category: "seo",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-03",
+    readTime: "9 min read",
+    tags: ["carbon footprint", "sustainability", "green web", "web performance", "seo"]
   }
 ];
 
