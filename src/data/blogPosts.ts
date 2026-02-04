@@ -7448,6 +7448,1173 @@ High-traffic site: 1M visits = 1,250 kg CO2/year
     publishedAt: "2026-02-03",
     readTime: "9 min read",
     tags: ["carbon footprint", "sustainability", "green web", "web performance", "seo"]
+  },
+  {
+    id: "126",
+    slug: "nato-phonetic-alphabet-complete-guide",
+    title: "NATO Phonetic Alphabet: Complete Guide for Clear Communication",
+    excerpt: "Learn the NATO phonetic alphabet for crystal-clear spelling over phone, radio, or in noisy environments.",
+    content: `
+## What is the NATO Phonetic Alphabet?
+
+The NATO phonetic alphabet is a standardized spelling alphabet used internationally to spell out words clearly over radio and telephone.
+
+### Why Use It?
+
+- Prevents miscommunication of similar-sounding letters (B/D/E/G/P/T/V)
+- Works in noisy environments
+- Understood internationally
+- Standard in aviation, military, and emergency services
+
+## The Complete Alphabet
+
+| Letter | Code Word | Letter | Code Word |
+|--------|-----------|--------|-----------|
+| A | Alpha | N | November |
+| B | Bravo | O | Oscar |
+| C | Charlie | P | Papa |
+| D | Delta | Q | Quebec |
+| E | Echo | R | Romeo |
+| F | Foxtrot | S | Sierra |
+| G | Golf | T | Tango |
+| H | Hotel | U | Uniform |
+| I | India | V | Victor |
+| J | Juliet | W | Whiskey |
+| K | Kilo | X | X-ray |
+| L | Lima | Y | Yankee |
+| M | Mike | Z | Zulu |
+
+## Practical Applications
+
+- Customer service (spelling names, order numbers)
+- Aviation and air traffic control
+- Military communications
+- Emergency services
+- International business calls
+
+*Use our NATO Alphabet Converter tool to instantly convert any text!*
+    `,
+    category: "text",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["nato alphabet", "phonetic alphabet", "communication", "spelling"]
+  },
+  {
+    id: "127",
+    slug: "sleep-cycles-calculator-wake-up-refreshed",
+    title: "Sleep Cycles Calculator: How to Wake Up Refreshed Every Morning",
+    excerpt: "Understand sleep cycles and calculate optimal bedtimes to wake up feeling energized.",
+    content: `
+## Understanding Sleep Cycles
+
+A complete sleep cycle lasts about 90 minutes and includes:
+
+1. **Stage 1** (1-5 min): Light sleep, easily awakened
+2. **Stage 2** (20-30 min): Heart rate slows, temperature drops
+3. **Stage 3** (20-40 min): Deep restorative sleep
+4. **REM** (10-60 min): Dreaming, memory consolidation
+
+## Why Timing Matters
+
+Waking up mid-cycle (especially during deep sleep) causes grogginess. Waking between cycles feels natural and refreshing.
+
+### Recommended Sleep Duration by Age
+
+| Age Group | Recommended Hours | Cycles |
+|-----------|------------------|--------|
+| Adults (18-64) | 7-9 hours | 5-6 |
+| Older Adults (65+) | 7-8 hours | 5 |
+| Teenagers (14-17) | 8-10 hours | 5-6 |
+
+## How to Use a Sleep Calculator
+
+1. Decide your wake-up time
+2. Count backwards in 90-minute cycles
+3. Add 15 minutes to fall asleep
+4. Choose a bedtime that completes full cycles
+
+### Example
+
+Wake at 7:00 AM:
+- 6 cycles: Sleep at 10:00 PM (9 hours)
+- 5 cycles: Sleep at 11:30 PM (7.5 hours)
+- 4 cycles: Sleep at 1:00 AM (6 hours)
+
+*Calculate your perfect bedtime with our Sleep Calculator tool!*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "5 min read",
+    tags: ["sleep calculator", "sleep cycles", "health", "wellness"]
+  },
+  {
+    id: "128",
+    slug: "calorie-calculator-tdee-weight-loss-guide",
+    title: "Calorie Calculator & TDEE: Your Complete Weight Management Guide",
+    excerpt: "Learn to calculate your TDEE and set the right calorie targets for weight loss, maintenance, or muscle gain.",
+    content: `
+## Understanding TDEE
+
+TDEE (Total Daily Energy Expenditure) is the total calories you burn daily, including:
+
+- **BMR**: Calories burned at rest (60-70%)
+- **Activity**: Exercise and daily movement (15-30%)
+- **TEF**: Digesting food (10%)
+
+## Calculating Your Needs
+
+### Mifflin-St Jeor Equation (Most Accurate)
+
+**Men**: BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age) + 5
+**Women**: BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age) - 161
+
+### Activity Multipliers
+
+| Activity Level | Multiplier |
+|---------------|------------|
+| Sedentary | 1.2 |
+| Light exercise | 1.375 |
+| Moderate exercise | 1.55 |
+| Very active | 1.725 |
+| Athlete | 1.9 |
+
+## Setting Calorie Goals
+
+- **Weight loss**: TDEE - 500 (1 lb/week)
+- **Aggressive loss**: TDEE - 750 (1.5 lb/week)
+- **Maintenance**: TDEE
+- **Muscle gain**: TDEE + 300-500
+
+## Macronutrient Breakdown
+
+| Goal | Protein | Carbs | Fat |
+|------|---------|-------|-----|
+| Weight Loss | 30% | 35% | 35% |
+| Maintenance | 25% | 45% | 30% |
+| Muscle Gain | 30% | 45% | 25% |
+
+*Calculate your personalized calorie needs with our Calorie Calculator!*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "6 min read",
+    tags: ["calorie calculator", "tdee", "weight loss", "nutrition"]
+  },
+  {
+    id: "129",
+    slug: "cron-expression-guide-schedule-jobs",
+    title: "Cron Expression Guide: Schedule Jobs Like a Pro",
+    excerpt: "Master cron syntax to schedule automated tasks on Linux, Unix, and cloud platforms.",
+    content: `
+## Cron Expression Format
+
+A cron expression has 5 fields (6 with seconds):
+
+\`\`\`
+┌───────────── minute (0-59)
+│ ┌───────────── hour (0-23)
+│ │ ┌───────────── day of month (1-31)
+│ │ │ ┌───────────── month (1-12)
+│ │ │ │ ┌───────────── day of week (0-6)
+* * * * *
+\`\`\`
+
+## Special Characters
+
+| Character | Meaning | Example |
+|-----------|---------|---------|
+| * | Every value | Every minute |
+| , | Value list | 1,3,5 |
+| - | Range | 1-5 |
+| / | Step | */15 (every 15) |
+
+## Common Examples
+
+| Expression | Description |
+|------------|-------------|
+| \`* * * * *\` | Every minute |
+| \`0 * * * *\` | Every hour |
+| \`0 0 * * *\` | Daily at midnight |
+| \`0 0 * * 0\` | Weekly on Sunday |
+| \`0 0 1 * *\` | Monthly on 1st |
+| \`*/5 * * * *\` | Every 5 minutes |
+| \`0 9-17 * * 1-5\` | Hourly, 9-5, Mon-Fri |
+
+## Platform Differences
+
+- **Linux/crontab**: Standard 5-field
+- **AWS CloudWatch**: 6 fields (includes year)
+- **GitHub Actions**: Same as Linux
+
+*Generate cron expressions easily with our Crontab Generator tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "5 min read",
+    tags: ["cron", "scheduling", "linux", "automation"]
+  },
+  {
+    id: "130",
+    slug: "json-minification-optimization-guide",
+    title: "JSON Minification: Reduce File Size and Improve Performance",
+    excerpt: "Learn why and how to minify JSON for production, reducing bandwidth and improving load times.",
+    content: `
+## What is JSON Minification?
+
+Minification removes unnecessary characters from JSON without changing its meaning:
+
+- Whitespace and indentation
+- Line breaks
+- Comments (in JSONC)
+
+## Size Impact
+
+| Format | Size | Savings |
+|--------|------|---------|
+| Formatted | 1,000 bytes | - |
+| Minified | 650 bytes | 35% |
+
+## When to Minify
+
+✅ **Do Minify:**
+- API responses in production
+- Config files sent to clients
+- Stored data (databases, caches)
+- Bundled JSON assets
+
+❌ **Don't Minify:**
+- Development/debugging
+- Version-controlled configs
+- Human-readable logs
+- API documentation
+
+## Tools and Methods
+
+### JavaScript
+\`\`\`javascript
+const minified = JSON.stringify(data);
+const formatted = JSON.stringify(data, null, 2);
+\`\`\`
+
+### Command Line
+\`\`\`bash
+cat input.json | jq -c '.'
+\`\`\`
+
+## Compression Stack
+
+1. **Minify** JSON (35% reduction)
+2. **Gzip** the response (70-80% additional)
+3. **Brotli** for even better compression (80-90%)
+
+*Minify your JSON instantly with our JSON Minifier tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["json", "minification", "optimization", "web performance"]
+  },
+  {
+    id: "131",
+    slug: "user-agent-strings-browser-detection",
+    title: "User-Agent Strings: How Browser Detection Really Works",
+    excerpt: "Understand User-Agent strings, why they're messy, and modern alternatives for device detection.",
+    content: `
+## Anatomy of a User-Agent String
+
+\`\`\`
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) 
+AppleWebKit/537.36 (KHTML, like Gecko) 
+Chrome/120.0.0.0 Safari/537.36
+\`\`\`
+
+### Components
+
+| Part | Meaning |
+|------|---------|
+| Mozilla/5.0 | Historical compatibility |
+| Windows NT 10.0 | Operating system |
+| AppleWebKit/537.36 | Browser engine |
+| Chrome/120.0.0.0 | Browser and version |
+| Safari/537.36 | Compatibility token |
+
+## Why They're Messy
+
+Browsers historically lied about identity to receive content meant for other browsers, creating nested compatibility tokens.
+
+## Modern Alternatives
+
+### Client Hints
+\`\`\`javascript
+navigator.userAgentData.brands
+navigator.userAgentData.mobile
+navigator.userAgentData.platform
+\`\`\`
+
+### Feature Detection
+\`\`\`javascript
+// Better than UA sniffing
+if ('serviceWorker' in navigator) { ... }
+if (CSS.supports('display', 'grid')) { ... }
+\`\`\`
+
+## When to Use UA Strings
+
+- Analytics and logging
+- Bug reporting
+- Security monitoring
+- A/B testing segments
+
+*Parse any User-Agent string with our User-Agent Parser tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "5 min read",
+    tags: ["user-agent", "browser detection", "web development", "analytics"]
+  },
+  {
+    id: "132",
+    slug: "hydration-calculator-daily-water-needs",
+    title: "Hydration Calculator: How Much Water You Really Need Daily",
+    excerpt: "Calculate your personal water intake needs based on weight, activity level, and climate.",
+    content: `
+## General Guidelines
+
+The old "8 glasses a day" rule is oversimplified. Your needs depend on:
+
+- Body weight
+- Activity level
+- Climate
+- Diet
+- Health conditions
+
+## Calculating Your Needs
+
+### Base Formula
+\`\`\`
+Weight (kg) × 35ml = Daily water (ml)
+Weight (lbs) ÷ 2 = Daily water (oz)
+\`\`\`
+
+### Adjustments
+
+| Factor | Adjustment |
+|--------|------------|
+| Light exercise | +500ml |
+| Intense exercise | +1000ml |
+| Hot climate | +500ml |
+| High altitude | +500ml |
+| Breastfeeding | +700ml |
+
+## Signs of Dehydration
+
+- Dark yellow urine
+- Headache
+- Fatigue
+- Dry mouth
+- Decreased urination
+
+## Tips for Staying Hydrated
+
+1. Drink water first thing in the morning
+2. Carry a water bottle
+3. Set reminders
+4. Eat water-rich foods (cucumber, watermelon)
+5. Drink before you feel thirsty
+
+## Water Sources
+
+- 80%: Beverages (water, tea, coffee)
+- 20%: Food (fruits, vegetables, soups)
+
+*Calculate your personal water needs with our Water Intake Calculator!*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["hydration", "water intake", "health", "wellness"]
+  },
+  {
+    id: "133",
+    slug: "weighted-grades-calculator-gpa-guide",
+    title: "Weighted Grades Calculator: Master Your GPA and Final Scores",
+    excerpt: "Learn how weighted grades work and calculate your final grade across assignments with different weights.",
+    content: `
+## How Weighted Grades Work
+
+Not all assignments are equal. A final exam worth 40% matters more than a quiz worth 5%.
+
+### Formula
+\`\`\`
+Weighted Average = Σ(Score × Weight) ÷ Σ(Weight)
+\`\`\`
+
+## Example Calculation
+
+| Assignment | Score | Weight |
+|------------|-------|--------|
+| Quiz 1 | 85% | 10% |
+| Midterm | 78% | 25% |
+| Project | 92% | 25% |
+| Final | 88% | 40% |
+
+**Calculation:**
+(85×10 + 78×25 + 92×25 + 88×40) ÷ 100 = 86.5%
+
+## Letter Grade Conversion
+
+| Percentage | Letter | GPA |
+|------------|--------|-----|
+| 93-100 | A | 4.0 |
+| 90-92 | A- | 3.7 |
+| 87-89 | B+ | 3.3 |
+| 83-86 | B | 3.0 |
+| 80-82 | B- | 2.7 |
+| 77-79 | C+ | 2.3 |
+| 73-76 | C | 2.0 |
+| 70-72 | C- | 1.7 |
+| 60-69 | D | 1.0 |
+| <60 | F | 0.0 |
+
+## Strategic Tips
+
+1. Focus on high-weight assignments
+2. Calculate "what do I need on the final?"
+3. Track cumulative grade throughout semester
+
+*Calculate your weighted grade with our Grade Calculator tool!*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["grade calculator", "weighted grades", "gpa", "school"]
+  },
+  {
+    id: "134",
+    slug: "paycheck-calculator-understand-take-home-pay",
+    title: "Paycheck Calculator: Understanding Your Take-Home Pay",
+    excerpt: "Learn what deductions affect your paycheck and how to calculate your actual take-home pay.",
+    content: `
+## Gross vs Net Pay
+
+- **Gross Pay**: Total earnings before deductions
+- **Net Pay**: What you actually receive (take-home)
+
+## Common Deductions
+
+### Mandatory
+| Deduction | Typical % |
+|-----------|-----------|
+| Federal Tax | 10-37% |
+| State Tax | 0-13% |
+| Social Security | 6.2% |
+| Medicare | 1.45% |
+
+### Voluntary
+- Health insurance
+- Retirement (401k, 403b)
+- HSA/FSA contributions
+- Life insurance
+- Disability insurance
+
+## Calculation Example
+
+| Line Item | Amount |
+|-----------|--------|
+| Gross Pay (bi-weekly) | $2,500 |
+| Federal Tax (-22%) | -$550 |
+| State Tax (-5%) | -$125 |
+| Social Security (-6.2%) | -$155 |
+| Medicare (-1.45%) | -$36 |
+| Health Insurance | -$150 |
+| 401k (6%) | -$150 |
+| **Net Pay** | **$1,334** |
+
+## Ways to Increase Take-Home
+
+1. Max out pre-tax deductions
+2. Adjust W-4 withholding
+3. Contribute to HSA
+4. Check for tax credits
+
+*Calculate your take-home pay with our Paycheck Calculator!*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "5 min read",
+    tags: ["paycheck calculator", "salary", "taxes", "take home pay"]
+  },
+  {
+    id: "135",
+    slug: "height-conversion-feet-cm-guide",
+    title: "Height Conversion: Quick Guide to Feet, Inches, and Centimeters",
+    excerpt: "Convert heights between imperial and metric systems with our easy reference guide.",
+    content: `
+## Conversion Formulas
+
+### To Centimeters
+\`\`\`
+Inches × 2.54 = Centimeters
+(Feet × 12 + Inches) × 2.54 = Centimeters
+\`\`\`
+
+### To Feet/Inches
+\`\`\`
+Centimeters ÷ 2.54 = Total Inches
+Total Inches ÷ 12 = Feet + Remaining Inches
+\`\`\`
+
+## Common Height Conversions
+
+| Feet-Inches | Centimeters |
+|-------------|-------------|
+| 5'0" | 152 cm |
+| 5'3" | 160 cm |
+| 5'5" | 165 cm |
+| 5'7" | 170 cm |
+| 5'9" | 175 cm |
+| 5'11" | 180 cm |
+| 6'0" | 183 cm |
+| 6'2" | 188 cm |
+| 6'4" | 193 cm |
+
+## Average Heights by Country
+
+| Country | Men | Women |
+|---------|-----|-------|
+| Netherlands | 183 cm | 170 cm |
+| USA | 176 cm | 163 cm |
+| Japan | 171 cm | 158 cm |
+| India | 165 cm | 152 cm |
+
+## Quick Mental Math
+
+- 5 feet ≈ 150 cm
+- Add 2.5 cm per inch
+- 6 feet ≈ 183 cm
+
+*Convert any height instantly with our Height Converter tool!*
+    `,
+    category: "converters",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "3 min read",
+    tags: ["height converter", "feet to cm", "unit conversion", "measurement"]
+  },
+  {
+    id: "136",
+    slug: "ascii-encoding-character-codes-guide",
+    title: "ASCII Encoding: Understanding Character Codes and Conversions",
+    excerpt: "Learn about ASCII encoding, how character codes work, and when to use text-to-ASCII conversion.",
+    content: `
+## What is ASCII?
+
+ASCII (American Standard Code for Information Interchange) assigns numbers to characters:
+
+| Range | Characters |
+|-------|------------|
+| 0-31 | Control characters |
+| 32-47 | Punctuation |
+| 48-57 | Digits 0-9 |
+| 65-90 | Uppercase A-Z |
+| 97-122 | Lowercase a-z |
+
+## Common ASCII Codes
+
+| Character | Decimal | Hex |
+|-----------|---------|-----|
+| Space | 32 | 20 |
+| 0 | 48 | 30 |
+| A | 65 | 41 |
+| a | 97 | 61 |
+| Newline | 10 | 0A |
+
+## Why Convert Text to ASCII?
+
+1. **Debugging**: See exact character codes
+2. **Data transmission**: Binary-safe encoding
+3. **Cryptography**: Basic encoding schemes
+4. **Programming**: Character manipulation
+
+## JavaScript Examples
+
+\`\`\`javascript
+// Character to ASCII
+'A'.charCodeAt(0); // 65
+
+// ASCII to Character
+String.fromCharCode(65); // 'A'
+\`\`\`
+
+## ASCII vs Unicode
+
+| Feature | ASCII | Unicode |
+|---------|-------|---------|
+| Characters | 128 | 150,000+ |
+| Bytes | 1 | 1-4 (UTF-8) |
+| Languages | English | All |
+
+*Convert text to ASCII codes with our Text to ASCII Converter!*
+    `,
+    category: "text",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["ascii", "character encoding", "text conversion", "programming"]
+  },
+  {
+    id: "137",
+    slug: "byte-counting-character-encoding-guide",
+    title: "Byte Counting: Understanding Text Size in Different Encodings",
+    excerpt: "Learn why the same text has different byte sizes in UTF-8, UTF-16, and other encodings.",
+    content: `
+## Why Bytes ≠ Characters
+
+In modern encodings, one character can use multiple bytes:
+
+| Character | UTF-8 | UTF-16 |
+|-----------|-------|--------|
+| a | 1 byte | 2 bytes |
+| é | 2 bytes | 2 bytes |
+| 中 | 3 bytes | 2 bytes |
+| 😀 | 4 bytes | 4 bytes |
+
+## Common Encodings
+
+### UTF-8 (Most Common)
+- Variable width: 1-4 bytes
+- ASCII-compatible
+- Default for web
+
+### UTF-16 (Windows)
+- Minimum 2 bytes
+- Used by JavaScript, Java
+- BOM may add 2 bytes
+
+### UTF-32
+- Always 4 bytes
+- Simple but wasteful
+- Rarely used
+
+## Practical Implications
+
+### Database Storage
+\`\`\`sql
+-- VARCHAR(255) in MySQL means 255 bytes (UTF-8mb4)
+-- Not 255 characters if using emoji!
+\`\`\`
+
+### File Size Estimates
+\`\`\`
+English text: ~1 byte/character
+Mixed content: ~1.5-2 bytes/character
+CJK text: ~3 bytes/character
+\`\`\`
+
+### API Limits
+Many APIs limit by bytes, not characters. Always verify which is used.
+
+*Check your text's byte count with our Byte Counter tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["byte counter", "utf-8", "character encoding", "programming"]
+  },
+  {
+    id: "138",
+    slug: "number-formatting-international-locales",
+    title: "Number Formatting: A Guide to International Number Locales",
+    excerpt: "Understand how different countries format numbers and how to format numbers for international audiences.",
+    content: `
+## Number Format Differences
+
+| Country | 1 Million | Decimal |
+|---------|-----------|---------|
+| US/UK | 1,000,000 | 3.14 |
+| Germany | 1.000.000 | 3,14 |
+| France | 1 000 000 | 3,14 |
+| India | 10,00,000 | 3.14 |
+
+## JavaScript Intl.NumberFormat
+
+\`\`\`javascript
+const num = 1234567.89;
+
+// US Format
+new Intl.NumberFormat('en-US').format(num);
+// "1,234,567.89"
+
+// German Format
+new Intl.NumberFormat('de-DE').format(num);
+// "1.234.567,89"
+
+// Indian Format
+new Intl.NumberFormat('en-IN').format(num);
+// "12,34,567.89"
+\`\`\`
+
+## Currency Formatting
+
+\`\`\`javascript
+new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD'
+}).format(1234.56);
+// "$1,234.56"
+\`\`\`
+
+## Best Practices
+
+1. Always use locale-aware formatting
+2. Store numbers without formatting
+3. Format only for display
+4. Let users choose their locale
+5. Use ISO standards for data exchange
+
+*Format numbers for any locale with our Number Formatter tool!*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["number formatting", "internationalization", "localization", "javascript"]
+  },
+  {
+    id: "139",
+    slug: "text-wrapping-line-length-best-practices",
+    title: "Text Wrapping: Line Length Best Practices for Readability",
+    excerpt: "Learn optimal line lengths for different contexts and how to wrap text properly.",
+    content: `
+## Why Line Length Matters
+
+Long lines are hard to read. Short lines break flow. The sweet spot depends on context.
+
+## Optimal Line Lengths
+
+| Context | Characters | Reason |
+|---------|------------|--------|
+| Prose/Articles | 50-75 | Easy eye tracking |
+| Code | 80-120 | Traditional limits |
+| Documentation | 60-80 | Balance |
+| Mobile | 35-50 | Screen constraints |
+
+## The 66-Character Rule
+
+Research shows 66 characters is ideal for reading speed and comprehension.
+
+## Hard vs Soft Wrapping
+
+### Hard Wrap
+- Actual line breaks in text
+- Good for: emails, text files, terminals
+- Preserves formatting everywhere
+
+### Soft Wrap
+- Display wraps, no actual breaks
+- Good for: web, word processors
+- Adapts to screen size
+
+## Code Style Guides
+
+| Language/Tool | Line Limit |
+|---------------|------------|
+| PEP 8 (Python) | 79 |
+| Google Style | 80 |
+| Prettier | 80 |
+| ESLint | 100 |
+
+## CSS Line Length Control
+
+\`\`\`css
+p {
+  max-width: 70ch; /* Approximate characters */
+}
+\`\`\`
+
+*Wrap text to any line width with our Text Wrapper tool!*
+    `,
+    category: "text",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["text wrapping", "line length", "readability", "typography"]
+  },
+  {
+    id: "140",
+    slug: "epoch-timestamps-unix-time-guide",
+    title: "Epoch Timestamps: The Complete Guide to Unix Time",
+    excerpt: "Understand Unix epoch timestamps, why they're used, and how to work with them.",
+    content: `
+## What is Unix Epoch?
+
+Unix epoch is January 1, 1970, 00:00:00 UTC. Timestamps count seconds since then.
+
+## Why Use Epoch Time?
+
+1. **Timezone-independent**: Always UTC
+2. **Easy math**: Addition/subtraction works
+3. **Compact**: Single number vs date string
+4. **Universal**: Same across all systems
+
+## Current Time as Epoch
+
+\`\`\`javascript
+Math.floor(Date.now() / 1000);  // Seconds
+Date.now();                      // Milliseconds
+\`\`\`
+
+## Common Operations
+
+### Convert Epoch to Date
+\`\`\`javascript
+new Date(1704067200 * 1000);
+// Mon Jan 01 2024 00:00:00
+\`\`\`
+
+### Convert Date to Epoch
+\`\`\`javascript
+Math.floor(new Date('2024-01-01').getTime() / 1000);
+// 1704067200
+\`\`\`
+
+## Important Timestamps
+
+| Event | Epoch |
+|-------|-------|
+| Unix Epoch | 0 |
+| Y2K | 946684800 |
+| Jan 1, 2024 | 1704067200 |
+| 2038 Problem | 2147483647 |
+
+## The 2038 Problem
+
+32-bit systems store epoch as signed integer, max 2,147,483,647 (Jan 19, 2038).
+
+Solution: Use 64-bit timestamps.
+
+*Convert any epoch timestamp with our Epoch Converter tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["epoch", "unix timestamp", "date conversion", "programming"]
+  },
+  {
+    id: "141",
+    slug: "metric-imperial-conversion-guide",
+    title: "Metric vs Imperial: Complete Conversion Reference Guide",
+    excerpt: "Master conversions between metric and imperial units for length, weight, volume, and temperature.",
+    content: `
+## Quick Reference
+
+### Length
+| Metric | Imperial |
+|--------|----------|
+| 1 cm | 0.39 inches |
+| 1 m | 3.28 feet |
+| 1 km | 0.62 miles |
+
+### Weight
+| Metric | Imperial |
+|--------|----------|
+| 1 g | 0.035 oz |
+| 1 kg | 2.2 lbs |
+
+### Volume
+| Metric | Imperial |
+|--------|----------|
+| 1 L | 0.26 gallons |
+| 1 mL | 0.034 fl oz |
+
+### Temperature
+\`\`\`
+°F = (°C × 9/5) + 32
+°C = (°F - 32) × 5/9
+\`\`\`
+
+## Mental Math Shortcuts
+
+### Km to Miles
+Multiply by 0.6 (or use Fibonacci: 8 km ≈ 5 miles)
+
+### Kg to Lbs
+Double and add 10%
+
+### °C to °F (Rough)
+Double and add 30
+
+## Country Usage
+
+| System | Countries |
+|--------|-----------|
+| Metric | Almost all |
+| Imperial | USA, Liberia, Myanmar |
+| Mixed | UK, Canada |
+
+*Convert between metric and imperial with our Metric-Imperial Converter!*
+    `,
+    category: "converters",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["metric", "imperial", "unit conversion", "measurement"]
+  },
+  {
+    id: "142",
+    slug: "csv-data-analysis-visualization",
+    title: "CSV Data Analysis: View and Explore Your Data Effectively",
+    excerpt: "Learn techniques for viewing, analyzing, and working with CSV files efficiently.",
+    content: `
+## What is CSV?
+
+CSV (Comma-Separated Values) is a simple format for tabular data:
+
+\`\`\`csv
+name,email,age
+John,john@example.com,25
+Jane,jane@example.com,30
+\`\`\`
+
+## Common Issues
+
+| Issue | Solution |
+|-------|----------|
+| Commas in data | Quote the field |
+| Line breaks in data | Quote the field |
+| Special characters | Use UTF-8 encoding |
+| Header mismatch | Validate column count |
+
+## Parsing Best Practices
+
+1. Always handle quoted fields
+2. Detect delimiter automatically
+3. Handle both CRLF and LF
+4. Preserve data types where possible
+
+## Tools for CSV
+
+### Command Line
+\`\`\`bash
+# View with column alignment
+column -t -s, file.csv
+
+# Filter rows
+grep "search" file.csv
+
+# Count rows
+wc -l file.csv
+\`\`\`
+
+### Analysis Questions
+
+- How many rows/columns?
+- Any missing values?
+- Data types per column?
+- Duplicate rows?
+
+*View and analyze CSV files with our CSV Viewer tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["csv", "data analysis", "spreadsheet", "data processing"]
+  },
+  {
+    id: "143",
+    slug: "html-live-preview-web-development",
+    title: "HTML Live Preview: Rapid Web Development Workflow",
+    excerpt: "Learn how live HTML preview accelerates web development and prototyping.",
+    content: `
+## Benefits of Live Preview
+
+1. **Instant feedback**: See changes immediately
+2. **Faster iteration**: No save-refresh cycle
+3. **Better debugging**: Visual correlation
+4. **Client demos**: Real-time updates
+
+## Development Workflow
+
+### Traditional
+1. Write code
+2. Save file
+3. Switch to browser
+4. Refresh
+5. See result
+6. Repeat
+
+### With Live Preview
+1. Write code
+2. See result immediately
+
+## What to Preview
+
+### HTML Structure
+- Semantic elements
+- Heading hierarchy
+- Link structure
+- Form layouts
+
+### CSS Styling
+- Colors and fonts
+- Spacing and layout
+- Responsive breakpoints
+- Animations
+
+### JavaScript
+- DOM manipulation
+- Event handlers
+- Dynamic content
+
+## Quick Prototyping Tips
+
+1. Start with HTML structure
+2. Add basic CSS for layout
+3. Style components individually
+4. Add interactivity last
+
+*Try HTML with live preview using our HTML Preview tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "3 min read",
+    tags: ["html preview", "web development", "prototyping", "live coding"]
+  },
+  {
+    id: "144",
+    slug: "url-shortening-benefits-best-practices",
+    title: "URL Shortening: Benefits, Best Practices, and Use Cases",
+    excerpt: "Understand when to use short URLs and best practices for link management.",
+    content: `
+## Why Shorten URLs?
+
+1. **Social media**: Character limits
+2. **Print materials**: Easier to type
+3. **Tracking**: Analytics integration
+4. **Aesthetics**: Cleaner appearance
+5. **Sharing**: Easier to remember
+
+## Anatomy of Short URLs
+
+\`\`\`
+https://bit.ly/3xYz123
+        ↑       ↑
+     domain   code
+\`\`\`
+
+## Popular Services
+
+| Service | Features |
+|---------|----------|
+| Bitly | Analytics, custom domains |
+| TinyURL | Simple, no signup |
+| Rebrandly | Branded links |
+| Ow.ly | Hootsuite integration |
+
+## Best Practices
+
+### Do
+- Use for social media
+- Track click analytics
+- Create branded links
+- Test before sharing
+
+### Don't
+- Shorten already-short URLs
+- Use for permanent links
+- Hide suspicious destinations
+- Rely on free services for business
+
+## SEO Considerations
+
+- Most shorteners use 301 redirects (pass SEO value)
+- Google can follow shortened links
+- Direct links preferred for SEO-critical pages
+
+*Generate short URL codes with our URL Shortener tool!*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["url shortener", "link management", "social media", "marketing"]
+  },
+  {
+    id: "145",
+    slug: "birthday-countdown-celebration-planning",
+    title: "Birthday Countdown: Plan Your Perfect Celebration",
+    excerpt: "Use countdown timers to build excitement and plan memorable birthday celebrations.",
+    content: `
+## Why Count Down?
+
+- Builds anticipation
+- Helps with planning
+- Creates excitement
+- Tracks preparation timeline
+
+## Planning Timeline
+
+### 8 Weeks Before
+- Set budget
+- Choose theme
+- Create guest list
+- Book venue
+
+### 4 Weeks Before
+- Send invitations
+- Plan menu
+- Order decorations
+- Book entertainment
+
+### 1 Week Before
+- Confirm RSVPs
+- Finalize catering
+- Prepare games/activities
+- Buy cake
+
+### Day Before
+- Decorate venue
+- Prepare food
+- Charge cameras
+- Rest and relax!
+
+## Birthday Traditions
+
+| Age | Tradition |
+|-----|-----------|
+| 1 | Smash cake |
+| 16 | Sweet sixteen |
+| 18 | Coming of age |
+| 21 | Legal drinking (US) |
+| 30/40/50 | Milestone parties |
+
+## Fun Countdown Ideas
+
+1. Daily birthday facts
+2. Memory jar contributions
+3. Photo countdown posts
+4. Small daily gifts
+
+*Start your birthday countdown with our Birthday Countdown tool!*
+    `,
+    category: "generators",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "3 min read",
+    tags: ["birthday", "countdown", "party planning", "celebration"]
   }
 ];
 

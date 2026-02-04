@@ -349,6 +349,30 @@ import HexColorBlender from "./pages/tools/HexColorBlender";
 import JsonPathFinder from "./pages/tools/JsonPathFinder";
 import WebsiteCarbonEstimator from "./pages/tools/WebsiteCarbonEstimator";
 
+// New Tools Phase 7
+import TextWrapper from "./pages/tools/TextWrapper";
+import TextUnwrapper from "./pages/tools/TextUnwrapper";
+import NatoAlphabet from "./pages/tools/NatoAlphabet";
+import TextToAscii from "./pages/tools/TextToAscii";
+import NumberFormatter from "./pages/tools/NumberFormatter";
+import ByteCounter from "./pages/tools/ByteCounter";
+import StringLength from "./pages/tools/StringLength";
+import EpochConverter from "./pages/tools/EpochConverter";
+import UserAgentParser from "./pages/tools/UserAgentParser";
+import CrontabGenerator from "./pages/tools/CrontabGenerator";
+import HtmlPreview from "./pages/tools/HtmlPreview";
+import JsonMinifier from "./pages/tools/JsonMinifier";
+import CsvViewer from "./pages/tools/CsvViewer";
+import HeightConverter from "./pages/tools/HeightConverter";
+import BirthdayCountdown from "./pages/tools/BirthdayCountdown";
+import SleepCalculator from "./pages/tools/SleepCalculator";
+import WaterIntake from "./pages/tools/WaterIntake";
+import CalorieCounter from "./pages/tools/CalorieCounter";
+import GradeCalculator from "./pages/tools/GradeCalculator";
+import PaycheckCalculator from "./pages/tools/PaycheckCalculator";
+import UrlShortener from "./pages/tools/UrlShortener";
+import MetricImperial from "./pages/tools/MetricImperial";
+
 const queryClient = new QueryClient();
 
 function App() {
@@ -705,6 +729,30 @@ function App() {
             <Route path="/tools/hex-color-blender" element={<HexColorBlender />} />
             <Route path="/tools/json-path-finder" element={<JsonPathFinder />} />
             <Route path="/tools/website-carbon" element={<WebsiteCarbonEstimator />} />
+
+            {/* New Tools Phase 7 */}
+            <Route path="/tools/text-wrapper" element={<TextWrapper />} />
+            <Route path="/tools/text-unwrapper" element={<TextUnwrapper />} />
+            <Route path="/tools/nato-alphabet" element={<NatoAlphabet />} />
+            <Route path="/tools/text-to-ascii" element={<TextToAscii />} />
+            <Route path="/tools/number-formatter" element={<NumberFormatter />} />
+            <Route path="/tools/byte-counter" element={<ByteCounter />} />
+            <Route path="/tools/string-length" element={<StringLength />} />
+            <Route path="/tools/epoch-converter" element={<EpochConverter />} />
+            <Route path="/tools/user-agent-parser" element={<UserAgentParser />} />
+            <Route path="/tools/crontab-generator" element={<CrontabGenerator />} />
+            <Route path="/tools/html-preview" element={<HtmlPreview />} />
+            <Route path="/tools/json-minifier" element={<JsonMinifier />} />
+            <Route path="/tools/csv-viewer" element={<CsvViewer />} />
+            <Route path="/tools/height-converter" element={<HeightConverter />} />
+            <Route path="/tools/birthday-countdown" element={<BirthdayCountdown />} />
+            <Route path="/tools/sleep-calculator" element={<SleepCalculator />} />
+            <Route path="/tools/water-intake" element={<WaterIntake />} />
+            <Route path="/tools/calorie-counter" element={<CalorieCounter />} />
+            <Route path="/tools/grade-calculator" element={<GradeCalculator />} />
+            <Route path="/tools/paycheck-calculator" element={<PaycheckCalculator />} />
+            <Route path="/tools/url-shortener" element={<UrlShortener />} />
+            <Route path="/tools/metric-imperial" element={<MetricImperial />} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>
