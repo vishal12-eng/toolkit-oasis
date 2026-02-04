@@ -409,6 +409,30 @@ export const tools: Tool[] = [
   { id: "hex-color-blender", name: "Hex Color Blender", description: "Blend two colors and generate smooth transitions", category: "image", keywords: ["color blend", "gradient colors", "color mixer", "hex colors"], path: "/tools/hex-color-blender" },
   { id: "json-path-finder", name: "JSON Path Finder", description: "Find and extract paths to any value in JSON data", category: "developer", keywords: ["json path", "json query", "data extraction", "api testing"], path: "/tools/json-path-finder" },
   { id: "website-carbon", name: "Website Carbon Estimator", description: "Estimate the carbon footprint of your website", category: "seo", keywords: ["carbon footprint", "green web", "sustainability", "eco-friendly"], path: "/tools/website-carbon" },
+  
+  // New Tools Phase 7
+  { id: "text-wrapper", name: "Text Wrapper", description: "Wrap long text at a specified line width", category: "text", keywords: ["text wrapper", "line wrap", "word wrap", "text formatting"], path: "/tools/text-wrapper" },
+  { id: "text-unwrapper", name: "Text Unwrapper", description: "Remove line breaks and join text into paragraphs", category: "text", keywords: ["text unwrapper", "remove line breaks", "join lines"], path: "/tools/text-unwrapper" },
+  { id: "nato-alphabet", name: "NATO Alphabet Converter", description: "Convert text to NATO phonetic alphabet", category: "text", keywords: ["nato alphabet", "phonetic alphabet", "spelling alphabet"], path: "/tools/nato-alphabet" },
+  { id: "text-to-ascii", name: "Text to ASCII Converter", description: "Convert text to ASCII codes and vice versa", category: "text", keywords: ["ascii converter", "text to ascii", "character codes"], path: "/tools/text-to-ascii" },
+  { id: "number-formatter", name: "Number Formatter", description: "Format numbers with locale-specific formatting", category: "math", keywords: ["number formatter", "thousands separator", "format numbers"], path: "/tools/number-formatter" },
+  { id: "byte-counter", name: "Byte Counter", description: "Count bytes and character encoding sizes", category: "developer", keywords: ["byte counter", "utf-8 size", "character encoding"], path: "/tools/byte-counter" },
+  { id: "string-length", name: "String Length Calculator", description: "Calculate string length with detailed analysis", category: "developer", keywords: ["string length", "character count", "grapheme count"], path: "/tools/string-length" },
+  { id: "epoch-converter", name: "Epoch Converter", description: "Convert between Unix epoch and dates", category: "developer", keywords: ["epoch converter", "unix timestamp", "timestamp converter"], path: "/tools/epoch-converter" },
+  { id: "user-agent-parser", name: "User-Agent Parser", description: "Parse and analyze browser User-Agent strings", category: "developer", keywords: ["user agent parser", "browser detection", "device detection"], path: "/tools/user-agent-parser" },
+  { id: "crontab-generator", name: "Crontab Generator", description: "Generate cron expressions for scheduled tasks", category: "developer", keywords: ["crontab generator", "cron expression", "cron job"], path: "/tools/crontab-generator" },
+  { id: "html-preview", name: "HTML Preview", description: "Write HTML and see live preview instantly", category: "developer", keywords: ["html preview", "html editor", "live preview"], path: "/tools/html-preview" },
+  { id: "json-minifier", name: "JSON Minifier", description: "Compress JSON by removing whitespace", category: "developer", keywords: ["json minifier", "compress json", "minify json"], path: "/tools/json-minifier" },
+  { id: "csv-viewer", name: "CSV Viewer", description: "View and explore CSV data in a table", category: "developer", keywords: ["csv viewer", "csv parser", "data viewer"], path: "/tools/csv-viewer" },
+  { id: "height-converter", name: "Height Converter", description: "Convert between feet/inches and centimeters", category: "converters", keywords: ["height converter", "feet to cm", "cm to feet"], path: "/tools/height-converter" },
+  { id: "birthday-countdown", name: "Birthday Countdown", description: "Count down to your next birthday", category: "generators", keywords: ["birthday countdown", "days until birthday", "age calculator"], path: "/tools/birthday-countdown" },
+  { id: "sleep-calculator", name: "Sleep Calculator", description: "Calculate optimal sleep and wake times", category: "generators", keywords: ["sleep calculator", "sleep cycles", "bedtime calculator"], path: "/tools/sleep-calculator" },
+  { id: "water-intake", name: "Water Intake Calculator", description: "Calculate daily water intake needs", category: "math", keywords: ["water intake", "hydration calculator", "daily water"], path: "/tools/water-intake" },
+  { id: "calorie-counter", name: "Calorie Calculator", description: "Calculate daily calorie needs for your goals", category: "math", keywords: ["calorie calculator", "tdee calculator", "bmr calculator"], path: "/tools/calorie-counter" },
+  { id: "grade-calculator", name: "Grade Calculator", description: "Calculate weighted grades and final scores", category: "math", keywords: ["grade calculator", "weighted grades", "final grade"], path: "/tools/grade-calculator" },
+  { id: "paycheck-calculator", name: "Paycheck Calculator", description: "Calculate take-home pay after taxes", category: "math", keywords: ["paycheck calculator", "take home pay", "net pay"], path: "/tools/paycheck-calculator" },
+  { id: "url-shortener", name: "URL Shortener", description: "Generate short URL codes for links", category: "developer", keywords: ["url shortener", "short link", "link shortener"], path: "/tools/url-shortener" },
+  { id: "metric-imperial", name: "Metric to Imperial Converter", description: "Convert between metric and imperial units", category: "converters", keywords: ["metric to imperial", "unit converter", "measurement converter"], path: "/tools/metric-imperial" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
