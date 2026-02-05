@@ -63,6 +63,9 @@ export type Database = {
           subscription_end_date: string | null
           subscription_plan: Database["public"]["Enums"]["subscription_plan"]
           subscription_start_date: string | null
+          token_balance: number
+          token_reset_date: string | null
+          tokens_used_total: number
           updated_at: string
           user_id: string
         }
@@ -75,6 +78,9 @@ export type Database = {
           subscription_end_date?: string | null
           subscription_plan?: Database["public"]["Enums"]["subscription_plan"]
           subscription_start_date?: string | null
+          token_balance?: number
+          token_reset_date?: string | null
+          tokens_used_total?: number
           updated_at?: string
           user_id: string
         }
@@ -87,7 +93,37 @@ export type Database = {
           subscription_end_date?: string | null
           subscription_plan?: Database["public"]["Enums"]["subscription_plan"]
           subscription_start_date?: string | null
+          token_balance?: number
+          token_reset_date?: string | null
+          tokens_used_total?: number
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      token_usage: {
+        Row: {
+          created_at: string
+          id: string
+          tokens_consumed: number
+          tool_name: string
+          tool_slug: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          tokens_consumed: number
+          tool_name: string
+          tool_slug: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          tokens_consumed?: number
+          tool_name?: string
+          tool_slug?: string
           user_id?: string
         }
         Relationships: []
@@ -115,6 +151,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      deduct_tokens: {
+        Args: {
+          _tokens: number
+          _tool_name: string
+          _tool_slug: string
+          _user_id: string
+        }
+        Returns: Json
+      }
+      get_token_info: { Args: { _user_id: string }; Returns: Json }
+      grant_tokens: {
+        Args: { _tokens: number; _user_id: string }
+        Returns: Json
+      }
       has_premium_subscription: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {

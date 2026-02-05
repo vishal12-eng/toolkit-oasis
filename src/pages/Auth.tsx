@@ -1,59 +1,140 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, Eye, EyeOff, Loader2, ArrowLeft } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff, Loader2, ArrowLeft, KeyRound } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 
 const emailSchema = z.string().email("Please enter a valid email address");
 const passwordSchema = z.string().min(6, "Password must be at least 6 characters");
 
+type AuthMode = 'login' | 'signup' | 'forgot-password' | 'reset-password';
+
 const Auth = () => {
-  const [isLogin, setIsLogin] = useState(true);
+  const [mode, setMode] = useState<AuthMode>('login');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; fullName?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string; fullName?: string; confirmPassword?: string }>({});
   
   const { signIn, signUp, user } = useAuth();
   const navigate = useNavigate();
 
+  // Check for password reset token in URL
   useEffect(() => {
-    if (user) {
+    const hashParams = new URLSearchParams(window.location.hash.substring(1));
+    const accessToken = hashParams.get('access_token');
+    const type = hashParams.get('type');
+    
+    if (accessToken && type === 'recovery') {
+      setMode('reset-password');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user && mode !== 'reset-password') {
       navigate("/");
     }
-  }, [user, navigate]);
+  }, [user, navigate, mode]);
 
   const validateForm = () => {
-    const newErrors: { email?: string; password?: string; fullName?: string } = {};
+    const newErrors: { email?: string; password?: string; fullName?: string; confirmPassword?: string } = {};
     
-    const emailResult = emailSchema.safeParse(email);
-    if (!emailResult.success) {
-      newErrors.email = emailResult.error.errors[0].message;
+    if (mode !== 'reset-password') {
+      const emailResult = emailSchema.safeParse(email);
+      if (!emailResult.success) {
+        newErrors.email = emailResult.error.errors[0].message;
+      }
     }
     
-    const passwordResult = passwordSchema.safeParse(password);
-    if (!passwordResult.success) {
-      newErrors.password = passwordResult.error.errors[0].message;
+    if (mode === 'login' || mode === 'signup' || mode === 'reset-password') {
+      const passwordResult = passwordSchema.safeParse(password);
+      if (!passwordResult.success) {
+        newErrors.password = passwordResult.error.errors[0].message;
+      }
     }
     
-    if (!isLogin && fullName.trim().length < 2) {
+    if (mode === 'signup' && fullName.trim().length < 2) {
       newErrors.fullName = "Please enter your name";
+    }
+
+    if (mode === 'reset-password' && password !== confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match";
     }
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const emailResult = emailSchema.safeParse(email);
+    if (!emailResult.success) {
+      setErrors({ email: emailResult.error.errors[0].message });
+      return;
+    }
+    
+    setIsLoading(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth`,
+      });
+      
+      if (error) throw error;
+      
+      toast.success("Password reset email sent! Check your inbox.");
+      setMode('login');
+    } catch (error: any) {
+      toast.error(error.message || "Failed to send reset email");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateForm()) return;
+    
+    setIsLoading(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ password });
+      
+      if (error) throw error;
+      
+      toast.success("Password updated successfully! You can now sign in.");
+      // Clear the hash from URL
+      window.history.replaceState(null, '', window.location.pathname);
+      setMode('login');
+      setPassword("");
+      setConfirmPassword("");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to update password");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (mode === 'forgot-password') {
+      return handleForgotPassword(e);
+    }
+    
+    if (mode === 'reset-password') {
+      return handleResetPassword(e);
+    }
     
     if (!validateForm()) {
       return;
@@ -62,7 +143,7 @@ const Auth = () => {
     setIsLoading(true);
 
     try {
-      if (isLogin) {
+      if (mode === 'login') {
         const { error } = await signIn(email, password);
         if (error) {
           if (error.message.includes("Invalid login credentials")) {
@@ -94,10 +175,28 @@ const Auth = () => {
     }
   };
 
+  const getTitle = () => {
+    switch (mode) {
+      case 'login': return 'Welcome back';
+      case 'signup': return 'Create your account';
+      case 'forgot-password': return 'Reset your password';
+      case 'reset-password': return 'Set new password';
+    }
+  };
+
+  const getSubtitle = () => {
+    switch (mode) {
+      case 'login': return 'Sign in to access your premium tools';
+      case 'signup': return 'Start using AI-powered tools today';
+      case 'forgot-password': return "Enter your email and we'll send you a reset link";
+      case 'reset-password': return 'Choose a strong password for your account';
+    }
+  };
+
   return (
     <>
       <Helmet>
-        <title>{isLogin ? "Sign In" : "Create Account"} - Toolnix</title>
+        <title>{mode === 'login' ? "Sign In" : mode === 'signup' ? "Create Account" : "Reset Password"} - Toolnix</title>
         <meta name="description" content="Sign in or create an account to access premium AI-powered tools on Toolnix." />
       </Helmet>
 
@@ -118,19 +217,17 @@ const Auth = () => {
 
           <div className="glass rounded-2xl p-8 border border-border">
             <div className="text-center mb-8">
-              <h1 className="text-2xl font-bold mb-2">
-                {isLogin ? "Welcome back" : "Create your account"}
-              </h1>
-              <p className="text-muted-foreground">
-                {isLogin 
-                  ? "Sign in to access your premium tools" 
-                  : "Start using AI-powered tools today"
-                }
-              </p>
+              {(mode === 'forgot-password' || mode === 'reset-password') && (
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                  <KeyRound className="w-8 h-8 text-primary" />
+                </div>
+              )}
+              <h1 className="text-2xl font-bold mb-2">{getTitle()}</h1>
+              <p className="text-muted-foreground">{getSubtitle()}</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {!isLogin && (
+              {mode === 'signup' && (
                 <div className="space-y-2">
                   <Label htmlFor="fullName">Full Name</Label>
                   <div className="relative">
@@ -151,50 +248,90 @@ const Auth = () => {
                 </div>
               )}
 
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="pl-10"
-                    disabled={isLoading}
-                  />
+              {mode !== 'reset-password' && (
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <Input
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="pl-10"
+                      disabled={isLoading}
+                    />
+                  </div>
+                  {errors.email && (
+                    <p className="text-sm text-destructive">{errors.email}</p>
+                  )}
                 </div>
-                {errors.email && (
-                  <p className="text-sm text-destructive">{errors.email}</p>
-                )}
-              </div>
+              )}
 
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="pl-10 pr-10"
-                    disabled={isLoading}
-                  />
+              {(mode === 'login' || mode === 'signup' || mode === 'reset-password') && (
+                <div className="space-y-2">
+                  <Label htmlFor="password">{mode === 'reset-password' ? 'New Password' : 'Password'}</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <Input
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="pl-10 pr-10"
+                      disabled={isLoading}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <p className="text-sm text-destructive">{errors.password}</p>
+                  )}
+                </div>
+              )}
+
+              {mode === 'reset-password' && (
+                <div className="space-y-2">
+                  <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                    <Input
+                      id="confirmPassword"
+                      type={showPassword ? "text" : "password"}
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="pl-10"
+                      disabled={isLoading}
+                    />
+                  </div>
+                  {errors.confirmPassword && (
+                    <p className="text-sm text-destructive">{errors.confirmPassword}</p>
+                  )}
+                </div>
+              )}
+
+              {mode === 'login' && (
+                <div className="flex justify-end">
                   <button
                     type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    onClick={() => {
+                      setMode('forgot-password');
+                      setErrors({});
+                    }}
+                    className="text-sm text-primary hover:underline"
                   >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    Forgot password?
                   </button>
                 </div>
-                {errors.password && (
-                  <p className="text-sm text-destructive">{errors.password}</p>
-                )}
-              </div>
+              )}
 
               <Button
                 type="submit"
@@ -204,28 +341,62 @@ const Auth = () => {
                 {isLoading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    {isLogin ? "Signing in..." : "Creating account..."}
+                    {mode === 'login' ? "Signing in..." : 
+                     mode === 'signup' ? "Creating account..." : 
+                     mode === 'forgot-password' ? "Sending..." : "Updating..."}
                   </>
                 ) : (
-                  isLogin ? "Sign In" : "Create Account"
+                  mode === 'login' ? "Sign In" : 
+                  mode === 'signup' ? "Create Account" : 
+                  mode === 'forgot-password' ? "Send Reset Link" : "Update Password"
                 )}
               </Button>
             </form>
 
             <div className="mt-6 text-center">
-              <p className="text-muted-foreground">
-                {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLogin(!isLogin);
-                    setErrors({});
-                  }}
-                  className="text-primary hover:underline font-medium"
-                >
-                  {isLogin ? "Sign up" : "Sign in"}
-                </button>
-              </p>
+              {mode === 'forgot-password' ? (
+                <p className="text-muted-foreground">
+                  Remember your password?{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setErrors({});
+                    }}
+                    className="text-primary hover:underline font-medium"
+                  >
+                    Sign in
+                  </button>
+                </p>
+              ) : mode === 'reset-password' ? (
+                <p className="text-muted-foreground">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setErrors({});
+                      window.history.replaceState(null, '', window.location.pathname);
+                    }}
+                    className="text-primary hover:underline font-medium"
+                  >
+                    Back to sign in
+                  </button>
+                </p>
+              ) : (
+                <p className="text-muted-foreground">
+                  {mode === 'login' ? "Don't have an account?" : "Already have an account?"}{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode(mode === 'login' ? 'signup' : 'login');
+                      setErrors({});
+                    }}
+                    className="text-primary hover:underline font-medium"
+                  >
+                    {mode === 'login' ? "Sign up" : "Sign in"}
+                  </button>
+                </p>
+              )}
             </div>
           </div>
         </motion.div>

@@ -80,7 +80,7 @@ ${text}`,
           { step: 3, title: "Get Corrections", description: "Review and copy the corrected text" },
         ]}
       >
-        <PremiumGate toolName="AI Grammar Checker">
+        <PremiumGate toolName="AI Grammar Checker" toolSlug="ai-grammar-checker">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}

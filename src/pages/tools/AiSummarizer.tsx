@@ -74,7 +74,7 @@ ${text}`,
           { step: 3, title: "Get Summary", description: "Receive a concise summary of the key points" },
         ]}
       >
-        <PremiumGate toolName="AI Text Summarizer">
+        <PremiumGate toolName="AI Text Summarizer" toolSlug="ai-summarizer">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}

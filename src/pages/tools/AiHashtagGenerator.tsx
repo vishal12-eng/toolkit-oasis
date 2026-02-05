@@ -94,7 +94,7 @@ Content: ${content}`,
           { step: 3, title: "Get Hashtags", description: "Copy and use the generated hashtags" },
         ]}
       >
-        <PremiumGate toolName="AI Hashtag Generator">
+        <PremiumGate toolName="AI Hashtag Generator" toolSlug="ai-hashtag-generator">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}

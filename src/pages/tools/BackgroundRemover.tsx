@@ -262,7 +262,7 @@ const BackgroundRemover = () => {
         faqs={faqs}
         howItWorks={howItWorks}
       >
-        <PremiumGate toolName="AI Background Remover">
+        <PremiumGate toolName="AI Background Remover" toolSlug="ai-background-remover">
           <BackgroundRemoverTool />
         </PremiumGate>
       </ToolLayout>

@@ -428,7 +428,7 @@ const WatermarkRemover = () => {
         faqs={faqs}
         howItWorks={howItWorks}
       >
-        <PremiumGate toolName="AI Watermark Remover">
+        <PremiumGate toolName="AI Watermark Remover" toolSlug="watermark-remover">
           <WatermarkRemoverTool />
         </PremiumGate>
       </ToolLayout>

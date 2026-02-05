@@ -73,7 +73,7 @@ const AiResumeBuilder = () => {
   };
 
   return (
-    <PremiumGate toolName="AI Resume Builder">
+    <PremiumGate toolName="AI Resume Builder" toolSlug="ai-resume-builder">
       <ToolLayout
         title="AI Resume Builder"
         description="Generate professional resume content tailored to your target role"

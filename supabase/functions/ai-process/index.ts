@@ -1,8 +1,73 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
+};
+
+// Token costs for different AI tools
+const TOKEN_COSTS: Record<string, number> = {
+  // Text AI Tools (lower cost)
+  'ai-text-generator': 10,
+  'generate-text': 10,
+  'text_generation': 10,
+  'ai-grammar-checker': 5,
+  'grammar-check': 5,
+  'grammar_check': 5,
+  'ai-paraphraser': 8,
+  'paraphrase': 8,
+  'ai-summarizer': 8,
+  'summarize': 8,
+  'ai-translator': 10,
+  'translate': 10,
+  'ai-email-writer': 10,
+  'email-write': 10,
+  'email_generation': 10,
+  'ai-story-writer': 15,
+  'story-write': 15,
+  'story_generation': 15,
+  'ai-product-description': 10,
+  'product-description': 10,
+  'product_description': 10,
+  'ai-hashtag-generator': 5,
+  'hashtag-generate': 5,
+  'hashtag_generation': 5,
+  'ai-code-explainer': 10,
+  'code-explain': 10,
+  'code_explanation': 10,
+  'ai-resume-builder': 15,
+  'resume-generate': 15,
+  'resume_generation': 15,
+  'bio-generator': 8,
+  'bio-generate': 8,
+  'bio_generation': 8,
+  
+  // Image AI Tools (higher cost)
+  'ai-image-enhancer': 25,
+  'enhance': 25,
+  'image_enhance': 25,
+  'ai-background-remover': 30,
+  'remove-background': 30,
+  'background_removal': 30,
+  'ai-smart-crop': 20,
+  'smart-crop': 20,
+  'smart_crop': 20,
+  'ai-logo-maker': 40,
+  'logo-generate': 40,
+  'logo_generation': 40,
+  'ai-image-colorizer': 35,
+  'colorize': 35,
+  'watermark-remover': 50,
+  'watermark_removal': 50,
+  'remove-watermark': 50,
+};
+
+const DEFAULT_TOKEN_COST = 10;
+
+const logStep = (step: string, details?: any) => {
+  const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
+  console.log(`[AI-PROCESS] ${step}${detailsStr}`);
 };
 
 serve(async (req) => {
@@ -12,16 +77,116 @@ serve(async (req) => {
   }
 
   try {
+    logStep('Function started');
+
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
       console.error('LOVABLE_API_KEY is not configured');
       throw new Error('AI service is not configured.');
     }
 
+    // Get the authorization header to identify the user
+    const authHeader = req.headers.get('Authorization');
+    let userId: string | null = null;
+
+    // Initialize Supabase client
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      { auth: { persistSession: false } }
+    );
+
+    // Parse request body
     const body = await req.json();
-    const { action, type, imageBase64, image, prompt, ...otherParams } = body;
+    const { action, type, imageBase64, image, prompt, toolName, toolSlug, ...otherParams } = body;
     const processType = action || type;
-    console.log(`Processing AI action: ${processType}`);
+    logStep(`Processing AI action: ${processType}`);
+
+    // Determine token cost
+    const tokenCost = TOKEN_COSTS[processType] || TOKEN_COSTS[toolSlug] || DEFAULT_TOKEN_COST;
+    logStep(`Token cost for this action: ${tokenCost}`);
+
+    // If user is authenticated, check and deduct tokens
+    if (authHeader) {
+      const token = authHeader.replace('Bearer ', '');
+      
+      try {
+        const { data: userData, error: userError } = await supabaseClient.auth.getUser(token);
+        
+        if (!userError && userData.user) {
+          userId = userData.user.id;
+          logStep('User authenticated', { userId });
+
+          // Check if user is premium and has enough tokens
+          const { data: profile, error: profileError } = await supabaseClient
+            .from('profiles')
+            .select('subscription_plan, subscription_end_date, token_balance')
+            .eq('user_id', userId)
+            .single();
+
+          if (profileError) {
+            logStep('Error fetching profile', { error: profileError.message });
+            throw new Error('Failed to verify subscription status');
+          }
+
+          const isPremium = profile?.subscription_plan === 'premium' && 
+            (!profile?.subscription_end_date || new Date(profile.subscription_end_date) > new Date());
+
+          if (!isPremium) {
+            logStep('User is not premium');
+            return new Response(JSON.stringify({ 
+              error: 'Premium subscription required to use AI tools',
+              code: 'PREMIUM_REQUIRED'
+            }), {
+              status: 403,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+          }
+
+          // Check token balance
+          if ((profile?.token_balance || 0) < tokenCost) {
+            logStep('Insufficient tokens', { balance: profile?.token_balance, required: tokenCost });
+            return new Response(JSON.stringify({ 
+              error: 'Insufficient tokens',
+              code: 'INSUFFICIENT_TOKENS',
+              balance: profile?.token_balance || 0,
+              required: tokenCost
+            }), {
+              status: 402,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+          }
+
+          // Deduct tokens using the database function
+          const displayToolName = toolName || processType.replace(/[-_]/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase());
+          const displayToolSlug = toolSlug || processType;
+
+          const { data: deductResult, error: deductError } = await supabaseClient
+            .rpc('deduct_tokens', {
+              _user_id: userId,
+              _tool_name: displayToolName,
+              _tool_slug: displayToolSlug,
+              _tokens: tokenCost
+            });
+
+          if (deductError || !deductResult?.success) {
+            logStep('Token deduction failed', { error: deductError?.message || deductResult?.error });
+            return new Response(JSON.stringify({ 
+              error: deductResult?.error || 'Failed to process tokens',
+              code: 'TOKEN_ERROR'
+            }), {
+              status: 402,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            });
+          }
+
+          logStep('Tokens deducted successfully', { newBalance: deductResult.balance, consumed: deductResult.consumed });
+        }
+      } catch (authError) {
+        logStep('Auth check failed, proceeding without token deduction', { error: authError });
+        // Continue without token deduction for unauthenticated requests
+      }
+    }
 
     let systemPrompt = '';
     let userPrompt = '';
@@ -160,7 +325,7 @@ Generate a professional summary (3-4 sentences), experience bullet points with q
       };
     }
 
-    console.log('Calling Lovable AI Gateway...');
+    logStep('Calling Lovable AI Gateway...');
     
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: 'POST',
@@ -198,7 +363,7 @@ Generate a professional summary (3-4 sentences), experience bullet points with q
     }
 
     const data = await response.json();
-    console.log('Lovable AI response received successfully');
+    logStep('Lovable AI response received successfully');
 
     // Extract the text content from response
     const textContent = data.choices?.[0]?.message?.content || '';
@@ -207,6 +372,7 @@ Generate a professional summary (3-4 sentences), experience bullet points with q
       content: textContent,
       text: textContent,
       result: textContent,
+      tokensConsumed: tokenCost,
     };
 
     return new Response(JSON.stringify(result), {

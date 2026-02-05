@@ -82,7 +82,7 @@ const AiLogoMaker = () => {
   };
 
   return (
-    <PremiumGate toolName="AI Logo Maker">
+    <PremiumGate toolName="AI Logo Maker" toolSlug="ai-logo-maker">
       <ToolLayout
         title="AI Logo Maker"
         description="Generate professional logos for your brand using AI"

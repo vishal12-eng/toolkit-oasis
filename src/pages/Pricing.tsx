@@ -2,15 +2,16 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { Check, Sparkles, Zap, Crown, ArrowRight, Star, X, Shield, Clock, Infinity } from "lucide-react";
+import { Check, Sparkles, Zap, Crown, ArrowRight, Star, X, Shield, Clock, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { PREMIUM_MONTHLY_TOKENS, TOKEN_COSTS } from "@/hooks/useTokens";
 import Layout from "@/components/layout/Layout";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 const Pricing = () => {
-  const { user, isPremium, refreshProfile } = useAuth();
+  const { user, isPremium } = useAuth();
   const navigate = useNavigate();
   const [isUpgrading, setIsUpgrading] = useState(false);
 
@@ -51,20 +52,30 @@ const Pricing = () => {
 
   const premiumFeatures = [
     { text: "Everything in Free", included: true, highlight: true },
-    { text: "AI Watermark Remover", included: true },
-    { text: "AI Background Remover", included: true },
-    { text: "AI Image Colorizer", included: true },
-    { text: "AI Text Generator", included: true },
-    { text: "AI Image Enhancer", included: true },
-    { text: "AI Smart Crop", included: true },
+    { text: `${PREMIUM_MONTHLY_TOKENS} AI Tokens / month`, included: true, highlight: true },
+    { text: "AI Watermark Remover (50 tokens)", included: true },
+    { text: "AI Background Remover (30 tokens)", included: true },
+    { text: "AI Image Enhancer (25 tokens)", included: true },
+    { text: "AI Text Generator (10 tokens)", included: true },
+    { text: "AI Logo Maker (40 tokens)", included: true },
     { text: "Priority Support", included: true },
     { text: "Early Access to New Tools", included: true },
   ];
 
+  const tokenCostExamples = [
+    { tool: "Text Tools (Grammar, Summary)", cost: "5-15 tokens" },
+    { tool: "Image Tools (Enhance, Crop)", cost: "20-35 tokens" },
+    { tool: "Heavy AI (Logo, Watermark)", cost: "40-50 tokens" },
+  ];
+
   const faqs = [
     {
+      question: "How does the token system work?",
+      answer: `Premium members get ${PREMIUM_MONTHLY_TOKENS} AI tokens each month. Different AI tools consume different amounts based on complexity—text tools use 5-15 tokens, while image processing tools use 20-50 tokens. Your tokens reset monthly.`
+    },
+    {
       question: "What AI tools are included in Premium?",
-      answer: "Premium includes AI Watermark Remover, Background Remover, Image Colorizer, Text Generator, Image Enhancer, and Smart Crop—all powered by advanced AI models."
+      answer: "Premium includes AI Watermark Remover, Background Remover, Image Colorizer, Text Generator, Image Enhancer, Grammar Checker, and more—all powered by advanced AI models."
     },
     {
       question: "Can I cancel anytime?",
@@ -72,15 +83,11 @@ const Pricing = () => {
     },
     {
       question: "Are the free tools really free?",
-      answer: "Yes! Most tools are free to use. Free tools are supported by ads. AI-powered tools require a premium subscription."
+      answer: "Yes! Over 200 tools are completely free. Free tools are supported by ads. Only AI-powered tools require premium tokens."
     },
     {
-      question: "Do you offer refunds?",
-      answer: "Yes, we offer a 7-day money-back guarantee. If you're not satisfied, contact us for a full refund."
-    },
-    {
-      question: "Why are there ads on free tools?",
-      answer: "Ads help us keep the core tools free for everyone. Premium users get an ad-free experience along with AI features."
+      question: "What happens if I run out of tokens?",
+      answer: "You can still use all free tools. For AI tools, you'll see a friendly message and can wait for your monthly reset or view your usage in the dashboard."
     }
   ];
 
@@ -88,7 +95,7 @@ const Pricing = () => {
     <Layout>
       <Helmet>
         <title>Pricing - Free & Premium Plans | Toolnix</title>
-        <meta name="description" content="Choose the perfect plan for your needs. Free access to 200+ tools or upgrade to Premium for AI-powered features." />
+        <meta name="description" content="Choose the perfect plan for your needs. Free access to 200+ tools or upgrade to Premium for token-based AI-powered features." />
       </Helmet>
 
       <section className="pt-32 pb-20 px-4">
@@ -113,7 +120,7 @@ const Pricing = () => {
               Choose Your <span className="gradient-text">Perfect Plan</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Start free with 200+ tools. Upgrade anytime to unlock the full power of AI.
+              Start free with 200+ tools. Upgrade to Premium for {PREMIUM_MONTHLY_TOKENS} monthly AI tokens.
             </p>
           </motion.div>
 
@@ -207,7 +214,7 @@ const Pricing = () => {
                   <span className="text-muted-foreground text-lg">/month</span>
                 </div>
                 <p className="text-muted-foreground">
-                  Unlock the full power of AI tools
+                  {PREMIUM_MONTHLY_TOKENS} AI tokens monthly, reset every 30 days
                 </p>
               </div>
 
@@ -258,6 +265,27 @@ const Pricing = () => {
             </motion.div>
           </div>
 
+          {/* Token Cost Examples */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="max-w-2xl mx-auto mb-16"
+          >
+            <h3 className="text-xl font-semibold text-center mb-6 flex items-center justify-center gap-2">
+              <Coins className="w-5 h-5 text-primary" />
+              Token Usage Guide
+            </h3>
+            <div className="grid md:grid-cols-3 gap-4">
+              {tokenCostExamples.map((example, index) => (
+                <div key={index} className="p-4 rounded-xl bg-card border border-border text-center">
+                  <div className="text-sm text-muted-foreground mb-1">{example.tool}</div>
+                  <div className="font-semibold text-primary">{example.cost}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
           {/* Trust Badges */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -268,7 +296,7 @@ const Pricing = () => {
             {[
               { icon: Shield, text: "Secure Payments" },
               { icon: Clock, text: "Cancel Anytime" },
-              { icon: Infinity, text: "Unlimited Usage" },
+              { icon: Coins, text: "Token-Based AI" },
             ].map((badge) => (
               <div key={badge.text} className="flex items-center gap-2 text-muted-foreground">
                 <badge.icon className="w-5 h-5 text-primary" />
