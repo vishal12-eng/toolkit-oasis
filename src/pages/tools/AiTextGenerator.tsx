@@ -98,7 +98,7 @@ const AiTextGenerator = () => {
       faqs={faqs}
       howItWorks={howItWorks}
     >
-      <PremiumGate toolName="AI Text Generator">
+      <PremiumGate toolName="AI Text Generator" toolSlug="ai-text-generator">
         <div className="space-y-6">
           <div className="space-y-4">
             <h3 className="font-medium">Content Type (Optional)</h3>

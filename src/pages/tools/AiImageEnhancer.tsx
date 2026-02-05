@@ -142,7 +142,7 @@ const AiImageEnhancer = () => {
       faqs={faqs}
       howItWorks={howItWorks}
     >
-      <PremiumGate toolName="AI Image Enhancer">
+      <PremiumGate toolName="AI Image Enhancer" toolSlug="ai-image-enhancer">
         <div className="space-y-6">
           {!originalImage ? (
             <div 

@@ -101,7 +101,7 @@ ${text}`,
           { step: 3, title: "Translate", description: "Get your translated text instantly" },
         ]}
       >
-        <PremiumGate toolName="AI Translator">
+        <PremiumGate toolName="AI Translator" toolSlug="ai-translator">
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Select value={sourceLang} onValueChange={setSourceLang}>

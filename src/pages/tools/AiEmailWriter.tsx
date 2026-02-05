@@ -93,7 +93,7 @@ Make it concise yet comprehensive.`,
           { step: 3, title: "Generate", description: "Get a professionally written email" },
         ]}
       >
-        <PremiumGate toolName="AI Email Writer">
+        <PremiumGate toolName="AI Email Writer" toolSlug="ai-email-writer">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}

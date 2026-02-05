@@ -322,7 +322,7 @@ const ImageColorizer = () => {
         faqs={faqs}
         howItWorks={howItWorks}
       >
-        <PremiumGate toolName="AI Image Colorizer">
+        <PremiumGate toolName="AI Image Colorizer" toolSlug="ai-image-colorizer">
           <ImageColorizerTool />
         </PremiumGate>
       </ToolLayout>

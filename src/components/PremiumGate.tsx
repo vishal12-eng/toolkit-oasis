@@ -1,16 +1,23 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Crown, Lock, Sparkles, ArrowRight, Zap, Star, Shield } from "lucide-react";
+import { Crown, Lock, Sparkles, ArrowRight, Zap, Star, Shield, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTokens, TOKEN_COSTS, DEFAULT_TOKEN_COST, PREMIUM_MONTHLY_TOKENS } from "@/hooks/useTokens";
 
 interface PremiumGateProps {
   toolName: string;
+  toolSlug?: string;
   children: React.ReactNode;
 }
 
-const PremiumGate = ({ toolName, children }: PremiumGateProps) => {
-  const { user, isPremium, loading } = useAuth();
+const PremiumGate = ({ toolName, toolSlug, children }: PremiumGateProps) => {
+  const { user, isPremium, loading: authLoading } = useAuth();
+  const { tokenInfo, loading: tokenLoading } = useTokens();
+
+  const loading = authLoading || tokenLoading;
+  const tokenCost = toolSlug ? (TOKEN_COSTS[toolSlug] || DEFAULT_TOKEN_COST) : DEFAULT_TOKEN_COST;
+  const hasEnoughTokens = tokenInfo.balance >= tokenCost;
 
   // Show loading state
   if (loading) {
@@ -25,12 +32,95 @@ const PremiumGate = ({ toolName, children }: PremiumGateProps) => {
     );
   }
 
-  // If user is premium, show the tool
-  if (isPremium) {
-    return <>{children}</>;
+  // If user is premium and has tokens, show the tool with token info
+  if (isPremium && hasEnoughTokens) {
+    return (
+      <div className="relative">
+        {/* Token cost badge */}
+        <div className="mb-6 flex justify-end">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/30 text-sm font-medium">
+            <Coins className="w-4 h-4 text-primary" />
+            <span>{tokenCost} tokens per use</span>
+            <span className="text-muted-foreground">•</span>
+            <span className="text-primary">{tokenInfo.balance} available</span>
+          </div>
+        </div>
+        {children}
+      </div>
+    );
   }
 
-  // Show premium gate
+  // Premium user with insufficient tokens
+  if (isPremium && !hasEnoughTokens) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-2xl mx-auto text-center py-12 px-4"
+      >
+        <div className="relative mb-10">
+          <motion.div
+            animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
+            transition={{ duration: 3, repeat: Infinity }}
+            className="absolute inset-0 bg-gradient-to-r from-orange-500/30 via-red-500/30 to-orange-500/30 blur-3xl rounded-full"
+          />
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="relative inline-flex items-center justify-center w-28 h-28 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 shadow-2xl shadow-orange-500/30"
+          >
+            <Coins className="w-14 h-14 text-primary-foreground" />
+          </motion.div>
+        </div>
+
+        <div className="space-y-5 mb-10">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-sm font-medium">
+            <Coins className="w-4 h-4" />
+            Insufficient Tokens
+          </div>
+          
+          <h2 className="text-3xl md:text-4xl font-bold">
+            You Need More <span className="text-orange-500">Tokens</span>
+          </h2>
+          
+          <p className="text-lg text-muted-foreground max-w-lg mx-auto">
+            <span className="font-semibold">{toolName}</span> requires{' '}
+            <span className="text-orange-500 font-bold">{tokenCost} tokens</span>, 
+            but you only have <span className="font-bold">{tokenInfo.balance} tokens</span> remaining.
+          </p>
+
+          {tokenInfo.resetDate && (
+            <p className="text-sm text-muted-foreground">
+              Your tokens will reset on{' '}
+              <span className="font-medium text-foreground">
+                {new Date(tokenInfo.resetDate).toLocaleDateString('en-US', {
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </span>
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button asChild className="h-12 px-8 text-base gap-2 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-primary-foreground">
+            <Link to="/dashboard">
+              <Coins className="w-5 h-5" />
+              View Token Usage
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="h-12 px-8 text-base">
+            <Link to="/tools">Browse Free Tools</Link>
+          </Button>
+        </div>
+      </motion.div>
+    );
+  }
+
+  // Show premium gate for non-premium users or not logged in
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -89,8 +179,8 @@ const PremiumGate = ({ toolName, children }: PremiumGateProps) => {
           transition={{ delay: 0.5 }}
           className="text-lg text-muted-foreground max-w-lg mx-auto"
         >
-          This AI-powered tool is available exclusively for Premium members. 
-          Upgrade now to access all AI tools and unlock powerful features.
+          This AI-powered tool requires <span className="text-primary font-semibold">{tokenCost} tokens</span> per use. 
+          Upgrade to Premium for <span className="font-semibold">{PREMIUM_MONTHLY_TOKENS} tokens monthly</span>.
         </motion.p>
       </div>
 
@@ -115,7 +205,7 @@ const PremiumGate = ({ toolName, children }: PremiumGateProps) => {
             className="p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/30 transition-colors"
           >
             <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${feature.color} flex items-center justify-center mx-auto mb-2`}>
-              <feature.icon className="w-5 h-5 text-white" />
+              <feature.icon className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="text-sm font-medium">{feature.label}</span>
           </motion.div>

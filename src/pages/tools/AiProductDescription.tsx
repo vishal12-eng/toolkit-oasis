@@ -92,7 +92,7 @@ Make it persuasive and focused on customer benefits.`,
           { step: 3, title: "Generate", description: "Get a compelling description" },
         ]}
       >
-        <PremiumGate toolName="AI Product Description">
+        <PremiumGate toolName="AI Product Description" toolSlug="ai-product-description">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}

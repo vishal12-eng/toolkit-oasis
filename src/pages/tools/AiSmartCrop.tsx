@@ -158,7 +158,7 @@ const AiSmartCrop = () => {
       faqs={faqs}
       howItWorks={howItWorks}
     >
-      <PremiumGate toolName="AI Smart Crop">
+      <PremiumGate toolName="AI Smart Crop" toolSlug="ai-smart-crop">
         <div className="space-y-6">
           {!originalImage ? (
             <div 

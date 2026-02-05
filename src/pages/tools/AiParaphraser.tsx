@@ -80,7 +80,7 @@ ${text}`,
           { step: 3, title: "Get Results", description: "Copy the reworded text" },
         ]}
       >
-        <PremiumGate toolName="AI Paraphraser">
+        <PremiumGate toolName="AI Paraphraser" toolSlug="ai-paraphraser">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}

@@ -81,7 +81,7 @@ const AiCodeExplainer = () => {
   };
 
   return (
-    <PremiumGate toolName="AI Code Explainer">
+    <PremiumGate toolName="AI Code Explainer" toolSlug="ai-code-explainer">
       <ToolLayout
         title="AI Code Explainer"
         description="Understand any code with AI-powered explanations"

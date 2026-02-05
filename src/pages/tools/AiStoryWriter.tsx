@@ -96,7 +96,7 @@ Make it creative, immersive, and entertaining.`,
           { step: 3, title: "Generate", description: "Get a unique creative story" },
         ]}
       >
-        <PremiumGate toolName="AI Story Writer">
+        <PremiumGate toolName="AI Story Writer" toolSlug="ai-story-writer">
           <div className="grid lg:grid-cols-2 gap-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
