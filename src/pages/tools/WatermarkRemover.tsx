@@ -5,8 +5,9 @@ import PremiumGate from "@/components/PremiumGate";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Upload, Download, Eraser, Undo, MousePointer2, ZoomIn, ZoomOut, Sparkles } from "lucide-react";
+import { Upload, Download, Eraser, Undo, MousePointer2, ZoomIn, ZoomOut, Sparkles, FileImage } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,6 +21,7 @@ const WatermarkRemoverTool = () => {
   const [masks, setMasks] = useState<ImageData[]>([]);
   const [zoom, setZoom] = useState(1);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [downloadFormat, setDownloadFormat] = useState<"png" | "jpg" | "webp">("png");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const maskCanvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -225,12 +227,37 @@ const WatermarkRemoverTool = () => {
     }
   }, [image]);
 
-  const download = () => {
+  const download = (format: "png" | "jpg" | "webp" = downloadFormat) => {
     if (!processedImage) return;
-    const link = document.createElement("a");
-    link.download = `${fileName || "watermark-removed"}.png`;
-    link.href = processedImage;
-    link.click();
+    
+    const img = new window.Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d");
+      
+      if (!ctx) return;
+      
+      // For JPG, add white background since it doesn't support transparency
+      if (format === "jpg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      
+      ctx.drawImage(img, 0, 0);
+      
+      const mimeType = format === "jpg" ? "image/jpeg" : format === "webp" ? "image/webp" : "image/png";
+      const quality = format === "jpg" ? 0.92 : format === "webp" ? 0.9 : 1;
+      
+      const link = document.createElement("a");
+      link.download = `${fileName || "watermark-removed"}.${format}`;
+      link.href = canvas.toDataURL(mimeType, quality);
+      link.click();
+      
+      toast.success(`Downloaded as ${format.toUpperCase()}!`);
+    };
+    img.src = processedImage;
   };
 
   const resetCanvas = () => {
@@ -373,23 +400,60 @@ const WatermarkRemoverTool = () => {
         >
           <Card className="border-primary/30 bg-gradient-to-br from-card to-primary/5">
             <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
                 <div className="flex items-center gap-2">
                   <div className="p-2 rounded-full bg-primary/20">
                     <Sparkles className="h-4 w-4 text-primary" />
                   </div>
                   <Label className="text-lg font-semibold">Processed Image</Label>
                 </div>
-                <Button onClick={download} className="gap-2">
-                  <Download className="h-4 w-4" />
-                  Download
+                <div className="flex items-center gap-3">
+                  <Select value={downloadFormat} onValueChange={(v) => setDownloadFormat(v as "png" | "jpg" | "webp")}>
+                    <SelectTrigger className="w-24">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="png">PNG</SelectItem>
+                      <SelectItem value="jpg">JPG</SelectItem>
+                      <SelectItem value="webp">WebP</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Button onClick={() => download()} className="gap-2">
+                    <Download className="h-4 w-4" />
+                    Download {downloadFormat.toUpperCase()}
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Better image preview with checkered background for transparency */}
+              <div 
+                className="relative rounded-lg overflow-hidden border border-border"
+                style={{ 
+                  background: 'repeating-conic-gradient(hsl(var(--muted)) 0% 25%, hsl(var(--card)) 0% 50%) 50% / 16px 16px' 
+                }}
+              >
+                <img 
+                  src={processedImage} 
+                  alt="Processed - Watermark Removed" 
+                  className="max-h-96 w-full object-contain"
+                />
+              </div>
+              
+              {/* Quick download buttons */}
+              <div className="flex flex-wrap gap-2 mt-4 justify-center">
+                <Button variant="outline" size="sm" onClick={() => download("png")} className="gap-1.5">
+                  <FileImage className="h-4 w-4" />
+                  PNG (Transparent)
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => download("jpg")} className="gap-1.5">
+                  <FileImage className="h-4 w-4" />
+                  JPG (White BG)
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => download("webp")} className="gap-1.5">
+                  <FileImage className="h-4 w-4" />
+                  WebP (Smaller)
                 </Button>
               </div>
-              <img 
-                src={processedImage} 
-                alt="Processed" 
-                className="max-h-80 mx-auto rounded-lg shadow-md" 
-              />
             </CardContent>
           </Card>
         </motion.div>

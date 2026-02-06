@@ -85,25 +85,38 @@ const PdfToImage = () => {
     toast.success(`Downloading ${images.length} images...`);
   };
 
-  const faqs = [
+
+  const detailedFaqs = [
     {
       question: "What image formats can I export to?",
-      answer: "You can export PDF pages as PNG images, which maintain high quality and support transparency."
+      answer: "You can export PDF pages as high-quality PNG images. PNG format preserves image quality with lossless compression and supports transparency, making it perfect for documents, presentations, and web use."
     },
     {
-      question: "Is there a page limit?",
-      answer: "For optimal performance, we recommend PDFs with up to 50 pages. Larger documents may take longer to process."
+      question: "Is there a page limit for PDF conversion?",
+      answer: "For optimal browser performance, we recommend PDFs with up to 50 pages. Larger documents may take longer to process. Each page is converted individually, so you can download them one at a time or all at once."
     },
     {
       question: "What resolution are the output images?",
-      answer: "Images are exported at 150 DPI by default, suitable for most web and document uses."
+      answer: "Images are exported at 150 DPI by default, which provides a good balance between quality and file size. This resolution is suitable for most web and document uses, including presentations and social media sharing."
+    },
+    {
+      question: "Is my PDF data secure and private?",
+      answer: "Absolutely! All PDF processing happens directly in your browser using JavaScript. Your PDF files never leave your device and are not uploaded to any server, ensuring complete privacy and security."
+    },
+    {
+      question: "Can I convert password-protected PDFs?",
+      answer: "Currently, this tool works best with non-protected PDFs. If your PDF is password-protected, you'll need to remove the protection first using our PDF Unlock tool before converting to images."
+    },
+    {
+      question: "What's the maximum file size supported?",
+      answer: "The tool supports PDF files up to 50MB. For larger files, consider splitting the PDF first using our PDF Split tool, then converting each part separately."
     }
   ];
 
-  const howItWorks = [
-    { step: 1, title: "Upload PDF", description: "Select the PDF file you want to convert" },
-    { step: 2, title: "Convert", description: "Click convert to process each page" },
-    { step: 3, title: "Download", description: "Download individual pages or all at once" }
+  const detailedHowItWorks = [
+    { step: 1, title: "Upload Your PDF File", description: "Click the upload area or drag and drop your PDF document. We support PDF files up to 50MB with multiple pages." },
+    { step: 2, title: "Convert to Images", description: "Click the 'Convert to Images' button. Our tool will process each page of your PDF and convert it to a high-quality PNG image." },
+    { step: 3, title: "Download Your Images", description: "Download individual pages by clicking on them, or use 'Download All' to get all pages at once. Images are saved in PNG format with original quality preserved." }
   ];
 
   return (
@@ -111,10 +124,10 @@ const PdfToImage = () => {
       title="PDF to Image Converter"
       description="Convert PDF pages to high-quality PNG images instantly. Perfect for presentations, social media, or document sharing."
       category="PDF Tools"
-      categoryPath="pdf"
-      keywords={["pdf to image", "pdf to png", "convert pdf", "pdf converter"]}
-      faqs={faqs}
-      howItWorks={howItWorks}
+      categoryPath="/category/pdf"
+      keywords={["pdf to image", "pdf to png", "convert pdf", "pdf converter", "pdf to jpg", "extract images from pdf", "pdf page to image"]}
+      faqs={detailedFaqs}
+      howItWorks={detailedHowItWorks}
     >
       <div className="space-y-6">
         <div 

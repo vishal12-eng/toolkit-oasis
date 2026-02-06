@@ -158,7 +158,24 @@ export const tools: Tool[] = [
   { id: "background-remover", name: "Background Remover", description: "Remove backgrounds from images automatically", category: "image", keywords: ["background", "remove", "transparent", "cutout", "image"], path: "/tools/background-remover" },
   { id: "image-colorizer", name: "Image Colorizer", description: "Add color to black and white photos", category: "image", keywords: ["colorize", "black white", "color", "photo", "vintage"], path: "/tools/image-colorizer" },
 
-  // SEO Tools
+  // New AI Tools
+  { id: "ai-blog-writer", name: "AI Blog Writer", description: "Generate SEO-optimized blog articles", category: "ai", keywords: ["ai", "blog", "writer", "article"], path: "/tools/ai-blog-writer", isPremium: true },
+  { id: "ai-caption-generator", name: "AI Caption Generator", description: "Generate social media captions", category: "ai", keywords: ["ai", "caption", "instagram", "tiktok"], path: "/tools/ai-caption-generator", isPremium: true },
+  { id: "ai-headline-generator", name: "AI Headline Generator", description: "Create click-worthy headlines", category: "ai", keywords: ["ai", "headline", "title", "blog"], path: "/tools/ai-headline-generator", isPremium: true },
+  { id: "ai-slogan-generator", name: "AI Slogan Generator", description: "Generate brand slogans", category: "ai", keywords: ["ai", "slogan", "tagline", "brand"], path: "/tools/ai-slogan-generator", isPremium: true },
+  { id: "ai-meta-description", name: "AI Meta Description", description: "Generate SEO meta descriptions", category: "ai", keywords: ["ai", "meta", "seo", "description"], path: "/tools/ai-meta-description", isPremium: true },
+  { id: "ai-tweet-writer", name: "AI Tweet Writer", description: "Generate viral tweets", category: "ai", keywords: ["ai", "tweet", "twitter", "x"], path: "/tools/ai-tweet-writer", isPremium: true },
+  { id: "ai-ad-copy", name: "AI Ad Copy Generator", description: "Create high-converting ads", category: "ai", keywords: ["ai", "ad", "copy", "marketing"], path: "/tools/ai-ad-copy", isPremium: true },
+  { id: "ai-business-name", name: "AI Business Name Generator", description: "Generate business names", category: "ai", keywords: ["ai", "business", "name", "startup"], path: "/tools/ai-business-name", isPremium: true },
+  { id: "ai-review-writer", name: "AI Review Writer", description: "Generate product reviews", category: "ai", keywords: ["ai", "review", "product", "amazon"], path: "/tools/ai-review-writer", isPremium: true },
+  { id: "ai-video-script", name: "AI Video Script Generator", description: "Create video scripts", category: "ai", keywords: ["ai", "video", "script", "youtube"], path: "/tools/ai-video-script", isPremium: true },
+  { id: "ai-linkedin-post", name: "AI LinkedIn Post Generator", description: "Generate LinkedIn posts", category: "ai", keywords: ["ai", "linkedin", "post", "professional"], path: "/tools/ai-linkedin-post", isPremium: true },
+  { id: "ai-question-answer", name: "AI Question & Answer", description: "Get instant AI answers", category: "ai", keywords: ["ai", "question", "answer", "help"], path: "/tools/ai-question-answer", isPremium: true },
+  { id: "ai-domain-generator", name: "AI Domain Generator", description: "Generate domain names", category: "ai", keywords: ["ai", "domain", "website", "name"], path: "/tools/ai-domain-generator", isPremium: true },
+  { id: "ai-outline-generator", name: "AI Outline Generator", description: "Create content outlines", category: "ai", keywords: ["ai", "outline", "structure", "content"], path: "/tools/ai-outline-generator", isPremium: true },
+  { id: "ai-book-summary", name: "AI Book Summary", description: "Get book summaries", category: "ai", keywords: ["ai", "book", "summary", "reading"], path: "/tools/ai-book-summary", isPremium: true },
+  { id: "ai-plagiarism-checker", name: "AI Plagiarism Checker", description: "Check content originality", category: "ai", keywords: ["ai", "plagiarism", "check", "original"], path: "/tools/ai-plagiarism-checker", isPremium: true },
+
   { id: "meta-tag-generator", name: "Meta Tag Generator", description: "Generate SEO-friendly meta tags", category: "seo", keywords: ["meta", "tags", "seo", "html"], path: "/tools/meta-tag-generator" },
   { id: "keyword-density", name: "Keyword Density Checker", description: "Check keyword density in content", category: "seo", keywords: ["keyword", "density", "seo", "analysis"], path: "/tools/keyword-density" },
   { id: "robots-txt-generator", name: "Robots.txt Generator", description: "Generate robots.txt files", category: "seo", keywords: ["robots", "txt", "seo", "crawl"], path: "/tools/robots-txt-generator" },
