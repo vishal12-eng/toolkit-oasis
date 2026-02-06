@@ -52,6 +52,22 @@ import AiEmailWriter from "./pages/tools/AiEmailWriter";
 import AiStoryWriter from "./pages/tools/AiStoryWriter";
 import AiHashtagGenerator from "./pages/tools/AiHashtagGenerator";
 import AiProductDescription from "./pages/tools/AiProductDescription";
+import AiBlogWriter from "./pages/tools/AiBlogWriter";
+import AiCaptionGenerator from "./pages/tools/AiCaptionGenerator";
+import AiHeadlineGenerator from "./pages/tools/AiHeadlineGenerator";
+import AiSlogan from "./pages/tools/AiSlogan";
+import AiMetaDescription from "./pages/tools/AiMetaDescription";
+import AiTweetWriter from "./pages/tools/AiTweetWriter";
+import AiAdCopy from "./pages/tools/AiAdCopy";
+import AiBusinessName from "./pages/tools/AiBusinessName";
+import AiReviewWriter from "./pages/tools/AiReviewWriter";
+import AiVideoScript from "./pages/tools/AiVideoScript";
+import AiLinkedinPost from "./pages/tools/AiLinkedinPost";
+import AiQuestionAnswer from "./pages/tools/AiQuestionAnswer";
+import AiDomainGenerator from "./pages/tools/AiDomainGenerator";
+import AiOutlineGenerator from "./pages/tools/AiOutlineGenerator";
+import AiBookSummary from "./pages/tools/AiBookSummary";
+import AiPlagiarismChecker from "./pages/tools/AiPlagiarismChecker";
 
 // Text Tools
 import WordCounter from "./pages/tools/WordCounter";
@@ -549,6 +565,23 @@ function App() {
             <Route path="/tools/anchor-text-analyzer" element={<AnchorTextAnalyzer />} />
             <Route path="/tools/backlink-checker" element={<BacklinkChecker />} />
             
+            {/* New AI Tools */}
+            <Route path="/tools/ai-blog-writer" element={<AiBlogWriter />} />
+            <Route path="/tools/ai-caption-generator" element={<AiCaptionGenerator />} />
+            <Route path="/tools/ai-headline-generator" element={<AiHeadlineGenerator />} />
+            <Route path="/tools/ai-slogan-generator" element={<AiSlogan />} />
+            <Route path="/tools/ai-meta-description" element={<AiMetaDescription />} />
+            <Route path="/tools/ai-tweet-writer" element={<AiTweetWriter />} />
+            <Route path="/tools/ai-ad-copy" element={<AiAdCopy />} />
+            <Route path="/tools/ai-business-name" element={<AiBusinessName />} />
+            <Route path="/tools/ai-review-writer" element={<AiReviewWriter />} />
+            <Route path="/tools/ai-video-script" element={<AiVideoScript />} />
+            <Route path="/tools/ai-linkedin-post" element={<AiLinkedinPost />} />
+            <Route path="/tools/ai-question-answer" element={<AiQuestionAnswer />} />
+            <Route path="/tools/ai-domain-generator" element={<AiDomainGenerator />} />
+            <Route path="/tools/ai-outline-generator" element={<AiOutlineGenerator />} />
+            <Route path="/tools/ai-book-summary" element={<AiBookSummary />} />
+            <Route path="/tools/ai-plagiarism-checker" element={<AiPlagiarismChecker />} />
             {/* Converters */}
             <Route path="/tools/temperature-converter" element={<TemperatureConverter />} />
             <Route path="/tools/length-converter" element={<LengthConverter />} />
