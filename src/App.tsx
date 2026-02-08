@@ -389,7 +389,29 @@ import PaycheckCalculator from "./pages/tools/PaycheckCalculator";
 import UrlShortener from "./pages/tools/UrlShortener";
 import MetricImperial from "./pages/tools/MetricImperial";
 
-const queryClient = new QueryClient();
+// New Tools Phase 8
+import IbanValidator from "./pages/tools/IbanValidator";
+import ElectricityCalculator from "./pages/tools/ElectricityCalculator";
+import CarbonFootprint from "./pages/tools/CarbonFootprint";
+import ScreenResolutionTest from "./pages/tools/ScreenResolutionTest";
+import TimestampGenerator from "./pages/tools/TimestampGenerator";
+import JsonSchemaGenerator from "./pages/tools/JsonSchemaGenerator";
+import CssGradientText from "./pages/tools/CssGradientText";
+import ColorNameFinder from "./pages/tools/ColorNameFinder";
+import UrlValidator from "./pages/tools/UrlValidator";
+import MarkupCalculator from "./pages/tools/MarkupCalculator";
+import TextSorter from "./pages/tools/TextSorter";
+import FindReplace from "./pages/tools/FindReplace";
+import HmacGenerator from "./pages/tools/HmacGenerator";
+import LoveCalculator from "./pages/tools/LoveCalculator";
+import CsvToTable from "./pages/tools/CsvToTable";
+import BodyFatCalculator from "./pages/tools/BodyFatCalculator";
+import HtmlTableGenerator from "./pages/tools/HtmlTableGenerator";
+import ColorOpacity from "./pages/tools/ColorOpacity";
+import EnvGenerator from "./pages/tools/EnvGenerator";
+import MacroCalculator from "./pages/tools/MacroCalculator";
+import TailwindConverter from "./pages/tools/TailwindConverter";
+import LoremIpsumParagraph from "./pages/tools/LoremIpsumParagraph";
 
 function App() {
   return (
