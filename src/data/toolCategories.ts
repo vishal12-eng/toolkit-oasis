@@ -450,6 +450,30 @@ export const tools: Tool[] = [
   { id: "paycheck-calculator", name: "Paycheck Calculator", description: "Calculate take-home pay after taxes", category: "math", keywords: ["paycheck calculator", "take home pay", "net pay"], path: "/tools/paycheck-calculator" },
   { id: "url-shortener", name: "URL Shortener", description: "Generate short URL codes for links", category: "developer", keywords: ["url shortener", "short link", "link shortener"], path: "/tools/url-shortener" },
   { id: "metric-imperial", name: "Metric to Imperial Converter", description: "Convert between metric and imperial units", category: "converters", keywords: ["metric to imperial", "unit converter", "measurement converter"], path: "/tools/metric-imperial" },
+
+  // New Tools Phase 8
+  { id: "iban-validator", name: "IBAN Validator", description: "Validate International Bank Account Numbers", category: "math", keywords: ["iban", "bank account", "validate", "banking"], path: "/tools/iban-validator" },
+  { id: "electricity-calculator", name: "Electricity Cost Calculator", description: "Calculate electricity consumption and costs", category: "math", keywords: ["electricity", "power", "cost", "kwh"], path: "/tools/electricity-calculator" },
+  { id: "carbon-footprint", name: "Carbon Footprint Calculator", description: "Estimate your annual carbon footprint", category: "math", keywords: ["carbon", "footprint", "co2", "environment"], path: "/tools/carbon-footprint" },
+  { id: "body-fat-calculator", name: "Body Fat Calculator", description: "Estimate body fat percentage using Navy method", category: "math", keywords: ["body fat", "fitness", "navy method", "health"], path: "/tools/body-fat-calculator" },
+  { id: "macro-calculator", name: "Macro Calculator", description: "Calculate protein, carb, and fat targets", category: "math", keywords: ["macros", "protein", "diet", "nutrition"], path: "/tools/macro-calculator" },
+  { id: "markup-calculator", name: "Markup Calculator", description: "Calculate markup percentage and profit margin", category: "math", keywords: ["markup", "margin", "profit", "pricing"], path: "/tools/markup-calculator" },
+  { id: "screen-resolution-test", name: "Screen Resolution Test", description: "Check your screen resolution and display details", category: "developer", keywords: ["screen", "resolution", "viewport", "display"], path: "/tools/screen-resolution-test" },
+  { id: "timestamp-generator", name: "Timestamp Generator", description: "Generate live timestamps in multiple formats", category: "developer", keywords: ["timestamp", "unix", "iso", "date"], path: "/tools/timestamp-generator" },
+  { id: "json-schema-generator", name: "JSON Schema Generator", description: "Generate JSON Schema from sample data", category: "developer", keywords: ["json schema", "validation", "api", "schema"], path: "/tools/json-schema-generator" },
+  { id: "hmac-generator", name: "HMAC Generator", description: "Generate HMAC signatures for API auth", category: "developer", keywords: ["hmac", "sha256", "api", "signature"], path: "/tools/hmac-generator" },
+  { id: "url-validator", name: "URL Validator", description: "Validate URLs and extract components", category: "developer", keywords: ["url", "validate", "parse", "check"], path: "/tools/url-validator" },
+  { id: "html-table-generator", name: "HTML Table Generator", description: "Create HTML tables visually", category: "developer", keywords: ["html", "table", "generator", "code"], path: "/tools/html-table-generator" },
+  { id: "csv-to-table", name: "CSV to Table Converter", description: "Convert CSV data into formatted tables", category: "developer", keywords: ["csv", "table", "converter", "markdown"], path: "/tools/csv-to-table" },
+  { id: "env-generator", name: "ENV File Generator", description: "Create .env configuration files", category: "developer", keywords: ["env", "dotenv", "config", "variables"], path: "/tools/env-generator" },
+  { id: "tailwind-converter", name: "Tailwind CSS Converter", description: "Convert pixels to Tailwind classes", category: "developer", keywords: ["tailwind", "px", "rem", "spacing"], path: "/tools/tailwind-converter" },
+  { id: "css-gradient-text", name: "CSS Gradient Text Generator", description: "Create gradient text effects with CSS", category: "image", keywords: ["gradient", "text", "css", "effect"], path: "/tools/css-gradient-text" },
+  { id: "color-name-finder", name: "Color Name Finder", description: "Search CSS named colors and hex values", category: "image", keywords: ["color", "name", "css", "hex"], path: "/tools/color-name-finder" },
+  { id: "color-opacity", name: "Color Opacity Generator", description: "Generate RGBA and HEX8 colors with opacity", category: "image", keywords: ["rgba", "opacity", "alpha", "transparent"], path: "/tools/color-opacity" },
+  { id: "text-sorter", name: "Advanced Text Sorter", description: "Sort text lines by multiple methods", category: "text", keywords: ["sort", "text", "alphabetical", "shuffle"], path: "/tools/text-sorter" },
+  { id: "find-replace", name: "Find & Replace", description: "Search and replace text with options", category: "text", keywords: ["find", "replace", "search", "text"], path: "/tools/find-replace" },
+  { id: "lorem-ipsum-paragraph", name: "Hipster Lorem Ipsum", description: "Generate creative placeholder text", category: "generators", keywords: ["lorem", "ipsum", "placeholder", "text"], path: "/tools/lorem-ipsum-paragraph" },
+  { id: "love-calculator", name: "Love Calculator", description: "Calculate love compatibility for fun", category: "generators", keywords: ["love", "calculator", "fun", "compatibility"], path: "/tools/love-calculator" },
 ];
 
 export const getToolsByCategory = (categoryId: string): Tool[] => {
