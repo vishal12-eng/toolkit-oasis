@@ -412,7 +412,7 @@ import EnvGenerator from "./pages/tools/EnvGenerator";
 import MacroCalculator from "./pages/tools/MacroCalculator";
 import TailwindConverter from "./pages/tools/TailwindConverter";
 import LoremIpsumParagraph from "./pages/tools/LoremIpsumParagraph";
-
+const queryClient = new QueryClient();
 function App() {
   return (
     <HelmetProvider>
