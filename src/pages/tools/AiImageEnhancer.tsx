@@ -137,7 +137,7 @@ const AiImageEnhancer = () => {
       title="AI Image Enhancer"
       description="Automatically enhance image quality using AI. Improve sharpness, remove noise, upscale resolution, and restore old photos."
       category="Image Tools"
-      categoryPath="image"
+      categoryPath="/category/image"
       keywords={["image enhancer", "AI enhance", "photo improvement", "upscale image"]}
       faqs={faqs}
       howItWorks={howItWorks}

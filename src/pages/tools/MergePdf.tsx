@@ -114,7 +114,7 @@ const MergePdf = () => {
       title="Merge PDF Files"
       description="Combine multiple PDF documents into a single file. Easily reorder pages and create consolidated documents."
       category="PDF Tools"
-      categoryPath="pdf"
+      categoryPath="/category/pdf"
       keywords={["merge pdf", "combine pdf", "join pdf", "pdf combiner"]}
       faqs={faqs}
       howItWorks={howItWorks}

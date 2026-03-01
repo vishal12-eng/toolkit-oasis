@@ -809,6 +809,30 @@ function App() {
             <Route path="/tools/url-shortener" element={<UrlShortener />} />
             <Route path="/tools/metric-imperial" element={<MetricImperial />} />
 
+            {/* New Tools Phase 8 */}
+            <Route path="/tools/iban-validator" element={<IbanValidator />} />
+            <Route path="/tools/electricity-calculator" element={<ElectricityCalculator />} />
+            <Route path="/tools/carbon-footprint" element={<CarbonFootprint />} />
+            <Route path="/tools/screen-resolution-test" element={<ScreenResolutionTest />} />
+            <Route path="/tools/timestamp-generator" element={<TimestampGenerator />} />
+            <Route path="/tools/json-schema-generator" element={<JsonSchemaGenerator />} />
+            <Route path="/tools/css-gradient-text" element={<CssGradientText />} />
+            <Route path="/tools/color-name-finder" element={<ColorNameFinder />} />
+            <Route path="/tools/url-validator" element={<UrlValidator />} />
+            <Route path="/tools/markup-calculator" element={<MarkupCalculator />} />
+            <Route path="/tools/text-sorter" element={<TextSorter />} />
+            <Route path="/tools/find-replace" element={<FindReplace />} />
+            <Route path="/tools/hmac-generator" element={<HmacGenerator />} />
+            <Route path="/tools/love-calculator" element={<LoveCalculator />} />
+            <Route path="/tools/csv-to-table" element={<CsvToTable />} />
+            <Route path="/tools/body-fat-calculator" element={<BodyFatCalculator />} />
+            <Route path="/tools/html-table-generator" element={<HtmlTableGenerator />} />
+            <Route path="/tools/color-opacity" element={<ColorOpacity />} />
+            <Route path="/tools/env-generator" element={<EnvGenerator />} />
+            <Route path="/tools/macro-calculator" element={<MacroCalculator />} />
+            <Route path="/tools/tailwind-converter" element={<TailwindConverter />} />
+            <Route path="/tools/lorem-ipsum-paragraph" element={<LoremIpsumParagraph />} />
+
             <Route path="*" element={<NotFound />} />
           </Routes>
             </TooltipProvider>
