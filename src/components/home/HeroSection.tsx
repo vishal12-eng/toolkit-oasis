@@ -135,10 +135,10 @@ const HeroSection = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mt-20 max-w-3xl mx-auto"
         >
           {[
-            { value: "200+", label: "Tools Available" },
-            { value: "10", label: "Categories" },
+            { value: "250+", label: "Tools Available" },
+            { value: "12", label: "Categories" },
             { value: "Free", label: "Most Tools" },
-            { value: "AI", label: "Premium Features" },
+            { value: "30+", label: "AI Tools" },
           ].map((stat) => (
             <div key={stat.label} className="text-center p-4">
               <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">

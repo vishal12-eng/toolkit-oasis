@@ -153,7 +153,7 @@ const AiSmartCrop = () => {
       title="AI Smart Crop"
       description="Intelligently crop images to any aspect ratio. AI automatically identifies the best composition and keeps your subject in focus."
       category="Image Tools"
-      categoryPath="image"
+      categoryPath="/category/image"
       keywords={["smart crop", "AI crop", "auto crop", "aspect ratio"]}
       faqs={faqs}
       howItWorks={howItWorks}

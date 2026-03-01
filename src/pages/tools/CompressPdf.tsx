@@ -105,7 +105,7 @@ const CompressPdf = () => {
       title="Compress PDF"
       description="Reduce PDF file size while maintaining quality. Perfect for email attachments, faster uploads, and saving storage space."
       category="PDF Tools"
-      categoryPath="pdf"
+      categoryPath="/category/pdf"
       keywords={["compress pdf", "reduce pdf size", "pdf compressor", "optimize pdf"]}
       faqs={faqs}
       howItWorks={howItWorks}

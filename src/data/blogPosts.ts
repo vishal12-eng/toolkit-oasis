@@ -8616,6 +8616,1017 @@ https://bit.ly/3xYz123
     readTime: "3 min read",
     tags: ["birthday", "countdown", "party planning", "celebration"]
   }
+  ,
+  {
+    id: "blog-new-1",
+    slug: "ai-blog-writer-create-content-faster",
+    title: "AI Blog Writer: How to Create Quality Content 10x Faster",
+    excerpt: "Discover how AI blog writing tools can help you generate engaging articles, outlines, and SEO-optimized content in minutes instead of hours.",
+    content: `
+## Why Use an AI Blog Writer?
+
+Content creation is one of the most time-consuming tasks for marketers. An AI blog writer can help you:
+
+- **Generate first drafts** in seconds
+- **Overcome writer's block** with topic suggestions
+- **Optimize for SEO** with keyword integration
+- **Scale content production** without hiring more writers
+
+### How Our AI Blog Writer Works
+
+1. Enter your topic or headline
+2. Choose tone, length, and style
+3. Click generate and get a complete draft
+4. Edit, refine, and publish
+
+## Best Practices for AI-Generated Content
+
+- Always review and fact-check AI output
+- Add your personal expertise and examples
+- Use AI as a starting point, not a final product
+- Optimize headings and meta descriptions manually
+
+*AI Blog Writer is available with a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-15",
+    readTime: "4 min read",
+    tags: ["ai blog writer", "content creation", "ai tools", "blogging"]
+  },
+  {
+    id: "blog-new-2",
+    slug: "how-to-split-pdf-pages-online",
+    title: "How to Split PDF Pages Online: Complete Guide",
+    excerpt: "Learn how to extract specific pages from PDF documents using our free online PDF splitter tool. No software installation required.",
+    content: `
+## When to Split a PDF
+
+Splitting PDFs is essential when you need to:
+
+- Extract specific pages from a large document
+- Share only relevant sections with colleagues
+- Reduce file size for email attachments
+- Organize documents by topic or chapter
+
+### Step-by-Step Guide
+
+1. **Upload your PDF** — drag and drop or click to browse
+2. **Enter page range** — use format like "1-3, 5, 7-10"
+3. **Click Split** — processing happens in your browser
+4. **Download** — get your extracted pages instantly
+
+## Page Range Formats
+
+| Format | Result |
+|--------|--------|
+| 1-5 | Pages 1 through 5 |
+| 3,7,12 | Only pages 3, 7, and 12 |
+| 1-3,8-10 | Pages 1-3 and 8-10 |
+
+*This tool is free to use and processes files locally in your browser.*
+    `,
+    category: "pdf",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-14",
+    readTime: "3 min read",
+    tags: ["split pdf", "pdf tools", "extract pages", "pdf splitter"]
+  },
+  {
+    id: "blog-new-3",
+    slug: "ai-caption-generator-social-media",
+    title: "AI Caption Generator: Write Perfect Social Media Captions",
+    excerpt: "Generate engaging captions for Instagram, TikTok, and Facebook posts using AI. Save time and boost engagement with compelling captions.",
+    content: `
+## Why Captions Matter on Social Media
+
+Great captions can increase engagement by up to 50%. They help you:
+
+- Tell your brand story
+- Drive comments and shares
+- Include relevant hashtags
+- Add calls to action
+
+### How to Use Our AI Caption Generator
+
+1. Describe your post or upload context
+2. Select your platform (Instagram, TikTok, etc.)
+3. Choose a tone (casual, professional, funny)
+4. Generate multiple caption options
+
+## Caption Tips by Platform
+
+### Instagram
+- Use up to 2,200 characters
+- Include 5-10 relevant hashtags
+- Start with a hook to grab attention
+
+### TikTok
+- Keep it short and punchy
+- Use trending sounds references
+- Add 3-5 hashtags max
+
+### LinkedIn
+- Professional but personable
+- Share insights or lessons learned
+- Ask questions to encourage engagement
+
+*AI Caption Generator requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-13",
+    readTime: "4 min read",
+    tags: ["ai captions", "social media", "instagram captions", "content creation"]
+  },
+  {
+    id: "blog-new-4",
+    slug: "iban-validator-check-bank-account-numbers",
+    title: "IBAN Validator: How to Check International Bank Account Numbers",
+    excerpt: "Validate IBAN numbers instantly with our free online tool. Learn about IBAN structure, country formats, and common validation errors.",
+    content: `
+## What is an IBAN?
+
+IBAN (International Bank Account Number) is a standardized format for identifying bank accounts across borders. It's used in over 70 countries for international wire transfers.
+
+### IBAN Structure
+
+An IBAN consists of:
+- **Country code** (2 letters) — e.g., DE for Germany
+- **Check digits** (2 numbers) — for error detection
+- **BBAN** (Basic Bank Account Number) — country-specific format
+
+### Example IBANs by Country
+
+| Country | IBAN Length | Example |
+|---------|------------|---------|
+| Germany | 22 | DE89 3704 0044 0532 0130 00 |
+| UK | 22 | GB29 NWBK 6016 1331 9268 19 |
+| France | 27 | FR76 3000 6000 0112 3456 7890 189 |
+
+## How Our Validator Works
+
+1. Enter or paste your IBAN
+2. Get instant validation with detailed breakdown
+3. See country, bank, and branch information
+4. Verify check digit accuracy
+
+*Free to use with no signup required.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-12",
+    readTime: "4 min read",
+    tags: ["iban validator", "bank account", "international transfer", "finance tools"]
+  },
+  {
+    id: "blog-new-5",
+    slug: "carbon-footprint-calculator-reduce-emissions",
+    title: "Carbon Footprint Calculator: Measure and Reduce Your Impact",
+    excerpt: "Calculate your personal or household carbon footprint and discover practical ways to reduce your environmental impact.",
+    content: `
+## Understanding Your Carbon Footprint
+
+Your carbon footprint is the total greenhouse gas emissions caused by your activities. The average person produces about 4 tons of CO2 per year globally.
+
+### Main Contributors
+
+1. **Transportation** — driving, flying, commuting
+2. **Home energy** — electricity, heating, cooling
+3. **Diet** — meat consumption, food waste
+4. **Shopping** — clothing, electronics, packaging
+
+## How to Calculate Your Footprint
+
+Our calculator considers:
+- Monthly electricity usage (kWh)
+- Gas and heating fuel consumption
+- Vehicle mileage and fuel type
+- Flight frequency and distance
+- Dietary preferences
+
+## Tips to Reduce Your Impact
+
+- Switch to renewable energy sources
+- Use public transportation or carpool
+- Reduce meat consumption
+- Buy local and seasonal produce
+- Minimize single-use plastics
+
+*This tool is free to use and helps raise environmental awareness.*
+    `,
+    category: "utilities",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-11",
+    readTime: "5 min read",
+    tags: ["carbon footprint", "environment", "sustainability", "emissions calculator"]
+  },
+  {
+    id: "blog-new-6",
+    slug: "ai-plagiarism-checker-original-content",
+    title: "AI Plagiarism Checker: Ensure Your Content is Original",
+    excerpt: "Check your content for plagiarism using AI-powered analysis. Learn how plagiarism detection works and why original content matters.",
+    content: `
+## Why Check for Plagiarism?
+
+Plagiarism can damage your reputation, hurt SEO rankings, and even lead to legal issues. Our AI plagiarism checker helps you:
+
+- Verify content originality before publishing
+- Detect accidental similarities
+- Protect your academic integrity
+- Ensure compliance with content guidelines
+
+### How AI Plagiarism Detection Works
+
+1. **Text Analysis** — breaks content into segments
+2. **Pattern Matching** — compares against databases
+3. **Similarity Scoring** — calculates match percentages
+4. **Report Generation** — highlights flagged sections
+
+## Interpreting Results
+
+| Score | Meaning |
+|-------|---------|
+| 0-10% | Highly original |
+| 10-25% | Acceptable, minor matches |
+| 25-50% | Needs review and revision |
+| 50%+ | Significant plagiarism concerns |
+
+*AI Plagiarism Checker requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-10",
+    readTime: "4 min read",
+    tags: ["plagiarism checker", "content originality", "ai tools", "writing"]
+  },
+  {
+    id: "blog-new-7",
+    slug: "json-schema-generator-api-development",
+    title: "JSON Schema Generator: Automate API Validation",
+    excerpt: "Generate JSON Schema from sample JSON data. Learn how to use schemas for API validation, documentation, and code generation.",
+    content: `
+## What is JSON Schema?
+
+JSON Schema is a vocabulary for annotating and validating JSON documents. It's essential for:
+
+- **API validation** — ensure request/response format
+- **Documentation** — describe data structures
+- **Code generation** — create types from schemas
+- **Testing** — validate test data
+
+### How to Generate a Schema
+
+1. Paste your sample JSON
+2. Click "Generate Schema"
+3. Review the inferred types and constraints
+4. Copy or download the schema
+
+## Schema Example
+
+From this JSON:
+\`\`\`json
+{"name": "John", "age": 30, "email": "john@example.com"}
+\`\`\`
+
+Generated schema:
+\`\`\`json
+{
+  "type": "object",
+  "properties": {
+    "name": {"type": "string"},
+    "age": {"type": "integer"},
+    "email": {"type": "string", "format": "email"}
+  },
+  "required": ["name", "age", "email"]
+}
+\`\`\`
+
+*Free developer tool — no signup required.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-09",
+    readTime: "5 min read",
+    tags: ["json schema", "api development", "validation", "developer tools"]
+  },
+  {
+    id: "blog-new-8",
+    slug: "ai-headline-generator-click-worthy-titles",
+    title: "AI Headline Generator: Create Click-Worthy Titles That Convert",
+    excerpt: "Generate compelling headlines for articles, ads, and emails using AI. Learn headline writing formulas that drive clicks and engagement.",
+    content: `
+## The Power of a Great Headline
+
+80% of people read headlines, but only 20% read the full content. A great headline can:
+
+- Increase click-through rates by 500%
+- Improve social media shares
+- Boost email open rates
+- Drive more organic traffic
+
+### Proven Headline Formulas
+
+1. **How-to**: "How to [Achieve Result] in [Time Frame]"
+2. **List**: "[Number] Ways to [Solve Problem]"
+3. **Question**: "Are You Making These [Topic] Mistakes?"
+4. **Urgency**: "Don't [Action] Until You Read This"
+
+## Using Our AI Headline Generator
+
+1. Enter your topic or keyword
+2. Select your content type (blog, ad, email)
+3. Choose tone and style
+4. Get 10+ headline variations
+5. Pick the best one and customize
+
+## Headline Testing Tips
+
+- A/B test different headlines
+- Use power words (free, proven, secret)
+- Keep under 60 characters for SEO
+- Include numbers when possible
+
+*AI Headline Generator requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-08",
+    readTime: "4 min read",
+    tags: ["headline generator", "copywriting", "ai tools", "marketing"]
+  },
+  {
+    id: "blog-new-9",
+    slug: "electricity-cost-calculator-save-money",
+    title: "Electricity Cost Calculator: Track Usage and Save Money",
+    excerpt: "Calculate your electricity costs for any appliance. Learn how to reduce your energy bill with our free electricity cost calculator.",
+    content: `
+## Understanding Electricity Costs
+
+Your electricity bill depends on:
+- **Wattage** of each appliance
+- **Hours of daily use**
+- **Electricity rate** (cost per kWh)
+
+### The Formula
+
+\`\`\`
+Daily Cost = (Watts × Hours) / 1000 × Rate per kWh
+Monthly Cost = Daily Cost × 30
+\`\`\`
+
+## Common Appliance Costs
+
+| Appliance | Watts | Daily Hours | Monthly Cost |
+|-----------|-------|-------------|--------------|
+| LED Bulb | 10W | 8h | $0.24 |
+| Laptop | 65W | 8h | $1.56 |
+| AC Unit | 1500W | 6h | $27.00 |
+| Refrigerator | 150W | 24h | $10.80 |
+
+## Energy Saving Tips
+
+- Switch to LED lighting
+- Use smart power strips
+- Set AC to 78°F in summer
+- Run appliances during off-peak hours
+- Unplug devices when not in use
+
+*Free to use — calculate costs for any appliance instantly.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-07",
+    readTime: "3 min read",
+    tags: ["electricity calculator", "energy cost", "save money", "utility bills"]
+  },
+  {
+    id: "blog-new-10",
+    slug: "ai-video-script-writer-youtube",
+    title: "AI Video Script Writer: Create YouTube Scripts That Engage",
+    excerpt: "Generate professional video scripts for YouTube, TikTok, and presentations. Learn script writing techniques that keep viewers watching.",
+    content: `
+## Video Script Structure
+
+Every great video script follows a proven structure:
+
+### The Hook (First 5 Seconds)
+- Ask a provocative question
+- State a surprising fact
+- Promise a specific outcome
+
+### The Body
+- Break content into clear sections
+- Use transitions between topics
+- Include B-roll suggestions
+- Add engagement prompts ("Comment below")
+
+### The Close
+- Summarize key takeaways
+- Include a clear CTA
+- Tease next video content
+
+## Using Our AI Script Writer
+
+1. Enter your video topic
+2. Set target length (short, medium, long)
+3. Choose platform (YouTube, TikTok, Instagram)
+4. Generate and customize your script
+
+## Script Writing Best Practices
+
+- Write conversationally, not academically
+- Use short sentences for clarity
+- Include timestamps for editing
+- Add visual cues for B-roll
+- Keep paragraphs to 2-3 sentences
+
+*AI Video Script Writer requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-06",
+    readTime: "5 min read",
+    tags: ["video script", "youtube", "content creation", "ai tools"]
+  },
+  {
+    id: "blog-new-11",
+    slug: "body-fat-calculator-health-fitness",
+    title: "Body Fat Calculator: Measure Your Body Composition Accurately",
+    excerpt: "Calculate your body fat percentage using multiple methods. Understand healthy body fat ranges and track your fitness progress.",
+    content: `
+## Why Body Fat Percentage Matters
+
+Unlike BMI, body fat percentage distinguishes between fat and muscle mass, giving you a more accurate picture of your health.
+
+### Healthy Body Fat Ranges
+
+| Category | Men | Women |
+|----------|-----|-------|
+| Essential | 2-5% | 10-13% |
+| Athletic | 6-13% | 14-20% |
+| Fitness | 14-17% | 21-24% |
+| Acceptable | 18-24% | 25-31% |
+| Obese | 25%+ | 32%+ |
+
+## Measurement Methods
+
+Our calculator uses the **Navy Method**:
+- Measure neck, waist, and hip circumference
+- Enter your height
+- Get estimated body fat percentage
+
+## Tips for Reducing Body Fat
+
+- Maintain a moderate calorie deficit
+- Prioritize protein intake (1g per lb bodyweight)
+- Strength train 3-4 times per week
+- Get 7-9 hours of sleep
+- Manage stress levels
+
+*Free health tool — no signup required.*
+    `,
+    category: "health",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-05",
+    readTime: "4 min read",
+    tags: ["body fat", "fitness", "health calculator", "body composition"]
+  },
+  {
+    id: "blog-new-12",
+    slug: "tailwind-css-converter-utility-classes",
+    title: "Tailwind CSS Converter: Transform Regular CSS to Utility Classes",
+    excerpt: "Convert traditional CSS to Tailwind utility classes instantly. Speed up your development workflow with our free conversion tool.",
+    content: `
+## Why Convert to Tailwind CSS?
+
+Tailwind CSS has become the go-to framework for modern web development:
+
+- **Faster development** — no context switching
+- **Smaller bundles** — only used classes ship
+- **Consistent design** — built-in design system
+- **Easy maintenance** — no custom CSS files
+
+### How the Converter Works
+
+1. Paste your CSS code
+2. Click "Convert to Tailwind"
+3. Get equivalent utility classes
+4. Copy and use in your HTML
+
+## Common Conversions
+
+| CSS | Tailwind |
+|-----|----------|
+| \`display: flex\` | \`flex\` |
+| \`padding: 1rem\` | \`p-4\` |
+| \`margin-top: 0.5rem\` | \`mt-2\` |
+| \`font-size: 1.25rem\` | \`text-xl\` |
+| \`border-radius: 0.5rem\` | \`rounded-lg\` |
+
+## Best Practices
+
+- Use @apply for repeated utility combinations
+- Leverage Tailwind's responsive prefixes
+- Customize your tailwind.config.js for brand colors
+- Use the JIT compiler for best performance
+
+*Free developer tool — no signup required.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-04",
+    readTime: "4 min read",
+    tags: ["tailwind css", "css converter", "web development", "frontend"]
+  },
+  {
+    id: "blog-new-13",
+    slug: "macro-calculator-nutrition-planning",
+    title: "Macro Calculator: Plan Your Perfect Nutrition Split",
+    excerpt: "Calculate your ideal macronutrient ratios for weight loss, muscle gain, or maintenance. Get personalized protein, carb, and fat targets.",
+    content: `
+## Understanding Macronutrients
+
+The three main macronutrients are:
+- **Protein** — 4 calories per gram, builds muscle
+- **Carbohydrates** — 4 calories per gram, primary energy
+- **Fat** — 9 calories per gram, hormone production
+
+### Popular Macro Splits
+
+| Goal | Protein | Carbs | Fat |
+|------|---------|-------|-----|
+| Weight Loss | 40% | 30% | 30% |
+| Muscle Gain | 30% | 45% | 25% |
+| Maintenance | 30% | 40% | 30% |
+| Keto | 25% | 5% | 70% |
+
+## How Our Calculator Works
+
+1. Enter your stats (age, weight, height, activity)
+2. Select your goal
+3. Get daily calorie target
+4. See macro breakdown in grams
+
+## Tracking Tips
+
+- Use a food scale for accuracy
+- Log meals consistently
+- Focus on hitting protein first
+- Don't stress over small variations
+- Adjust every 2-4 weeks based on progress
+
+*Free health and fitness tool.*
+    `,
+    category: "health",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-03",
+    readTime: "4 min read",
+    tags: ["macro calculator", "nutrition", "diet planning", "fitness"]
+  },
+  {
+    id: "blog-new-14",
+    slug: "hmac-generator-api-security",
+    title: "HMAC Generator: Secure Your API Authentication",
+    excerpt: "Generate HMAC (Hash-based Message Authentication Code) for API security. Learn how HMAC works and why it's essential for secure communication.",
+    content: `
+## What is HMAC?
+
+HMAC combines a cryptographic hash function with a secret key to provide:
+
+- **Message integrity** — detect tampering
+- **Authentication** — verify sender identity
+- **Non-repudiation** — prove message origin
+
+### Supported Algorithms
+
+| Algorithm | Output Length | Security Level |
+|-----------|-------------|----------------|
+| HMAC-MD5 | 128 bits | Low (legacy) |
+| HMAC-SHA1 | 160 bits | Medium |
+| HMAC-SHA256 | 256 bits | High |
+| HMAC-SHA512 | 512 bits | Very High |
+
+## How to Generate HMAC
+
+1. Enter your message or data
+2. Provide your secret key
+3. Select hash algorithm (SHA-256 recommended)
+4. Copy the generated HMAC
+
+## Common Use Cases
+
+- **API Authentication** — sign API requests
+- **Webhook Verification** — validate incoming webhooks
+- **Token Generation** — create secure session tokens
+- **Data Integrity** — verify file transfers
+
+*Free developer tool — processes locally in your browser.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-02",
+    readTime: "5 min read",
+    tags: ["hmac", "api security", "authentication", "cryptography"]
+  },
+  {
+    id: "blog-new-15",
+    slug: "ai-ad-copy-generator-marketing",
+    title: "AI Ad Copy Generator: Write High-Converting Ad Copy",
+    excerpt: "Generate compelling ad copy for Google Ads, Facebook Ads, and more using AI. Learn copywriting formulas that drive clicks and conversions.",
+    content: `
+## The Science of Ad Copy
+
+Great ad copy follows proven psychological principles:
+
+- **AIDA** — Attention, Interest, Desire, Action
+- **PAS** — Problem, Agitation, Solution
+- **FAB** — Features, Advantages, Benefits
+
+### Using Our AI Ad Copy Generator
+
+1. Enter your product or service
+2. Define your target audience
+3. Select ad platform (Google, Facebook, etc.)
+4. Choose copy length and style
+5. Generate multiple variations
+
+## Ad Copy by Platform
+
+### Google Ads
+- Headlines: 30 characters max
+- Descriptions: 90 characters max
+- Include keywords naturally
+- Use numbers and statistics
+
+### Facebook Ads
+- Primary text: 125 characters ideal
+- Headline: 27 characters ideal
+- Use emotional triggers
+- Include social proof
+
+## A/B Testing Tips
+
+- Test one variable at a time
+- Run tests for at least 7 days
+- Use statistical significance calculators
+- Focus on CTR and conversion rate
+
+*AI Ad Copy Generator requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-02-01",
+    readTime: "5 min read",
+    tags: ["ad copy", "marketing", "ai tools", "copywriting"]
+  },
+  {
+    id: "blog-new-16",
+    slug: "css-gradient-text-generator",
+    title: "CSS Gradient Text Generator: Create Stunning Text Effects",
+    excerpt: "Generate beautiful gradient text effects with CSS. Copy-paste ready code for eye-catching headlines on your website.",
+    content: `
+## How CSS Gradient Text Works
+
+CSS gradient text uses a combination of properties:
+
+\`\`\`css
+.gradient-text {
+  background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+\`\`\`
+
+### Popular Gradient Combinations
+
+| Name | Colors | Use Case |
+|------|--------|----------|
+| Sunset | #ff6b6b → #ffd93d | Warm, inviting |
+| Ocean | #2193b0 → #6dd5ed | Professional |
+| Purple Haze | #7b2ff7 → #de1d8d | Creative |
+| Forest | #11998e → #38ef7d | Nature, health |
+
+## Using Our Generator
+
+1. Choose starting and ending colors
+2. Set gradient direction
+3. Preview in real-time
+4. Copy the CSS code
+5. Paste into your stylesheet
+
+## Browser Support
+
+Gradient text is supported in all modern browsers. For older browsers, add a fallback color.
+
+*Free design tool — no signup required.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-31",
+    readTime: "3 min read",
+    tags: ["css gradient", "text effects", "web design", "css tools"]
+  },
+  {
+    id: "blog-new-17",
+    slug: "find-and-replace-text-online",
+    title: "Find and Replace Text Online: Bulk Text Editing Made Easy",
+    excerpt: "Search and replace text across large documents instantly. Support for regex, case-sensitive matching, and bulk operations.",
+    content: `
+## When You Need Find and Replace
+
+- Updating brand names across documents
+- Fixing repeated typos
+- Changing URLs or file paths
+- Converting date formats
+- Bulk email template customization
+
+### How to Use Our Tool
+
+1. Paste your text in the input area
+2. Enter the search term
+3. Enter the replacement text
+4. Choose options (case-sensitive, regex, whole word)
+5. Click Replace All or replace one at a time
+
+## Advanced: Using Regex
+
+Regular expressions allow powerful pattern matching:
+
+| Pattern | Matches |
+|---------|---------|
+| \\b\\w+@\\w+\\.\\w+ | Email addresses |
+| \\d{3}-\\d{4} | Phone patterns |
+| https?://\\S+ | URLs |
+
+## Pro Tips
+
+- Preview changes before applying
+- Use whole word matching to avoid partial replacements
+- Save commonly used search patterns
+- Export results for documentation
+
+*Free text tool — works entirely in your browser.*
+    `,
+    category: "text",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-30",
+    readTime: "3 min read",
+    tags: ["find replace", "text editing", "bulk editing", "regex"]
+  },
+  {
+    id: "blog-new-18",
+    slug: "ai-linkedin-post-generator",
+    title: "AI LinkedIn Post Generator: Build Your Professional Brand",
+    excerpt: "Create engaging LinkedIn posts that build your professional brand and grow your network. AI-powered content for maximum reach.",
+    content: `
+## LinkedIn Content That Gets Engagement
+
+LinkedIn's algorithm favors:
+- **Personal stories** with professional lessons
+- **Data-driven insights** with visual elements
+- **Controversial opinions** (professionally stated)
+- **How-to content** with actionable tips
+
+### Post Structure That Works
+
+1. **Hook** — First line grabs attention
+2. **Story/Context** — Share your experience
+3. **Insight** — What you learned
+4. **Takeaway** — Actionable advice
+5. **CTA** — Ask a question or encourage comments
+
+## Using Our AI Post Generator
+
+1. Enter your topic or experience
+2. Choose post style (story, insight, listicle)
+3. Set professional tone level
+4. Generate and customize
+5. Add relevant hashtags
+
+## LinkedIn Best Practices
+
+- Post 3-5 times per week
+- Engage with comments in first hour
+- Use 3-5 relevant hashtags
+- Include line breaks for readability
+- Tag relevant connections sparingly
+
+*AI LinkedIn Post Generator requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-29",
+    readTime: "4 min read",
+    tags: ["linkedin", "professional branding", "ai tools", "social media"]
+  },
+  {
+    id: "blog-new-19",
+    slug: "color-opacity-calculator-rgba",
+    title: "Color Opacity Calculator: Master RGBA and Transparent Colors",
+    excerpt: "Calculate color opacity values for CSS. Convert between hex, RGB, and RGBA with precise transparency control.",
+    content: `
+## Understanding Color Opacity
+
+Opacity controls how transparent a color appears. It ranges from:
+- **0** — fully transparent
+- **0.5** — 50% visible
+- **1** — fully opaque
+
+### CSS Opacity Methods
+
+**RGBA**:
+\`\`\`css
+background: rgba(255, 87, 51, 0.5);
+\`\`\`
+
+**Hex with Alpha**:
+\`\`\`css
+background: #FF573380; /* 50% opacity */
+\`\`\`
+
+**HSL with Alpha**:
+\`\`\`css
+background: hsla(11, 100%, 60%, 0.5);
+\`\`\`
+
+## Common Opacity Values
+
+| Hex Alpha | Decimal | Percentage |
+|-----------|---------|------------|
+| FF | 1.0 | 100% |
+| CC | 0.8 | 80% |
+| 80 | 0.5 | 50% |
+| 33 | 0.2 | 20% |
+| 00 | 0.0 | 0% |
+
+## Use Cases
+
+- Glass effect overlays
+- Hover state backgrounds
+- Modal backdrop dimming
+- Watermark text
+- Layered design elements
+
+*Free design tool — instant calculations.*
+    `,
+    category: "image",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-28",
+    readTime: "3 min read",
+    tags: ["color opacity", "rgba", "css colors", "design tools"]
+  },
+  {
+    id: "blog-new-20",
+    slug: "env-file-generator-developer-guide",
+    title: ".env File Generator: Manage Environment Variables Like a Pro",
+    excerpt: "Generate and manage .env files for your projects. Learn best practices for handling environment variables securely.",
+    content: `
+## What Are Environment Variables?
+
+Environment variables store configuration outside your code:
+
+- API keys and secrets
+- Database connection strings
+- Feature flags
+- Environment-specific settings
+
+### .env File Format
+
+\`\`\`env
+DATABASE_URL=postgres://user:pass@localhost:5432/db
+API_KEY=your_secret_key_here
+NODE_ENV=development
+PORT=3000
+\`\`\`
+
+## Using Our .env Generator
+
+1. Add key-value pairs through the form
+2. Set descriptions for documentation
+3. Generate .env and .env.example files
+4. Download both files
+
+## Security Best Practices
+
+- **Never commit .env files** to version control
+- Add .env to your .gitignore
+- Use .env.example for documentation (without real values)
+- Rotate secrets regularly
+- Use different keys for dev/staging/production
+
+## Framework-Specific Notes
+
+| Framework | Prefix | File |
+|-----------|--------|------|
+| React/Vite | VITE_ | .env |
+| Next.js | NEXT_PUBLIC_ | .env.local |
+| Node.js | (none) | .env |
+
+*Free developer tool — works entirely in your browser.*
+    `,
+    category: "developer",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-27",
+    readTime: "4 min read",
+    tags: ["env file", "environment variables", "developer tools", "security"]
+  },
+  {
+    id: "blog-new-21",
+    slug: "markup-calculator-business-pricing",
+    title: "Markup Calculator: Set the Right Price for Your Products",
+    excerpt: "Calculate markup and selling price from cost and desired profit margin. Essential tool for retailers, freelancers, and business owners.",
+    content: `
+## Markup vs. Margin — What's the Difference?
+
+These are often confused but are fundamentally different:
+
+- **Markup** = (Selling Price - Cost) / Cost × 100
+- **Margin** = (Selling Price - Cost) / Selling Price × 100
+
+### Quick Comparison
+
+| Cost | Markup | Margin | Selling Price |
+|------|--------|--------|---------------|
+| $100 | 50% | 33.3% | $150 |
+| $100 | 100% | 50% | $200 |
+| $100 | 200% | 66.7% | $300 |
+
+## How to Use Our Calculator
+
+1. Enter your product cost
+2. Enter desired markup percentage
+3. See selling price and profit margin
+4. Or work backwards from selling price to find markup
+
+## Industry Standard Markups
+
+| Industry | Typical Markup |
+|----------|---------------|
+| Grocery | 15-25% |
+| Clothing | 100-300% |
+| Restaurants | 200-400% |
+| Software/SaaS | 500-1000% |
+| Jewelry | 100-300% |
+
+*Free business tool — perfect for pricing strategy.*
+    `,
+    category: "math",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-26",
+    readTime: "3 min read",
+    tags: ["markup calculator", "pricing", "business tools", "profit margin"]
+  },
+  {
+    id: "blog-new-22",
+    slug: "ai-business-name-generator",
+    title: "AI Business Name Generator: Find the Perfect Brand Name",
+    excerpt: "Generate creative and available business names using AI. Get domain availability checks and branding suggestions for your startup.",
+    content: `
+## What Makes a Great Business Name?
+
+The best business names are:
+- **Memorable** — easy to recall
+- **Short** — 1-3 words ideal
+- **Unique** — stands out from competitors
+- **Relevant** — hints at what you do
+- **Domain-available** — .com is still king
+
+### Using Our AI Name Generator
+
+1. Describe your business or product
+2. Select your industry
+3. Choose name style (modern, classic, playful)
+4. Generate 20+ name suggestions
+5. Check domain availability
+
+## Naming Strategies
+
+| Strategy | Example | Best For |
+|----------|---------|----------|
+| Invented | Spotify, Kodak | Tech startups |
+| Descriptive | General Electric | B2B companies |
+| Metaphor | Amazon, Apple | Consumer brands |
+| Founder | Tesla, Disney | Personal brands |
+| Acronym | IBM, BMW | Corporate |
+
+## After Choosing Your Name
+
+1. Check trademark availability
+2. Secure the domain name
+3. Register social media handles
+4. File for trademark protection
+5. Create brand guidelines
+
+*AI Business Name Generator requires a premium subscription.*
+    `,
+    category: "ai",
+    author: "Toolnix Team",
+    publishedAt: "2026-01-25",
+    readTime: "4 min read",
+    tags: ["business name", "branding", "ai tools", "startup"]
+  }
 ];
 
 export const getBlogPostBySlug = (slug: string): BlogPost | undefined => {

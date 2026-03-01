@@ -93,7 +93,7 @@ const AiTextGenerator = () => {
       title="AI Text Generator"
       description="Generate high-quality content with AI. Create blog posts, social media content, emails, stories, and more in seconds."
       category="AI Tools"
-      categoryPath="generators"
+      categoryPath="/category/ai"
       keywords={["AI text generator", "content generator", "AI writing", "copywriting AI"]}
       faqs={faqs}
       howItWorks={howItWorks}
