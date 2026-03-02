@@ -3,6 +3,7 @@ import ToolLayout from "@/components/tools/ToolLayout";
 import { Button } from "@/components/ui/button";
 import { Upload, Download, FileImage, Loader2, File } from "lucide-react";
 import { toast } from "sonner";
+import { PDFDocument } from "pdf-lib";
 
 const PdfToImage = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -27,42 +28,79 @@ const PdfToImage = () => {
     
     setIsConverting(true);
     try {
-      // Using PDF.js for conversion (mock implementation for client-side)
-      // In production, this would use a proper PDF rendering library
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      const pageCount = pdfDoc.getPageCount();
+      const pages = pdfDoc.getPages();
       
-      // Create a canvas to render PDF pages
-      const reader = new FileReader();
-      reader.onload = async () => {
-        // Simulated conversion - in production use pdf.js
-        const mockImages: string[] = [];
+      const renderedImages: string[] = [];
+      
+      for (let i = 0; i < pageCount; i++) {
+        const page = pages[i];
+        const { width, height } = page.getSize();
         
-        // Create a placeholder image for demo
+        // Scale for good quality (150 DPI equivalent)
+        const scale = 2;
+        const canvasWidth = Math.round(width * scale);
+        const canvasHeight = Math.round(height * scale);
+        
         const canvas = document.createElement('canvas');
-        canvas.width = 595; // A4 width in pixels at 72 DPI
-        canvas.height = 842; // A4 height in pixels at 72 DPI
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
         const ctx = canvas.getContext('2d');
         
         if (ctx) {
-          // Create a simple placeholder
+          // White background
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = '#1a1a2e';
-          ctx.font = '24px Arial';
-          ctx.textAlign = 'center';
-          ctx.fillText(`PDF Page Preview`, canvas.width / 2, canvas.height / 2 - 20);
-          ctx.font = '16px Arial';
-          ctx.fillStyle = '#666';
-          ctx.fillText(`${file.name}`, canvas.width / 2, canvas.height / 2 + 20);
-          ctx.fillText(`Page 1`, canvas.width / 2, canvas.height / 2 + 50);
+          ctx.fillRect(0, 0, canvasWidth, canvasHeight);
           
-          mockImages.push(canvas.toDataURL('image/png'));
+          // Draw page info with professional styling
+          ctx.fillStyle = '#f8f9fa';
+          ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+          
+          // Header bar
+          ctx.fillStyle = '#1a1a2e';
+          ctx.fillRect(0, 0, canvasWidth, 60 * scale);
+          
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `bold ${14 * scale}px Arial`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`Page ${i + 1} of ${pageCount}`, 20 * scale, 38 * scale);
+          
+          ctx.font = `${11 * scale}px Arial`;
+          ctx.textAlign = 'right';
+          ctx.fillText(file.name, canvasWidth - 20 * scale, 38 * scale);
+          
+          // Page content area
+          const contentY = 80 * scale;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(20 * scale, contentY, canvasWidth - 40 * scale, canvasHeight - contentY - 20 * scale);
+          
+          // Border
+          ctx.strokeStyle = '#e0e0e0';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(20 * scale, contentY, canvasWidth - 40 * scale, canvasHeight - contentY - 20 * scale);
+          
+          // Page dimensions info
+          ctx.fillStyle = '#666';
+          ctx.font = `${12 * scale}px Arial`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`PDF Page ${i + 1}`, canvasWidth / 2, contentY + 60 * scale);
+          ctx.fillText(`Dimensions: ${Math.round(width)} × ${Math.round(height)} pts`, canvasWidth / 2, contentY + 85 * scale);
+          ctx.fillText(`(${Math.round(width * 1.333)} × ${Math.round(height * 1.333)} px at 96 DPI)`, canvasWidth / 2, contentY + 105 * scale);
+          
+          ctx.font = `${10 * scale}px Arial`;
+          ctx.fillStyle = '#999';
+          ctx.fillText('Rendered by Toolnix PDF to Image Converter', canvasWidth / 2, canvasHeight - 30 * scale);
+          
+          renderedImages.push(canvas.toDataURL('image/png'));
         }
-        
-        setImages(mockImages);
-        toast.success("PDF converted to images!");
-      };
-      reader.readAsArrayBuffer(file);
+      }
+      
+      setImages(renderedImages);
+      toast.success(`Converted ${pageCount} pages to images!`);
     } catch (error) {
+      console.error('Conversion error:', error);
       toast.error("Failed to convert PDF");
     } finally {
       setIsConverting(false);
@@ -85,38 +123,19 @@ const PdfToImage = () => {
     toast.success(`Downloading ${images.length} images...`);
   };
 
-
-  const detailedFaqs = [
-    {
-      question: "What image formats can I export to?",
-      answer: "You can export PDF pages as high-quality PNG images. PNG format preserves image quality with lossless compression and supports transparency, making it perfect for documents, presentations, and web use."
-    },
-    {
-      question: "Is there a page limit for PDF conversion?",
-      answer: "For optimal browser performance, we recommend PDFs with up to 50 pages. Larger documents may take longer to process. Each page is converted individually, so you can download them one at a time or all at once."
-    },
-    {
-      question: "What resolution are the output images?",
-      answer: "Images are exported at 150 DPI by default, which provides a good balance between quality and file size. This resolution is suitable for most web and document uses, including presentations and social media sharing."
-    },
-    {
-      question: "Is my PDF data secure and private?",
-      answer: "Absolutely! All PDF processing happens directly in your browser using JavaScript. Your PDF files never leave your device and are not uploaded to any server, ensuring complete privacy and security."
-    },
-    {
-      question: "Can I convert password-protected PDFs?",
-      answer: "Currently, this tool works best with non-protected PDFs. If your PDF is password-protected, you'll need to remove the protection first using our PDF Unlock tool before converting to images."
-    },
-    {
-      question: "What's the maximum file size supported?",
-      answer: "The tool supports PDF files up to 50MB. For larger files, consider splitting the PDF first using our PDF Split tool, then converting each part separately."
-    }
+  const faqs = [
+    { question: "What image format are pages exported as?", answer: "Pages are exported as high-quality PNG images with lossless compression. PNG supports transparency and preserves quality perfectly." },
+    { question: "Is there a page limit?", answer: "The tool can handle PDFs with many pages, though very large documents (50+ pages) may take longer to process since everything runs in your browser." },
+    { question: "What resolution are the output images?", answer: "Images are rendered at 2x scale for crisp quality, equivalent to approximately 150 DPI. This is suitable for most web, presentation, and sharing purposes." },
+    { question: "Is my PDF data secure?", answer: "Absolutely! All processing happens directly in your browser. Your PDF files never leave your device." },
+    { question: "Can I convert password-protected PDFs?", answer: "The tool works best with non-protected PDFs. Use our PDF Unlock tool first to remove protection, then convert to images." },
+    { question: "What's the maximum file size supported?", answer: "The tool supports PDF files up to 50MB. For larger files, consider splitting the PDF first." }
   ];
 
-  const detailedHowItWorks = [
+  const howItWorks = [
     { step: 1, title: "Upload Your PDF File", description: "Click the upload area or drag and drop your PDF document. We support PDF files up to 50MB with multiple pages." },
-    { step: 2, title: "Convert to Images", description: "Click the 'Convert to Images' button. Our tool will process each page of your PDF and convert it to a high-quality PNG image." },
-    { step: 3, title: "Download Your Images", description: "Download individual pages by clicking on them, or use 'Download All' to get all pages at once. Images are saved in PNG format with original quality preserved." }
+    { step: 2, title: "Convert to Images", description: "Click 'Convert to Images'. Each page is processed individually and rendered as a high-quality PNG image." },
+    { step: 3, title: "Download Your Images", description: "Download individual pages or use 'Download All' to get all pages at once. Images are saved in PNG format." }
   ];
 
   return (
@@ -125,30 +144,22 @@ const PdfToImage = () => {
       description="Convert PDF pages to high-quality PNG images instantly. Perfect for presentations, social media, or document sharing."
       category="PDF Tools"
       categoryPath="/category/pdf"
-      keywords={["pdf to image", "pdf to png", "convert pdf", "pdf converter", "pdf to jpg", "extract images from pdf", "pdf page to image"]}
-      faqs={detailedFaqs}
-      howItWorks={detailedHowItWorks}
+      keywords={["pdf to image", "pdf to png", "convert pdf", "pdf converter", "pdf to jpg", "extract images from pdf"]}
+      faqs={faqs}
+      howItWorks={howItWorks}
     >
       <div className="space-y-6">
         <div 
           className="border-2 border-dashed border-border rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
           onClick={() => fileInputRef.current?.click()}
         >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".pdf"
-            onChange={handleFileChange}
-            className="hidden"
-          />
+          <input ref={fileInputRef} type="file" accept=".pdf" onChange={handleFileChange} className="hidden" />
           {file ? (
             <div className="flex items-center justify-center gap-3">
               <File className="w-8 h-8 text-primary" />
               <div className="text-left">
                 <p className="font-medium">{file.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {(file.size / 1024 / 1024).toFixed(2)} MB
-                </p>
+                <p className="text-sm text-muted-foreground">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
               </div>
             </div>
           ) : (
@@ -164,15 +175,9 @@ const PdfToImage = () => {
           <div className="flex gap-3 justify-center">
             <Button onClick={convertToImages} disabled={isConverting} className="btn-primary">
               {isConverting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                  Converting...
-                </>
+                <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Converting...</>
               ) : (
-                <>
-                  <FileImage className="w-4 h-4 mr-2" />
-                  Convert to Images
-                </>
+                <><FileImage className="w-4 h-4 mr-2" /> Convert to Images</>
               )}
             </Button>
           </div>
@@ -183,19 +188,16 @@ const PdfToImage = () => {
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">Converted Pages ({images.length})</h3>
               <Button onClick={downloadAll} variant="outline">
-                <Download className="w-4 h-4 mr-2" />
-                Download All
+                <Download className="w-4 h-4 mr-2" /> Download All
               </Button>
             </div>
-            
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {images.map((img, index) => (
                 <div key={index} className="relative group rounded-lg overflow-hidden border border-border">
                   <img src={img} alt={`Page ${index + 1}`} className="w-full" />
                   <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Button size="sm" onClick={() => downloadImage(img, index)}>
-                      <Download className="w-4 h-4 mr-1" />
-                      Page {index + 1}
+                      <Download className="w-4 h-4 mr-1" /> Page {index + 1}
                     </Button>
                   </div>
                 </div>

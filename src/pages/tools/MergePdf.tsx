@@ -3,6 +3,7 @@ import ToolLayout from "@/components/tools/ToolLayout";
 import { Button } from "@/components/ui/button";
 import { Upload, Download, FileText, Loader2, GripVertical, X, Plus } from "lucide-react";
 import { toast } from "sonner";
+import { PDFDocument } from "pdf-lib";
 
 interface PdfFile {
   id: string;
@@ -14,7 +15,7 @@ interface PdfFile {
 const MergePdf = () => {
   const [files, setFiles] = useState<PdfFile[]>([]);
   const [isMerging, setIsMerging] = useState(false);
-  const [mergedPdf, setMergedPdf] = useState<string | null>(null);
+  const [mergedPdfBlob, setMergedPdfBlob] = useState<Blob | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,23 +34,22 @@ const MergePdf = () => {
     }));
     
     setFiles(prev => [...prev, ...newFiles]);
-    setMergedPdf(null);
+    setMergedPdfBlob(null);
+    if (e.target) e.target.value = '';
   };
 
   const removeFile = (id: string) => {
     setFiles(prev => prev.filter(f => f.id !== id));
-    setMergedPdf(null);
+    setMergedPdfBlob(null);
   };
 
   const moveFile = (index: number, direction: 'up' | 'down') => {
     const newFiles = [...files];
     const newIndex = direction === 'up' ? index - 1 : index + 1;
-    
     if (newIndex < 0 || newIndex >= files.length) return;
-    
     [newFiles[index], newFiles[newIndex]] = [newFiles[newIndex], newFiles[index]];
     setFiles(newFiles);
-    setMergedPdf(null);
+    setMergedPdfBlob(null);
   };
 
   const mergePdfs = async () => {
@@ -60,53 +60,50 @@ const MergePdf = () => {
     
     setIsMerging(true);
     try {
-      // In production, this would use pdf-lib or similar library
-      // For demo, we create a simulated merged file
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const mergedPdf = await PDFDocument.create();
       
-      // Create a mock merged PDF (data URL)
-      const mockPdfContent = btoa('Mock merged PDF content');
-      setMergedPdf(`data:application/pdf;base64,${mockPdfContent}`);
+      for (const pdfFile of files) {
+        const arrayBuffer = await pdfFile.file.arrayBuffer();
+        const pdf = await PDFDocument.load(arrayBuffer);
+        const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+        copiedPages.forEach((page) => mergedPdf.addPage(page));
+      }
       
+      const mergedPdfBytes = await mergedPdf.save();
+      const blob = new Blob([mergedPdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      setMergedPdfBlob(blob);
       toast.success("PDFs merged successfully!");
     } catch (error) {
-      toast.error("Failed to merge PDFs");
+      console.error('Merge error:', error);
+      toast.error("Failed to merge PDFs. Please ensure all files are valid PDFs.");
     } finally {
       setIsMerging(false);
     }
   };
 
   const downloadMerged = () => {
-    if (!mergedPdf) return;
-    
+    if (!mergedPdfBlob) return;
+    const url = URL.createObjectURL(mergedPdfBlob);
     const link = document.createElement('a');
-    link.href = mergedPdf;
+    link.href = url;
     link.download = 'merged_document.pdf';
-    document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
     toast.success("Merged PDF downloaded!");
   };
 
   const faqs = [
-    {
-      question: "How many PDFs can I merge at once?",
-      answer: "You can merge up to 20 PDF files at once. For larger batches, we recommend merging in groups."
-    },
-    {
-      question: "Will the merged PDF maintain formatting?",
-      answer: "Yes, all original formatting, images, and layouts are preserved in the merged document."
-    },
-    {
-      question: "Can I reorder the PDFs before merging?",
-      answer: "Absolutely! Use the up/down arrows to arrange PDFs in your desired order before merging."
-    }
+    { question: "How many PDFs can I merge at once?", answer: "You can merge up to 20 PDF files at once. All processing happens in your browser for privacy and speed." },
+    { question: "Will the merged PDF maintain formatting?", answer: "Yes, all original formatting, images, fonts, and layouts are perfectly preserved in the merged document using pdf-lib." },
+    { question: "Can I reorder the PDFs before merging?", answer: "Absolutely! Use the up/down arrows to arrange PDFs in your desired order before merging." },
+    { question: "Is there a file size limit?", answer: "Each individual PDF can be up to 50MB. Since processing happens in your browser, very large files may take longer." },
+    { question: "Is my data secure?", answer: "Yes! All merging happens locally in your browser. Your PDF files are never uploaded to any server." }
   ];
 
   const howItWorks = [
-    { step: 1, title: "Add PDFs", description: "Upload multiple PDF files to merge" },
-    { step: 2, title: "Arrange Order", description: "Drag or use arrows to reorder files" },
-    { step: 3, title: "Merge & Download", description: "Click merge and download your combined PDF" }
+    { step: 1, title: "Upload PDF Files", description: "Click or drag and drop multiple PDF files. You can add as many as you need." },
+    { step: 2, title: "Arrange Order", description: "Use the arrow buttons to reorder your PDFs. The final document will follow this sequence." },
+    { step: 3, title: "Merge & Download", description: "Click 'Merge PDFs' and download your combined document instantly." }
   ];
 
   return (
@@ -115,7 +112,7 @@ const MergePdf = () => {
       description="Combine multiple PDF documents into a single file. Easily reorder pages and create consolidated documents."
       category="PDF Tools"
       categoryPath="/category/pdf"
-      keywords={["merge pdf", "combine pdf", "join pdf", "pdf combiner"]}
+      keywords={["merge pdf", "combine pdf", "join pdf", "pdf combiner", "merge pdf online", "combine pdf files"]}
       faqs={faqs}
       howItWorks={howItWorks}
     >
@@ -143,53 +140,23 @@ const MergePdf = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">Files to Merge ({files.length})</h3>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <Plus className="w-4 h-4 mr-1" />
-                Add More
+              <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
+                <Plus className="w-4 h-4 mr-1" /> Add More
               </Button>
             </div>
-            
             <div className="space-y-2">
               {files.map((file, index) => (
-                <div 
-                  key={file.id}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 border border-border"
-                >
-                  <GripVertical className="w-5 h-5 text-muted-foreground cursor-grab" />
+                <div key={file.id} className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 border border-border">
+                  <GripVertical className="w-5 h-5 text-muted-foreground" />
                   <FileText className="w-5 h-5 text-primary" />
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate">{file.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {(file.size / 1024 / 1024).toFixed(2)} MB
-                    </p>
+                    <p className="text-xs text-muted-foreground">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => moveFile(index, 'up')}
-                      disabled={index === 0}
-                    >
-                      ↑
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => moveFile(index, 'down')}
-                      disabled={index === files.length - 1}
-                    >
-                      ↓
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeFile(file.id)}
-                      className="text-destructive hover:text-destructive"
-                    >
+                    <Button variant="ghost" size="sm" onClick={() => moveFile(index, 'up')} disabled={index === 0}>↑</Button>
+                    <Button variant="ghost" size="sm" onClick={() => moveFile(index, 'down')} disabled={index === files.length - 1}>↓</Button>
+                    <Button variant="ghost" size="sm" onClick={() => removeFile(file.id)} className="text-destructive hover:text-destructive">
                       <X className="w-4 h-4" />
                     </Button>
                   </div>
@@ -203,30 +170,23 @@ const MergePdf = () => {
           <div className="flex gap-3 justify-center">
             <Button onClick={mergePdfs} disabled={isMerging} className="btn-primary">
               {isMerging ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                  Merging...
-                </>
+                <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Merging...</>
               ) : (
-                <>
-                  <FileText className="w-4 h-4 mr-2" />
-                  Merge PDFs
-                </>
+                <><FileText className="w-4 h-4 mr-2" /> Merge PDFs</>
               )}
             </Button>
           </div>
         )}
 
-        {mergedPdf && (
+        {mergedPdfBlob && (
           <div className="p-6 rounded-xl bg-primary/10 border border-primary/20 text-center">
             <FileText className="w-12 h-12 mx-auto text-primary mb-3" />
             <h3 className="text-lg font-semibold mb-2">PDF Merged Successfully!</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Your {files.length} PDF files have been combined into one document.
+            <p className="text-sm text-muted-foreground mb-2">
+              {files.length} PDF files combined • {(mergedPdfBlob.size / 1024 / 1024).toFixed(2)} MB
             </p>
             <Button onClick={downloadMerged} className="btn-primary">
-              <Download className="w-4 h-4 mr-2" />
-              Download Merged PDF
+              <Download className="w-4 h-4 mr-2" /> Download Merged PDF
             </Button>
           </div>
         )}
