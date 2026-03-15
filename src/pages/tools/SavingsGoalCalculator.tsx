@@ -89,7 +89,7 @@ const SavingsGoalCalculator = () => {
       <Helmet>
         <title>Savings Goal Calculator - Plan Your Financial Goals | Toolnix</title>
         <meta name="description" content="Calculate how long it takes to reach your savings goal or how much you need to save monthly. Free savings calculator with compound interest." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/tools/savings-goal-calculator" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools/savings-goal-calculator" />
       </Helmet>
       <ToolLayout
         title="Savings Goal Calculator"

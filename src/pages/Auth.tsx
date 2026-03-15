@@ -87,7 +87,7 @@ const Auth = () => {
     setIsLoading(true);
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `https://www.toolnix.publicvm.com/auth`,
+        redirectTo: `https://toolnix.scalestacktechnologies.online/auth`,
       });
       
       if (error) throw error;

@@ -27,7 +27,7 @@ const Categories = () => {
         <title>All Tool Categories | Toolnix - 200+ Free Online Tools</title>
         <meta name="description" content="Browse all tool categories on Toolnix. Explore text tools, image editors, SEO utilities, developer tools, calculators, converters, and generators - all free!" />
         <meta name="keywords" content="tool categories, text tools, image tools, seo tools, developer tools, calculators, converters, generators, free online tools" />
-        <link rel="canonical" href="https://toolnix.com/categories" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/categories" />
         <script type="application/ld+json">{JSON.stringify(categoriesSchema)}</script>
       </Helmet>
       <Layout>

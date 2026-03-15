@@ -81,10 +81,10 @@ const BlogPost = () => {
         <title>{post.title} | Toolnix Blog</title>
         <meta name="description" content={post.excerpt} />
         <meta name="keywords" content={post.tags.join(", ")} />
-        <link rel="canonical" href={`https://www.toolnix.publicvm.com/blog/${post.slug}`} />
+        <link rel="canonical" href={`https://toolnix.scalestacktechnologies.online/blog/${post.slug}`} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />
-        <meta property="og:url" content={`https://www.toolnix.publicvm.com/blog/${post.slug}`} />
+        <meta property="og:url" content={`https://toolnix.scalestacktechnologies.online/blog/${post.slug}`} />
         <meta property="og:type" content="article" />
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.excerpt} />

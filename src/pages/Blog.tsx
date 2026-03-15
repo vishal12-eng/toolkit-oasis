@@ -12,11 +12,11 @@ const Blog = () => {
     "@type": "Blog",
     "name": "Toolnix Blog",
     "description": "Tutorials, guides, and tips for using free online tools. Learn about text manipulation, image editing, SEO optimization, and developer utilities.",
-    "url": "https://www.toolnix.publicvm.com/blog",
+    "url": "https://toolnix.scalestacktechnologies.online/blog",
     "publisher": {
       "@type": "Organization",
       "name": "Toolnix",
-      "url": "https://www.toolnix.publicvm.com"
+      "url": "https://toolnix.scalestacktechnologies.online"
     }
   };
 

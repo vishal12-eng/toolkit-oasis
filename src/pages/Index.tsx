@@ -50,7 +50,7 @@ const Index = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Toolnix - 200+ Online Tools" />
         <meta name="twitter:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online" />
         <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>

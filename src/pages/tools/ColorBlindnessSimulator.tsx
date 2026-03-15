@@ -136,7 +136,7 @@ const ColorBlindnessSimulator = () => {
       <Helmet>
         <title>Color Blindness Simulator - Test Accessibility | Toolnix</title>
         <meta name="description" content="Simulate different types of color blindness to test your designs for accessibility. See how users with color vision deficiency perceive your colors and images." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/tools/color-blindness-simulator" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools/color-blindness-simulator" />
       </Helmet>
       <ToolLayout
         title="Color Blindness Simulator"
