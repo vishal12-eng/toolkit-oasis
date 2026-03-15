@@ -12,12 +12,12 @@ const Categories = () => {
     "@type": "CollectionPage",
     "name": "All Tool Categories - Toolnix",
     "description": "Browse all tool categories on Toolnix including text tools, image tools, SEO tools, developer tools, and more.",
-    "url": "https://toolnix.com/categories",
+    "url": "https://toolnix.scalestacktechnologies.online/categories",
     "hasPart": categories.map(cat => ({
       "@type": "CollectionPage",
       "name": cat.name,
       "description": cat.description,
-      "url": `https://toolnix.com/category/${cat.id}`
+      "url": `https://toolnix.scalestacktechnologies.online/category/${cat.id}`
     }))
   };
 
