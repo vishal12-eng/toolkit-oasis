@@ -99,7 +99,7 @@ const ToolLayout = ({
     "author": {
       "@type": "Organization",
       "name": "Toolnix",
-      "url": "https://www.toolnix.publicvm.com"
+      "url": "https://toolnix.scalestacktechnologies.online"
     },
     "datePublished": "2024-01-01",
     "dateModified": new Date().toISOString().split('T')[0]
