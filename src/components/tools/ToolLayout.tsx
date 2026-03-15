@@ -168,7 +168,7 @@ const ToolLayout = ({
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${title} - Free Online Tool`} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content="https://www.toolnix.publicvm.com/og-image.png" />
+        <meta name="twitter:image" content="https://toolnix.scalestacktechnologies.online/og-image.png" />
         
         {/* Article metadata */}
         <meta property="article:section" content={category} />
