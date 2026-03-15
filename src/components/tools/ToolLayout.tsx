@@ -154,7 +154,7 @@ const ToolLayout = ({
         <title>{title} - Free Online Tool | Toolnix</title>
         <meta name="description" content={`${description}. Free, fast, and easy to use ${title.toLowerCase()} with no signup required.`} />
         <meta name="keywords" content={keywords.join(", ")} />
-        <link rel="canonical" href={`https://www.toolnix.publicvm.com${toolSlug}`} />
+        <link rel="canonical" href={`https://toolnix.scalestacktechnologies.online${toolSlug}`} />
         
         {/* Open Graph */}
         <meta property="og:title" content={`${title} - Free Online Tool | Toolnix`} />
