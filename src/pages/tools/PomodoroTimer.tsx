@@ -12,7 +12,7 @@ const PomodoroTimer = () => {
   const [mode, setMode] = useState<"work" | "break">("work");
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isRunning && seconds > 0) {
       interval = setInterval(() => setSeconds(prev => prev - 1), 1000);
     } else if (seconds === 0 && isRunning) {

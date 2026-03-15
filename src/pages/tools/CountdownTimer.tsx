@@ -15,7 +15,7 @@ const CountdownTimer = () => {
   const [isRunning, setIsRunning] = useState(false);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isRunning && totalSeconds > 0) {
       interval = setInterval(() => setTotalSeconds(prev => prev - 1), 1000);
     } else if (totalSeconds === 0 && isRunning) {
