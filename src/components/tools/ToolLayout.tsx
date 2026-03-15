@@ -86,7 +86,7 @@ const ToolLayout = ({
     "@type": "SoftwareApplication",
     "name": title,
     "description": description,
-    "url": `https://www.toolnix.publicvm.com${toolSlug}`,
+    "url": `https://toolnix.scalestacktechnologies.online${toolSlug}`,
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "Any",
     "offers": {
@@ -99,7 +99,7 @@ const ToolLayout = ({
     "author": {
       "@type": "Organization",
       "name": "Toolnix",
-      "url": "https://www.toolnix.publicvm.com"
+      "url": "https://toolnix.scalestacktechnologies.online"
     },
     "datePublished": "2024-01-01",
     "dateModified": new Date().toISOString().split('T')[0]
@@ -121,7 +121,7 @@ const ToolLayout = ({
       "position": index + 1,
       "name": step.title,
       "text": step.description,
-      "url": `https://www.toolnix.publicvm.com${toolSlug}#step-${step.step}`
+      "url": `https://toolnix.scalestacktechnologies.online${toolSlug}#step-${step.step}`
     }))
   };
 
@@ -142,9 +142,9 @@ const ToolLayout = ({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnix.publicvm.com" },
-      { "@type": "ListItem", "position": 2, "name": category, "item": `https://www.toolnix.publicvm.com${categoryPath}` },
-      { "@type": "ListItem", "position": 3, "name": title, "item": `https://www.toolnix.publicvm.com${toolSlug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolnix.scalestacktechnologies.online" },
+      { "@type": "ListItem", "position": 2, "name": category, "item": `https://toolnix.scalestacktechnologies.online${categoryPath}` },
+      { "@type": "ListItem", "position": 3, "name": title, "item": `https://toolnix.scalestacktechnologies.online${toolSlug}` }
     ]
   };
 
@@ -154,21 +154,21 @@ const ToolLayout = ({
         <title>{title} - Free Online Tool | Toolnix</title>
         <meta name="description" content={`${description}. Free, fast, and easy to use ${title.toLowerCase()} with no signup required.`} />
         <meta name="keywords" content={keywords.join(", ")} />
-        <link rel="canonical" href={`https://www.toolnix.publicvm.com${toolSlug}`} />
+        <link rel="canonical" href={`https://toolnix.scalestacktechnologies.online${toolSlug}`} />
         
         {/* Open Graph */}
         <meta property="og:title" content={`${title} - Free Online Tool | Toolnix`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://www.toolnix.publicvm.com${toolSlug}`} />
-        <meta property="og:image" content="https://www.toolnix.publicvm.com/og-image.png" />
+        <meta property="og:url" content={`https://toolnix.scalestacktechnologies.online${toolSlug}`} />
+        <meta property="og:image" content="https://toolnix.scalestacktechnologies.online/og-image.png" />
         <meta property="og:site_name" content="Toolnix" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${title} - Free Online Tool`} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content="https://www.toolnix.publicvm.com/og-image.png" />
+        <meta name="twitter:image" content="https://toolnix.scalestacktechnologies.online/og-image.png" />
         
         {/* Article metadata */}
         <meta property="article:section" content={category} />

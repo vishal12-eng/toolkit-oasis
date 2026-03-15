@@ -1,5 +1,5 @@
 # Toolnix Robots.txt
-# https://www.toolnix.publicvm.com
+# https://toolnix.scalestacktechnologies.online
 
 # Allow all crawlers
 User-agent: *
@@ -36,7 +36,7 @@ User-agent: LinkedInBot
 Allow: /
 
 # XML Sitemap for Search Engines
-Sitemap: https://www.toolnix.publicvm.com/sitemap.xml
+Sitemap: https://toolnix.scalestacktechnologies.online/sitemap.xml
 
 # Host
-Host: https://www.toolnix.publicvm.com
+Host: https://toolnix.scalestacktechnologies.online

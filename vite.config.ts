@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
 
   preview: {
     host: true,
-    allowedHosts: ["www.toolnix.publicvm.com", "toolnix.publicvm.com"],
+    allowedHosts: ["toolnix.scalestacktechnologies.online", "www.toolnix.scalestacktechnologies.online"],
   },
 
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),

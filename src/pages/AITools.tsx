@@ -67,7 +67,7 @@ const AITools = () => {
       <Helmet>
         <title>AI Tools - Premium AI-Powered Features | Toolnix</title>
         <meta name="description" content="Unlock 14 powerful AI tools: Grammar Checker, Summarizer, Code Explainer, Email Writer, and more. Premium features for $9/month." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/ai-tools" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/ai-tools" />
       </Helmet>
 
       {/* Hero Section */}

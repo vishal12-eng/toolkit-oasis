@@ -8,7 +8,7 @@ interface BlogPostSchemaProps {
 
 const BlogPostSchema = ({ post }: BlogPostSchemaProps) => {
   const category = categories.find(c => c.id === post.category);
-  const baseUrl = "https://www.toolnix.publicvm.com";
+  const baseUrl = "https://toolnix.scalestacktechnologies.online";
 
   // Article schema for blog post
   const articleSchema = {

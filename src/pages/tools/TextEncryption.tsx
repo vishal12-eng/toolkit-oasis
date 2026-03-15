@@ -153,7 +153,7 @@ const TextEncryption = () => {
       <Helmet>
         <title>Text Encryption Tool - Encrypt & Decrypt Text | Toolnix</title>
         <meta name="description" content="Encrypt and decrypt text using various methods including XOR, ROT13, Base64, and more. Free online text encryption tool for privacy." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/tools/text-encryption" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools/text-encryption" />
       </Helmet>
       <ToolLayout
         title="Text Encryption Tool"

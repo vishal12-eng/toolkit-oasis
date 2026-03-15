@@ -63,7 +63,7 @@ Each person pays: $${result.perPerson}
       <Helmet>
         <title>Bill Splitter Calculator - Split Bills Fairly | Toolnix</title>
         <meta name="description" content="Split restaurant bills and tips fairly among friends. Calculate per-person costs with custom tip percentages. Free bill splitter tool." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/tools/bill-splitter" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools/bill-splitter" />
       </Helmet>
       <ToolLayout
         title="Bill Splitter"

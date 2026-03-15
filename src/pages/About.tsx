@@ -52,12 +52,12 @@ const About = () => {
     "@type": "AboutPage",
     "name": "About Toolnix",
     "description": "Learn about Toolnix - an online tools platform with 200+ tools for developers, marketers, and everyone.",
-    "url": "https://www.toolnix.publicvm.com/about",
+    "url": "https://toolnix.scalestacktechnologies.online/about",
     "mainEntity": {
       "@type": "Organization",
       "name": "Toolnix",
-      "url": "https://www.toolnix.publicvm.com",
-      "logo": "https://www.toolnix.publicvm.com/logo.png",
+      "url": "https://toolnix.scalestacktechnologies.online",
+      "logo": "https://toolnix.scalestacktechnologies.online/logo.png",
       "description": "Toolnix provides 200+ online tools for text manipulation, image editing, SEO optimization, developer utilities, and more. Most tools are free."
     }
   };
@@ -68,7 +68,7 @@ const About = () => {
         <title>About Toolnix | Online Tools Platform - 200+ Tools</title>
         <meta name="description" content="Learn about Toolnix - an online tools platform with 200+ tools. Most tools are free. AI-powered features require premium." />
         <meta name="keywords" content="about toolnix, online tools, web tools platform, online utilities, text tools, developer tools" />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/about" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/about" />
         <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
       </Helmet>
       <Layout>

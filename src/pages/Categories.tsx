@@ -12,12 +12,12 @@ const Categories = () => {
     "@type": "CollectionPage",
     "name": "All Tool Categories - Toolnix",
     "description": "Browse all tool categories on Toolnix including text tools, image tools, SEO tools, developer tools, and more.",
-    "url": "https://toolnix.com/categories",
+    "url": "https://toolnix.scalestacktechnologies.online/categories",
     "hasPart": categories.map(cat => ({
       "@type": "CollectionPage",
       "name": cat.name,
       "description": cat.description,
-      "url": `https://toolnix.com/category/${cat.id}`
+      "url": `https://toolnix.scalestacktechnologies.online/category/${cat.id}`
     }))
   };
 
@@ -27,7 +27,7 @@ const Categories = () => {
         <title>All Tool Categories | Toolnix - 200+ Free Online Tools</title>
         <meta name="description" content="Browse all tool categories on Toolnix. Explore text tools, image editors, SEO utilities, developer tools, calculators, converters, and generators - all free!" />
         <meta name="keywords" content="tool categories, text tools, image tools, seo tools, developer tools, calculators, converters, generators, free online tools" />
-        <link rel="canonical" href="https://toolnix.com/categories" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/categories" />
         <script type="application/ld+json">{JSON.stringify(categoriesSchema)}</script>
       </Helmet>
       <Layout>

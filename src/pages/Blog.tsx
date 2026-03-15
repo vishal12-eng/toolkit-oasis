@@ -12,11 +12,11 @@ const Blog = () => {
     "@type": "Blog",
     "name": "Toolnix Blog",
     "description": "Tutorials, guides, and tips for using free online tools. Learn about text manipulation, image editing, SEO optimization, and developer utilities.",
-    "url": "https://www.toolnix.publicvm.com/blog",
+    "url": "https://toolnix.scalestacktechnologies.online/blog",
     "publisher": {
       "@type": "Organization",
       "name": "Toolnix",
-      "url": "https://www.toolnix.publicvm.com"
+      "url": "https://toolnix.scalestacktechnologies.online"
     }
   };
 
@@ -31,10 +31,10 @@ const Blog = () => {
         <title>Blog - Tutorials & Guides | Toolnix - Free Online Tools</title>
         <meta name="description" content="Learn how to use 200+ free online tools effectively. Tutorials on text manipulation, JSON formatting, SEO optimization, image editing, and more. No signup required." />
         <meta name="keywords" content="toolnix blog, online tools tutorials, free tools guide, json formatter tutorial, word counter guide, seo tools tips" />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/blog" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/blog" />
         <meta property="og:title" content="Toolnix Blog - Tutorials & Guides for Free Online Tools" />
         <meta property="og:description" content="Learn how to use 200+ free online tools effectively. Tutorials, tips, and guides for developers, marketers, and content creators." />
-        <meta property="og:url" content="https://www.toolnix.publicvm.com/blog" />
+        <meta property="og:url" content="https://toolnix.scalestacktechnologies.online/blog" />
         <script type="application/ld+json">{JSON.stringify(blogSchema)}</script>
       </Helmet>
       <Layout>

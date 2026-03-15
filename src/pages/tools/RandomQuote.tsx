@@ -100,7 +100,7 @@ const RandomQuote = () => {
       <Helmet>
         <title>Random Quote Generator - Daily Inspiration | Toolnix</title>
         <meta name="description" content="Get inspired with random motivational quotes. Browse by category, save favorites, and share wisdom with friends. Free quote generator." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/tools/random-quote" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools/random-quote" />
       </Helmet>
       <ToolLayout
         title="Random Quote Generator"

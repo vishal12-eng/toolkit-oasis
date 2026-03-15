@@ -14,11 +14,11 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Toolnix",
-    "url": "https://www.toolnix.publicvm.com",
+    "url": "https://toolnix.scalestacktechnologies.online",
     "description": "200+ free online tools for developers, marketers, writers, and everyone. No signup required.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://www.toolnix.publicvm.com/search?q={search_term_string}",
+      "target": "https://toolnix.scalestacktechnologies.online/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -28,8 +28,8 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Toolnix",
-    "url": "https://www.toolnix.publicvm.com",
-    "logo": "https://www.toolnix.publicvm.com/logo.png",
+    "url": "https://toolnix.scalestacktechnologies.online",
+    "logo": "https://toolnix.scalestacktechnologies.online/logo.png",
     "sameAs": [
       "https://twitter.com/toolnix",
       "https://github.com/toolnix",
@@ -46,11 +46,11 @@ const Index = () => {
         <meta property="og:title" content="Toolnix - 200+ Online Tools" />
         <meta property="og:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.toolnix.publicvm.com" />
+        <meta property="og:url" content="https://toolnix.scalestacktechnologies.online" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Toolnix - 200+ Online Tools" />
         <meta name="twitter:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online" />
         <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>

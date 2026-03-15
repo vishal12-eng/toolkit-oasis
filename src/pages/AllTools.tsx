@@ -12,7 +12,7 @@ const AllTools = () => {
         <title>All 200+ Online Tools - Complete Directory | Toolnix</title>
         <meta name="description" content="Browse our complete collection of 200+ online tools organized by category. Most tools are free. AI tools require premium." />
         <meta name="keywords" content="all tools, tools directory, online utilities, web tools, text tools, image tools, seo tools, developer tools, calculators, converters, generators" />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/tools" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools" />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">

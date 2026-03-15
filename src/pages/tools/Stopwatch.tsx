@@ -11,7 +11,7 @@ const Stopwatch = () => {
   const [laps, setLaps] = useState<number[]>([]);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isRunning) {
       interval = setInterval(() => setTime(prev => prev + 10), 10);
     }
