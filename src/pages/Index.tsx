@@ -14,11 +14,11 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Toolnix",
-    "url": "https://www.toolnix.publicvm.com",
+    "url": "https://toolnix.scalestacktechnologies.online",
     "description": "200+ free online tools for developers, marketers, writers, and everyone. No signup required.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://www.toolnix.publicvm.com/search?q={search_term_string}",
+      "target": "https://toolnix.scalestacktechnologies.online/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
