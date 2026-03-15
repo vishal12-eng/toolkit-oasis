@@ -142,9 +142,9 @@ const ToolLayout = ({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolnix.publicvm.com" },
-      { "@type": "ListItem", "position": 2, "name": category, "item": `https://www.toolnix.publicvm.com${categoryPath}` },
-      { "@type": "ListItem", "position": 3, "name": title, "item": `https://www.toolnix.publicvm.com${toolSlug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolnix.scalestacktechnologies.online" },
+      { "@type": "ListItem", "position": 2, "name": category, "item": `https://toolnix.scalestacktechnologies.online${categoryPath}` },
+      { "@type": "ListItem", "position": 3, "name": title, "item": `https://toolnix.scalestacktechnologies.online${toolSlug}` }
     ]
   };
 
