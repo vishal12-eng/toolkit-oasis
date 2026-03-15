@@ -145,7 +145,7 @@ const FAQ = () => {
         <title>FAQ - Frequently Asked Questions | Toolnix</title>
         <meta name="description" content="Find answers to common questions about Toolnix. Learn about free vs premium tools, AI features, ads, privacy, and more." />
         <meta name="keywords" content="toolnix faq, help, questions, free tools, premium, ai tools, support" />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/faq" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/faq" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
       <Layout>

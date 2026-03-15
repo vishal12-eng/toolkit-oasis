@@ -53,7 +53,7 @@ const Contact = () => {
       <Helmet>
         <title>Contact Us | Toolnix - Online Tools</title>
         <meta name="description" content="Get in touch with the Toolnix team. Contact us for support, feedback, or partnership opportunities." />
-        <link rel="canonical" href="https://www.toolnix.publicvm.com/contact" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/contact" />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">
