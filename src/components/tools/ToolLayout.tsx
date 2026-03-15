@@ -121,7 +121,7 @@ const ToolLayout = ({
       "position": index + 1,
       "name": step.title,
       "text": step.description,
-      "url": `https://www.toolnix.publicvm.com${toolSlug}#step-${step.step}`
+      "url": `https://toolnix.scalestacktechnologies.online${toolSlug}#step-${step.step}`
     }))
   };
 
