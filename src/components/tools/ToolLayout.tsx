@@ -160,8 +160,8 @@ const ToolLayout = ({
         <meta property="og:title" content={`${title} - Free Online Tool | Toolnix`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://www.toolnix.publicvm.com${toolSlug}`} />
-        <meta property="og:image" content="https://www.toolnix.publicvm.com/og-image.png" />
+        <meta property="og:url" content={`https://toolnix.scalestacktechnologies.online${toolSlug}`} />
+        <meta property="og:image" content="https://toolnix.scalestacktechnologies.online/og-image.png" />
         <meta property="og:site_name" content="Toolnix" />
         
         {/* Twitter Card */}
