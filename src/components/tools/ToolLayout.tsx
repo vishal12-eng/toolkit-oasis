@@ -86,7 +86,7 @@ const ToolLayout = ({
     "@type": "SoftwareApplication",
     "name": title,
     "description": description,
-    "url": `https://www.toolnix.publicvm.com${toolSlug}`,
+    "url": `https://toolnix.scalestacktechnologies.online${toolSlug}`,
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "Any",
     "offers": {
