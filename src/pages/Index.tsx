@@ -28,8 +28,8 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Toolnix",
-    "url": "https://www.toolnix.publicvm.com",
-    "logo": "https://www.toolnix.publicvm.com/logo.png",
+    "url": "https://toolnix.scalestacktechnologies.online",
+    "logo": "https://toolnix.scalestacktechnologies.online/logo.png",
     "sameAs": [
       "https://twitter.com/toolnix",
       "https://github.com/toolnix",
