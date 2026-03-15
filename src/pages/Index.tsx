@@ -46,7 +46,7 @@ const Index = () => {
         <meta property="og:title" content="Toolnix - 200+ Online Tools" />
         <meta property="og:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.toolnix.publicvm.com" />
+        <meta property="og:url" content="https://toolnix.scalestacktechnologies.online" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Toolnix - 200+ Online Tools" />
         <meta name="twitter:description" content="Access 200+ online tools for developers, marketers, and everyone. Most tools are free to use." />
