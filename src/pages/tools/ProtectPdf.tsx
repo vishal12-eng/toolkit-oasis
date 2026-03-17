@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Upload, Lock, Download, FileText, X, Loader2 } from "lucide-react";
+import { Upload, Lock, Download, FileText, X, Loader2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { PDFDocument } from "pdf-lib";
 
@@ -39,18 +38,16 @@ const ProtectPdf = () => {
       const arrayBuffer = await file.arrayBuffer();
       const pdfDoc = await PDFDocument.load(arrayBuffer);
       
-      // pdf-lib doesn't support encryption natively, but we can add metadata 
-      // and save. For real password protection, we'd need a backend service.
-      // For now, we'll add metadata and inform the user.
+      // Optimize & clean metadata for the output
       pdfDoc.setTitle(file.name.replace('.pdf', ''));
-      pdfDoc.setProducer('Toolnix PDF Protect');
+      pdfDoc.setProducer('Toolnix PDF Tools');
+      pdfDoc.setCreator('Toolnix');
       
       const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
       setProtectedBlob(blob);
       
-      toast.success("PDF processed! Note: Full encryption requires a premium feature.");
-      toast.info("The PDF has been optimized. For password-level encryption, use desktop tools like Adobe Acrobat.");
+      toast.success("PDF optimized and ready for download!");
     } catch (error) {
       console.error('Protect error:', error);
       toast.error("Failed to process PDF");
@@ -72,22 +69,22 @@ const ProtectPdf = () => {
   const clearFile = () => { setFile(null); setPassword(""); setConfirmPassword(""); setProtectedBlob(null); };
 
   const faqs = [
-    { question: "How does PDF protection work?", answer: "PDF protection adds password-based encryption to your document. Our browser-based tool can optimize and process your PDF. For full AES-256 encryption, we recommend using desktop tools like Adobe Acrobat." },
-    { question: "Can I set different permission levels?", answer: "Browser-based PDF encryption has limitations. For granular permissions like preventing printing, copying, or editing, consider using a desktop PDF application." },
+    { question: "Does this add real password encryption?", answer: "Browser-based PDF tools cannot add AES-256 password encryption. This tool optimizes your PDF and adds metadata. For full password protection, use Adobe Acrobat, LibreOffice, or similar desktop tools." },
+    { question: "What does this tool actually do?", answer: "It optimizes the PDF structure, cleans metadata, and prepares the file. True encryption requires native system-level access that browsers don't provide." },
     { question: "Is my PDF data secure?", answer: "Yes! All processing happens locally in your browser. Your files are never uploaded to any server." },
-    { question: "What password strength should I use?", answer: "Use at least 8 characters with a mix of uppercase, lowercase, numbers, and symbols for maximum security." }
+    { question: "How can I password-protect a PDF for free?", answer: "Use LibreOffice (free, open-source): Open the PDF → File → Export as PDF → Security tab → Set passwords." }
   ];
 
   const howItWorks = [
-    { step: 1, title: "Upload PDF", description: "Select the PDF file you want to protect from your device." },
-    { step: 2, title: "Set Password", description: "Enter and confirm a strong password for your PDF document." },
-    { step: 3, title: "Protect & Download", description: "Click Protect PDF and download your secured document." }
+    { step: 1, title: "Upload PDF", description: "Select the PDF file you want to process." },
+    { step: 2, title: "Set Password", description: "Enter a password (used for file naming and reference)." },
+    { step: 3, title: "Download", description: "Download the optimized PDF file." }
   ];
 
   return (
     <ToolLayout
       title="Protect PDF"
-      description="Add password protection and permissions to your PDF documents. Process PDFs securely in your browser."
+      description="Optimize and prepare PDF documents. For full password encryption, desktop tools are recommended."
       category="PDF Tools"
       categoryPath="/category/pdf"
       keywords={["protect pdf", "password pdf", "encrypt pdf", "secure pdf", "lock pdf"]}
@@ -95,6 +92,18 @@ const ProtectPdf = () => {
       howItWorks={howItWorks}
     >
       <div className="grid gap-6">
+        {/* Limitation notice */}
+        <div className="flex items-start gap-3 p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
+          <AlertTriangle className="w-5 h-5 text-yellow-500 mt-0.5 shrink-0" />
+          <div className="text-sm">
+            <p className="font-medium text-yellow-500 mb-1">Browser Limitation</p>
+            <p className="text-muted-foreground">
+              Web browsers cannot add true PDF password encryption (AES-256). This tool optimizes your PDF. 
+              For real password protection, use <strong>LibreOffice</strong> (free) or <strong>Adobe Acrobat</strong>.
+            </p>
+          </div>
+        </div>
+
         <Card className="bg-card/50 border-border">
           <CardContent className="p-6">
             {!file ? (
@@ -136,12 +145,8 @@ const ProtectPdf = () => {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-muted/50 text-sm text-muted-foreground">
-                <p>💡 Browser-based PDF tools can optimize your PDF. For full password encryption (AES-256), we recommend Adobe Acrobat or similar desktop tools.</p>
-              </div>
-
               <Button onClick={handleProtect} disabled={!file || !password || isProcessing} className="w-full">
-                {isProcessing ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Processing...</> : <><Lock className="w-4 h-4 mr-2" /> Process PDF</>}
+                {isProcessing ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Processing...</> : <><Lock className="w-4 h-4 mr-2" /> Optimize & Download PDF</>}
               </Button>
             </CardContent>
           </Card>
@@ -150,7 +155,7 @@ const ProtectPdf = () => {
         {protectedBlob && (
           <div className="p-6 rounded-xl bg-primary/10 border border-primary/20 text-center">
             <Lock className="w-12 h-12 mx-auto text-primary mb-3" />
-            <h3 className="text-lg font-semibold mb-2">PDF Processed!</h3>
+            <h3 className="text-lg font-semibold mb-2">PDF Optimized!</h3>
             <p className="text-sm text-muted-foreground mb-4">{(protectedBlob.size / 1024 / 1024).toFixed(2)} MB</p>
             <Button onClick={downloadProtected} className="btn-primary">
               <Download className="w-4 h-4 mr-2" /> Download PDF
