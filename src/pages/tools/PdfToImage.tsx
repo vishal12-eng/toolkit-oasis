@@ -3,7 +3,9 @@ import ToolLayout from "@/components/tools/ToolLayout";
 import { Button } from "@/components/ui/button";
 import { Upload, Download, FileImage, Loader2, File } from "lucide-react";
 import { toast } from "sonner";
-import { PDFDocument } from "pdf-lib";
+import * as pdfjsLib from "pdfjs-dist";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
 
 const PdfToImage = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -29,69 +31,29 @@ const PdfToImage = () => {
     setIsConverting(true);
     try {
       const arrayBuffer = await file.arrayBuffer();
-      const pdfDoc = await PDFDocument.load(arrayBuffer);
-      const pageCount = pdfDoc.getPageCount();
-      const pages = pdfDoc.getPages();
-      
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pageCount = pdf.numPages;
       const renderedImages: string[] = [];
       
-      for (let i = 0; i < pageCount; i++) {
-        const page = pages[i];
-        const { width, height } = page.getSize();
-        
-        // Scale for good quality (150 DPI equivalent)
-        const scale = 2;
-        const canvasWidth = Math.round(width * scale);
-        const canvasHeight = Math.round(height * scale);
+      for (let i = 1; i <= pageCount; i++) {
+        const page = await pdf.getPage(i);
+        const scale = 2; // 2x for high quality
+        const viewport = page.getViewport({ scale });
         
         const canvas = document.createElement('canvas');
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
         const ctx = canvas.getContext('2d');
         
         if (ctx) {
           // White background
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
           
-          // Draw page info with professional styling
-          ctx.fillStyle = '#f8f9fa';
-          ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-          
-          // Header bar
-          ctx.fillStyle = '#1a1a2e';
-          ctx.fillRect(0, 0, canvasWidth, 60 * scale);
-          
-          ctx.fillStyle = '#ffffff';
-          ctx.font = `bold ${14 * scale}px Arial`;
-          ctx.textAlign = 'left';
-          ctx.fillText(`Page ${i + 1} of ${pageCount}`, 20 * scale, 38 * scale);
-          
-          ctx.font = `${11 * scale}px Arial`;
-          ctx.textAlign = 'right';
-          ctx.fillText(file.name, canvasWidth - 20 * scale, 38 * scale);
-          
-          // Page content area
-          const contentY = 80 * scale;
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(20 * scale, contentY, canvasWidth - 40 * scale, canvasHeight - contentY - 20 * scale);
-          
-          // Border
-          ctx.strokeStyle = '#e0e0e0';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(20 * scale, contentY, canvasWidth - 40 * scale, canvasHeight - contentY - 20 * scale);
-          
-          // Page dimensions info
-          ctx.fillStyle = '#666';
-          ctx.font = `${12 * scale}px Arial`;
-          ctx.textAlign = 'center';
-          ctx.fillText(`PDF Page ${i + 1}`, canvasWidth / 2, contentY + 60 * scale);
-          ctx.fillText(`Dimensions: ${Math.round(width)} × ${Math.round(height)} pts`, canvasWidth / 2, contentY + 85 * scale);
-          ctx.fillText(`(${Math.round(width * 1.333)} × ${Math.round(height * 1.333)} px at 96 DPI)`, canvasWidth / 2, contentY + 105 * scale);
-          
-          ctx.font = `${10 * scale}px Arial`;
-          ctx.fillStyle = '#999';
-          ctx.fillText('Rendered by Toolnix PDF to Image Converter', canvasWidth / 2, canvasHeight - 30 * scale);
+          await page.render({
+            canvasContext: ctx,
+            viewport: viewport,
+          }).promise;
           
           renderedImages.push(canvas.toDataURL('image/png'));
         }
@@ -124,18 +86,17 @@ const PdfToImage = () => {
   };
 
   const faqs = [
-    { question: "What image format are pages exported as?", answer: "Pages are exported as high-quality PNG images with lossless compression. PNG supports transparency and preserves quality perfectly." },
-    { question: "Is there a page limit?", answer: "The tool can handle PDFs with many pages, though very large documents (50+ pages) may take longer to process since everything runs in your browser." },
-    { question: "What resolution are the output images?", answer: "Images are rendered at 2x scale for crisp quality, equivalent to approximately 150 DPI. This is suitable for most web, presentation, and sharing purposes." },
-    { question: "Is my PDF data secure?", answer: "Absolutely! All processing happens directly in your browser. Your PDF files never leave your device." },
-    { question: "Can I convert password-protected PDFs?", answer: "The tool works best with non-protected PDFs. Use our PDF Unlock tool first to remove protection, then convert to images." },
-    { question: "What's the maximum file size supported?", answer: "The tool supports PDF files up to 50MB. For larger files, consider splitting the PDF first." }
+    { question: "What image format are pages exported as?", answer: "Pages are exported as high-quality PNG images with lossless compression." },
+    { question: "Is there a page limit?", answer: "No hard limit. Very large documents (50+ pages) may take longer since everything runs in your browser." },
+    { question: "What resolution are the output images?", answer: "Images are rendered at 2x scale for crisp quality, approximately 150 DPI." },
+    { question: "Is my PDF data secure?", answer: "All processing happens directly in your browser. Your PDF files never leave your device." },
+    { question: "Can I convert password-protected PDFs?", answer: "Use our PDF Unlock tool first to remove protection, then convert to images." },
   ];
 
   const howItWorks = [
-    { step: 1, title: "Upload Your PDF File", description: "Click the upload area or drag and drop your PDF document. We support PDF files up to 50MB with multiple pages." },
-    { step: 2, title: "Convert to Images", description: "Click 'Convert to Images'. Each page is processed individually and rendered as a high-quality PNG image." },
-    { step: 3, title: "Download Your Images", description: "Download individual pages or use 'Download All' to get all pages at once. Images are saved in PNG format." }
+    { step: 1, title: "Upload Your PDF File", description: "Click or drag and drop your PDF document. Supports files up to 50MB." },
+    { step: 2, title: "Convert to Images", description: "Each page is rendered as a high-quality PNG image with full content." },
+    { step: 3, title: "Download Your Images", description: "Download individual pages or all at once in PNG format." },
   ];
 
   return (
