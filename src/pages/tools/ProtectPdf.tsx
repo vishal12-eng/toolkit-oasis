@@ -93,10 +93,10 @@ const ProtectPdf = () => {
     >
       <div className="grid gap-6">
         {/* Limitation notice */}
-        <div className="flex items-start gap-3 p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-          <AlertTriangle className="w-5 h-5 text-yellow-500 mt-0.5 shrink-0" />
+        <div className="flex items-start gap-3 p-4 rounded-lg bg-accent/10 border border-accent/20">
+          <AlertTriangle className="w-5 h-5 text-accent mt-0.5 shrink-0" />
           <div className="text-sm">
-            <p className="font-medium text-yellow-500 mb-1">Browser Limitation</p>
+            <p className="font-medium text-accent mb-1">Browser Limitation</p>
             <p className="text-muted-foreground">
               Web browsers cannot add true PDF password encryption (AES-256). This tool optimizes your PDF. 
               For real password protection, use <strong>LibreOffice</strong> (free) or <strong>Adobe Acrobat</strong>.
