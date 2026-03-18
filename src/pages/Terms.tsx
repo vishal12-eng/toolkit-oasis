@@ -9,7 +9,13 @@ const Terms = () => {
       <Helmet>
         <title>Terms of Service | Toolnix - Free Online Tools</title>
         <meta name="description" content="Read the Toolnix terms of service. Understand the rules and guidelines for using our free online tools platform." />
-        <link rel="canonical" href="https://toolnix.com/terms" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/terms" />
+        <meta property="og:title" content="Terms of Service | Toolnix" />
+        <meta property="og:description" content="Read the Toolnix terms of service for using our free online tools platform." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://toolnix.scalestacktechnologies.online/terms" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Terms of Service | Toolnix" />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">
