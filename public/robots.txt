@@ -10,6 +10,10 @@ Disallow: /api/
 Disallow: /auth
 Disallow: /profile
 Disallow: /dashboard
+Disallow: /admin/
+Disallow: /payment-success
+Disallow: /profile
+Disallow: /dashboard
 
 # Specific crawler rules
 User-agent: Googlebot
