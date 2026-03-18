@@ -9,7 +9,13 @@ const Privacy = () => {
       <Helmet>
         <title>Privacy Policy | Toolnix - Free Online Tools</title>
         <meta name="description" content="Read the Toolnix privacy policy. Learn how we protect your data and ensure your privacy when using our free online tools." />
-        <link rel="canonical" href="https://toolnix.com/privacy" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/privacy" />
+        <meta property="og:title" content="Privacy Policy | Toolnix" />
+        <meta property="og:description" content="Read the Toolnix privacy policy. Learn how we protect your data when using our free online tools." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://toolnix.scalestacktechnologies.online/privacy" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Privacy Policy | Toolnix" />
       </Helmet>
       <Layout>
         <div className="py-12 md:py-20">

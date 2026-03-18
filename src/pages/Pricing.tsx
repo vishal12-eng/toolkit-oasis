@@ -96,6 +96,16 @@ const Pricing = () => {
       <Helmet>
         <title>Pricing - Free & Premium Plans | Toolnix</title>
         <meta name="description" content="Choose the perfect plan for your needs. Free access to 200+ tools or upgrade to Premium for token-based AI-powered features." />
+        <meta name="keywords" content="toolnix pricing, free tools, premium plan, ai tools pricing, online tools subscription" />
+        <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/pricing" />
+        <meta property="og:title" content="Pricing - Free & Premium Plans | Toolnix" />
+        <meta property="og:description" content="Free access to 200+ tools. Upgrade to Premium for AI-powered features." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://toolnix.scalestacktechnologies.online/pricing" />
+        <meta property="og:image" content="https://toolnix.scalestacktechnologies.online/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Pricing - Free & Premium Plans | Toolnix" />
+        <meta name="twitter:description" content="Free access to 200+ tools. Upgrade to Premium for AI-powered features." />
       </Helmet>
 
       <section className="pt-32 pb-20 px-4">
