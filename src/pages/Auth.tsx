@@ -374,7 +374,7 @@ const Auth = () => {
                     setIsLoading(true);
                     try {
                       const { error } = await lovable.auth.signInWithOAuth("google", {
-                        redirect_uri: window.location.origin,
+                        redirect_uri: "https://toolnix.scalestacktechnologies.online",
                       });
                       if (error) {
                         toast.error(error.message || "Google sign-in failed");
