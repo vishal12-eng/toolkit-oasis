@@ -245,7 +245,7 @@ const Category = () => {
         <title>{category.name} - Free Online {category.name} | Toolnix</title>
         <meta name="description" content={`${category.description}. Access ${tools.length}+ free ${category.name.toLowerCase()} including ${tools.slice(0, 5).map(t => t.name).join(', ')} and more.`} />
         <meta name="keywords" content={`${category.name.toLowerCase()}, free online tools, ${tools.slice(0, 10).map(t => t.name.toLowerCase()).join(', ')}`} />
-        <link rel="canonical" href={`https://toolnix.com/category/${categoryId}`} />
+        <link rel="canonical" href={`https://toolnix.scalestacktechnologies.online/category/${categoryId}`} />
         <script type="application/ld+json">{JSON.stringify(collectionSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
