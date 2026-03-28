@@ -319,7 +319,7 @@ Meta tags tell search engines and social platforms what your page is about. Well
 <meta name="description" content="Access 200+ online tools...">
 <meta property="og:title" content="Online Tools for Developers">
 <meta property="og:description" content="Access 200+ online...">
-<meta property="og:image" content="https://toolnix.com/og-image.png">
+<meta property="og:image" content="https://toolnix.scalestacktechnologies.online/og-image.png">
 \`\`\`
 
 ## SEO Best Practices:

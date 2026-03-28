@@ -214,13 +214,13 @@ const Category = () => {
     "@type": "CollectionPage",
     "name": `${category.name} - Free Online Tools`,
     "description": category.description,
-    "url": `https://toolnix.com/category/${categoryId}`,
+    "url": `https://toolnix.scalestacktechnologies.online/category/${categoryId}`,
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": tools.slice(0, 20).map((tool, idx) => ({
         "@type": "ListItem",
         "position": idx + 1,
-        "url": `https://toolnix.com${tool.path}`,
+        "url": `https://toolnix.scalestacktechnologies.online${tool.path}`,
         "name": tool.name
       }))
     }
