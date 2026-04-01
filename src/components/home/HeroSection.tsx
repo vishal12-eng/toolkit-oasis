@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, Zap, ArrowRight } from "lucide-react";
+import { Search } from "lucide-react";
 
 const HeroSection = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -15,7 +15,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden" aria-labelledby="hero-heading">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card" />
 
@@ -47,28 +47,29 @@ const HeroSection = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center max-w-4xl mx-auto"
         >
-          {/* H1 — SEO CRITICAL (UNCHANGED) */}
+          {/* H1 — Primary keyword-focused */}
           <motion.h1
+            id="hero-heading"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-4xl md:text-6xl lg:text-7xl font-bold font-heading mb-6 leading-tight"
           >
-            All Your{" "}
+            250+ Free{" "}
             <span className="gradient-text">Online Tools</span>
             <br />
-            In One Place
+            for Everyone
           </motion.h1>
 
-          {/* Subtitle */}
+          {/* Subtitle — secondary keywords naturally embedded */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto"
           >
-            Most tools are free to use — no signup needed. AI-powered tools require a premium plan.
-            Fast, secure, and built for productivity.
+            Free word counter, JSON formatter, image compressor, PDF merger, password generator, SEO analyzer & 240+ more tools.
+            No signup needed — fast, private, and browser-based.
           </motion.p>
 
           {/* Search */}
@@ -78,6 +79,8 @@ const HeroSection = () => {
             transition={{ delay: 0.5, duration: 0.6 }}
             onSubmit={handleSearch}
             className="relative w-full max-w-2xl mx-auto mb-12 px-2 sm:px-0"
+            role="search"
+            aria-label="Search tools"
           >
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity" />
@@ -85,10 +88,11 @@ const HeroSection = () => {
                 <div className="flex items-center flex-1 min-w-0">
                   <Search className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground ml-3 sm:ml-5 flex-shrink-0" />
                   <input
-                    type="text"
+                    type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search for any tool..."
+                    placeholder="Search 250+ free tools..."
+                    aria-label="Search for tools"
                     className="flex-1 min-w-0 px-3 sm:px-4 py-4 sm:py-5 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-base sm:text-lg"
                   />
                 </div>
@@ -97,34 +101,37 @@ const HeroSection = () => {
                   className="btn-primary mx-2 mb-2 sm:m-2 px-4 sm:px-6 py-3 flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4 sm:hidden" />
-                  <span>Search</span>
+                  <span>Search Tools</span>
                 </button>
               </div>
             </div>
           </motion.form>
 
-          {/* Popular Links */}
-          <motion.div
+          {/* Popular Links — real anchor links for SEO */}
+          <motion.nav
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
             className="flex flex-wrap justify-center gap-3"
+            aria-label="Popular tools"
           >
             <span className="text-sm text-muted-foreground">Popular:</span>
-            {["Word Counter", "JSON Formatter", "Password Generator", "QR Code"].map(
-              (tool) => (
-                <button
-                  key={tool}
-                  onClick={() =>
-                    navigate(`/search?q=${encodeURIComponent(tool)}`)
-                  }
-                  className="text-sm text-primary hover:text-primary/80 transition-colors"
-                >
-                  {tool}
-                </button>
-              )
-            )}
-          </motion.div>
+            {[
+              { name: "Word Counter", path: "/tools/word-counter" },
+              { name: "JSON Formatter", path: "/tools/json-formatter" },
+              { name: "Password Generator", path: "/tools/password-generator" },
+              { name: "QR Code Generator", path: "/tools/qr-generator" },
+              { name: "Image Compressor", path: "/tools/image-compressor" },
+            ].map((tool) => (
+              <Link
+                key={tool.path}
+                to={tool.path}
+                className="text-sm text-primary hover:text-primary/80 transition-colors"
+              >
+                {tool.name}
+              </Link>
+            ))}
+          </motion.nav>
         </motion.div>
 
         {/* Stats */}
@@ -133,12 +140,13 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mt-20 max-w-3xl mx-auto"
+          aria-label="Platform statistics"
         >
           {[
-            { value: "250+", label: "Tools Available" },
-            { value: "12", label: "Categories" },
-            { value: "Free", label: "Most Tools" },
-            { value: "30+", label: "AI Tools" },
+            { value: "250+", label: "Free Tools" },
+            { value: "10", label: "Categories" },
+            { value: "100%", label: "Browser-Based" },
+            { value: "0", label: "Signup Required" },
           ].map((stat) => (
             <div key={stat.label} className="text-center p-4">
               <div className="text-2xl md:text-3xl font-bold gradient-text mb-1">
