@@ -31,7 +31,7 @@ const UrlDecode = () => {
   return (
     <>
       <Helmet>
-        <title>URL Decoder - Decode URLs Online Free | ToolBox Pro</title>
+        <title>URL Decoder - Decode URLs Online Free | Toolnix</title>
         <meta name="description" content="Decode URL-encoded strings instantly. Convert percent-encoded characters back to readable text." />
       </Helmet>
       <ToolLayout

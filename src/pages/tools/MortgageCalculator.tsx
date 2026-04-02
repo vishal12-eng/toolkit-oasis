@@ -36,7 +36,7 @@ const MortgageCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Mortgage Calculator | ToolBox Pro</title>
+        <title>Mortgage Calculator | Toolnix</title>
         <meta name="description" content="Calculate monthly mortgage payments, total interest, and more. Plan your home purchase with our mortgage calculator." />
       </Helmet>
       <ToolLayout

@@ -89,7 +89,7 @@ const XmlValidator = () => {
   return (
     <>
       <Helmet>
-        <title>XML Sitemap Validator - Validate XML Structure | ToolBox Pro</title>
+        <title>XML Sitemap Validator - Validate XML Structure | Toolnix</title>
         <meta name="description" content="Validate XML sitemap structure and syntax. Check if your sitemap.xml is valid and properly formatted." />
       </Helmet>
       <ToolLayout

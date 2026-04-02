@@ -31,7 +31,7 @@ const PressureConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Pressure Converter - Convert Pressure Units | ToolBox Pro</title>
+        <title>Pressure Converter - Convert Pressure Units | Toolnix</title>
         <meta name="description" content="Convert between pressure units like bar, PSI, atmosphere. Free online pressure converter." />
       </Helmet>
       <ToolLayout

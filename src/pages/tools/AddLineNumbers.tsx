@@ -31,7 +31,7 @@ const AddLineNumbers = () => {
   return (
     <>
       <Helmet>
-        <title>Add Line Numbers Online - Free Line Numbering Tool | ToolBox Pro</title>
+        <title>Add Line Numbers Online - Free Line Numbering Tool | Toolnix</title>
         <meta name="description" content="Add line numbers to text quickly. Customize starting number and separator. Free online line numbering tool." />
         <meta name="keywords" content="add line numbers, number lines, line numbering, text line numbers" />
       </Helmet>

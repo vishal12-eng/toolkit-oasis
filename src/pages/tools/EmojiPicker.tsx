@@ -35,7 +35,7 @@ const EmojiPicker = () => {
   return (
     <>
       <Helmet>
-        <title>Emoji Picker - Search and Copy Emojis | ToolBox Pro</title>
+        <title>Emoji Picker - Search and Copy Emojis | Toolnix</title>
         <meta name="description" content="Search and copy emojis easily. Browse through categories or search for specific emojis." />
       </Helmet>
       <ToolLayout

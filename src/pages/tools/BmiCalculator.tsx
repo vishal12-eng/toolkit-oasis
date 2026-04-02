@@ -40,7 +40,7 @@ const BmiCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>BMI Calculator - Calculate Body Mass Index | ToolBox Pro</title>
+        <title>BMI Calculator - Calculate Body Mass Index | Toolnix</title>
         <meta name="description" content="Calculate your Body Mass Index (BMI) instantly. Supports both metric and imperial units." />
       </Helmet>
       <ToolLayout

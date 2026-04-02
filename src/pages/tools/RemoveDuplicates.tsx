@@ -45,7 +45,7 @@ const RemoveDuplicates = () => {
   return (
     <>
       <Helmet>
-        <title>Remove Duplicate Lines - Free Online Tool | ToolBox Pro</title>
+        <title>Remove Duplicate Lines - Free Online Tool | Toolnix</title>
         <meta name="description" content="Remove duplicate lines from text instantly. Free online tool with case-sensitive options." />
         <meta name="keywords" content="remove duplicates, unique lines, dedupe text, remove repeated lines" />
       </Helmet>

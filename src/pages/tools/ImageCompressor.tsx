@@ -76,7 +76,7 @@ const ImageCompressor = () => {
   return (
     <>
       <Helmet>
-        <title>Image Compressor - Compress Images Online | ToolBox Pro</title>
+        <title>Image Compressor - Compress Images Online | Toolnix</title>
         <meta name="description" content="Compress images for web use. Reduce file size while maintaining quality with adjustable compression." />
       </Helmet>
       <ToolLayout

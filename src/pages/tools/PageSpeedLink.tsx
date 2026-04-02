@@ -23,7 +23,7 @@ const PageSpeedLink = () => {
   return (
     <>
       <Helmet>
-        <title>PageSpeed Insights Link - Test Page Performance | ToolBox Pro</title>
+        <title>PageSpeed Insights Link - Test Page Performance | Toolnix</title>
         <meta name="description" content="Quick link to Google PageSpeed Insights. Test your website's performance, Core Web Vitals, and get optimization suggestions." />
       </Helmet>
       <ToolLayout

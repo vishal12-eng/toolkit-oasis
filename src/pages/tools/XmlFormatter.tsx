@@ -84,7 +84,7 @@ const XmlFormatter = () => {
   return (
     <>
       <Helmet>
-        <title>XML Formatter & Beautifier | ToolBox Pro</title>
+        <title>XML Formatter & Beautifier | Toolnix</title>
         <meta name="description" content="Format and beautify XML code. Make XML readable with proper indentation or minify for production." />
       </Helmet>
       <ToolLayout

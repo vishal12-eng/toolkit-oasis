@@ -45,7 +45,7 @@ const HslConverter = () => {
   return (
     <>
       <Helmet>
-        <title>HSL Color Converter | ToolBox Pro</title>
+        <title>HSL Color Converter | Toolnix</title>
         <meta name="description" content="Convert HSL colors to RGB and HEX formats. Free online HSL color converter." />
       </Helmet>
       <ToolLayout

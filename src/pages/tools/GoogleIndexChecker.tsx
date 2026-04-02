@@ -30,7 +30,7 @@ const GoogleIndexChecker = () => {
   return (
     <>
       <Helmet>
-        <title>Google Index Checker - Check Indexing Status | ToolBox Pro</title>
+        <title>Google Index Checker - Check Indexing Status | Toolnix</title>
         <meta name="description" content="Check if your pages are indexed by Google. Quick links to search for site indexing status and cached versions." />
       </Helmet>
       <ToolLayout

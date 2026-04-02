@@ -53,7 +53,7 @@ const RetirementCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Retirement Calculator | ToolBox Pro</title>
+        <title>Retirement Calculator | Toolnix</title>
         <meta name="description" content="Plan your retirement with our calculator. Estimate your retirement savings based on contributions and investment returns." />
       </Helmet>
       <ToolLayout

@@ -30,7 +30,7 @@ const CssMinifier = () => {
   return (
     <>
       <Helmet>
-        <title>CSS Minifier - Minify CSS Code Online | ToolBox Pro</title>
+        <title>CSS Minifier - Minify CSS Code Online | Toolnix</title>
         <meta name="description" content="Minify CSS code to reduce file size. Remove whitespace, comments, and optimize for production." />
       </Helmet>
       <ToolLayout

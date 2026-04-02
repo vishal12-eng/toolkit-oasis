@@ -53,7 +53,7 @@ const RandomColor = () => {
   return (
     <>
       <Helmet>
-        <title>Random Color Generator - Generate Random Colors | ToolBox Pro</title>
+        <title>Random Color Generator - Generate Random Colors | Toolnix</title>
         <meta name="description" content="Generate random colors with HEX, RGB, and HSL values. Perfect for design inspiration." />
       </Helmet>
       <ToolLayout

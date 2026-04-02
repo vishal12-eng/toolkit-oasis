@@ -33,7 +33,7 @@ const HexToRgb = () => {
   return (
     <>
       <Helmet>
-        <title>HEX to RGB Converter | ToolBox Pro</title>
+        <title>HEX to RGB Converter | Toolnix</title>
         <meta name="description" content="Convert HEX color codes to RGB values instantly. Free online HEX to RGB converter." />
       </Helmet>
       <ToolLayout

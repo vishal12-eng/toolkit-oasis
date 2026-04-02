@@ -42,7 +42,7 @@ const JsonToXml = () => {
   return (
     <>
       <Helmet>
-        <title>JSON to XML Converter - Convert JSON to XML | ToolBox Pro</title>
+        <title>JSON to XML Converter - Convert JSON to XML | Toolnix</title>
         <meta name="description" content="Convert JSON data to XML format instantly. Free online JSON to XML converter." />
       </Helmet>
       <ToolLayout

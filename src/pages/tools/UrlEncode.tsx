@@ -20,7 +20,7 @@ const UrlEncode = () => {
   return (
     <>
       <Helmet>
-        <title>URL Encoder - Encode URLs Online Free | ToolBox Pro</title>
+        <title>URL Encoder - Encode URLs Online Free | Toolnix</title>
         <meta name="description" content="Encode URLs for safe web transmission. Convert special characters to percent-encoded format." />
       </Helmet>
       <ToolLayout

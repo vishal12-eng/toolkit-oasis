@@ -44,7 +44,7 @@ const StringEscape = () => {
   return (
     <>
       <Helmet>
-        <title>String Escape/Unescape Tool | ToolBox Pro</title>
+        <title>String Escape/Unescape Tool | Toolnix</title>
         <meta name="description" content="Escape and unescape strings for programming. Free online string escape tool." />
       </Helmet>
       <ToolLayout

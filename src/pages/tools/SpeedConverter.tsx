@@ -30,7 +30,7 @@ const SpeedConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Speed Converter - Convert Speed Units | ToolBox Pro</title>
+        <title>Speed Converter - Convert Speed Units | Toolnix</title>
         <meta name="description" content="Convert between speed units: km/h, mph, m/s, knots, and more." />
       </Helmet>
       <ToolLayout

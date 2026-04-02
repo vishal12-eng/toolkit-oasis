@@ -38,7 +38,7 @@ const OpenGraphGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Open Graph Generator - Create OG Meta Tags | ToolBox Pro</title>
+        <title>Open Graph Generator - Create OG Meta Tags | Toolnix</title>
         <meta name="description" content="Generate Open Graph meta tags for better social media sharing. Preview how your content looks on Facebook and LinkedIn." />
       </Helmet>
       <ToolLayout

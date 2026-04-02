@@ -90,7 +90,7 @@ const PlaceholderText = () => {
   return (
     <>
       <Helmet>
-        <title>Placeholder Text Generator - Lorem Ipsum & More | ToolBox Pro</title>
+        <title>Placeholder Text Generator - Lorem Ipsum & More | Toolnix</title>
         <meta name="description" content="Generate placeholder text in different styles. Lorem Ipsum, Hipster, Tech jargon and more." />
       </Helmet>
       <ToolLayout

@@ -59,7 +59,7 @@ const HtmlBeautifier = () => {
   return (
     <>
       <Helmet>
-        <title>HTML Beautifier - Format HTML Code Online | ToolBox Pro</title>
+        <title>HTML Beautifier - Format HTML Code Online | Toolnix</title>
         <meta name="description" content="Format and beautify HTML code instantly. Free online HTML beautifier tool." />
       </Helmet>
       <ToolLayout

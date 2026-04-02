@@ -41,7 +41,7 @@ const MorseDecoder = () => {
   return (
     <>
       <Helmet>
-        <title>Morse Code Decoder - Morse to Text | ToolBox Pro</title>
+        <title>Morse Code Decoder - Morse to Text | Toolnix</title>
         <meta name="description" content="Convert Morse code to text instantly. Free online Morse code decoder tool." />
         <meta name="keywords" content="morse code decoder, morse to text, decode morse, morse converter" />
       </Helmet>

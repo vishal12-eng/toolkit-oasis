@@ -96,7 +96,7 @@ const SeoContentAnalyzer = () => {
   return (
     <>
       <Helmet>
-        <title>SEO Content Analyzer - Optimize Content for Search | ToolBox Pro</title>
+        <title>SEO Content Analyzer - Optimize Content for Search | Toolnix</title>
         <meta name="description" content="Analyze your content for SEO optimization. Check keyword density, readability, and get improvement suggestions." />
       </Helmet>
       <ToolLayout

@@ -23,7 +23,7 @@ const DiscountCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Discount Calculator - Calculate Sale Prices | ToolBox Pro</title>
+        <title>Discount Calculator - Calculate Sale Prices | Toolnix</title>
         <meta name="description" content="Calculate discounts and sale prices. Find out how much you save with any discount percentage." />
       </Helmet>
       <ToolLayout

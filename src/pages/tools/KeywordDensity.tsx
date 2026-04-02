@@ -55,7 +55,7 @@ const KeywordDensity = () => {
   return (
     <>
       <Helmet>
-        <title>Keyword Density Checker - Analyze Content Keywords | ToolBox Pro</title>
+        <title>Keyword Density Checker - Analyze Content Keywords | Toolnix</title>
         <meta name="description" content="Check keyword density in your content. Optimize for SEO with the right keyword frequency." />
       </Helmet>
       <ToolLayout

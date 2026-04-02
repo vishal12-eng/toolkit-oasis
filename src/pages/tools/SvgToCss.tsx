@@ -41,7 +41,7 @@ const SvgToCss = () => {
   return (
     <>
       <Helmet>
-        <title>SVG to CSS Background Converter | ToolBox Pro</title>
+        <title>SVG to CSS Background Converter | Toolnix</title>
         <meta name="description" content="Convert SVG images to CSS background data URIs. Inline SVG in CSS without external files." />
       </Helmet>
       <ToolLayout

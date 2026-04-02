@@ -106,7 +106,7 @@ const BarcodeGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Barcode Generator - Create Barcodes Online | ToolBox Pro</title>
+        <title>Barcode Generator - Create Barcodes Online | Toolnix</title>
         <meta name="description" content="Generate Code 128 barcodes from text. Create scannable barcodes for products, inventory, and more." />
       </Helmet>
       <ToolLayout

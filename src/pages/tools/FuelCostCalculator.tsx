@@ -34,7 +34,7 @@ const FuelCostCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Fuel Cost Calculator | ToolBox Pro</title>
+        <title>Fuel Cost Calculator | Toolnix</title>
         <meta name="description" content="Calculate fuel costs for your trip. Estimate gas expenses based on distance, fuel efficiency, and gas prices." />
       </Helmet>
       <ToolLayout

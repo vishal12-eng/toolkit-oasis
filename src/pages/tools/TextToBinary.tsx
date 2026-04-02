@@ -27,7 +27,7 @@ const TextToBinary = () => {
   return (
     <>
       <Helmet>
-        <title>Text to Binary Converter - Convert Text to Binary Code | ToolBox Pro</title>
+        <title>Text to Binary Converter - Convert Text to Binary Code | Toolnix</title>
         <meta name="description" content="Convert text to binary code instantly. Free online text to binary converter tool." />
         <meta name="keywords" content="text to binary, binary converter, ascii to binary, encode binary" />
       </Helmet>

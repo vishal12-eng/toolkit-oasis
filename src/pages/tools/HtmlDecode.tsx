@@ -25,7 +25,7 @@ const HtmlDecode = () => {
   return (
     <>
       <Helmet>
-        <title>HTML Entity Decoder - Decode HTML Entities | ToolBox Pro</title>
+        <title>HTML Entity Decoder - Decode HTML Entities | Toolnix</title>
         <meta name="description" content="Decode HTML entities back to characters. Convert &amp;, &lt;, &gt; to their original symbols." />
       </Helmet>
       <ToolLayout

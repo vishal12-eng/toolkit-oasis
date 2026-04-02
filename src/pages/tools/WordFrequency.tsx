@@ -31,7 +31,7 @@ const WordFrequency = () => {
   return (
     <>
       <Helmet>
-        <title>Word Frequency Counter - Analyze Word Frequency | ToolBox Pro</title>
+        <title>Word Frequency Counter - Analyze Word Frequency | Toolnix</title>
         <meta name="description" content="Count word frequency in any text. See which words appear most often with this free word frequency analyzer." />
         <meta name="keywords" content="word frequency, word count, text analysis, word counter, frequency analyzer" />
       </Helmet>

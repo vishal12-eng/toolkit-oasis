@@ -32,7 +32,7 @@ const AreaConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Area Converter - Convert Square Units | ToolBox Pro</title>
+        <title>Area Converter - Convert Square Units | Toolnix</title>
         <meta name="description" content="Convert between area units like square meters, acres, hectares. Free online area converter." />
       </Helmet>
       <ToolLayout

@@ -78,7 +78,7 @@ const ImageCropper = () => {
   return (
     <>
       <Helmet>
-        <title>Image Cropper - Crop Images Online | ToolBox Pro</title>
+        <title>Image Cropper - Crop Images Online | Toolnix</title>
         <meta name="description" content="Crop images to specific areas online. Set custom coordinates and dimensions for precise cropping." />
       </Helmet>
       <ToolLayout

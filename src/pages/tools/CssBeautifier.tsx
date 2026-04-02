@@ -42,7 +42,7 @@ const CssBeautifier = () => {
   return (
     <>
       <Helmet>
-        <title>CSS Beautifier - Format CSS Code Online | ToolBox Pro</title>
+        <title>CSS Beautifier - Format CSS Code Online | Toolnix</title>
         <meta name="description" content="Format and beautify CSS code instantly. Free online CSS beautifier tool." />
       </Helmet>
       <ToolLayout

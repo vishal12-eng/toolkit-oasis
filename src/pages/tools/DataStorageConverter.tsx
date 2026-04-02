@@ -34,7 +34,7 @@ const DataStorageConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Data Storage Converter - Convert Bytes, KB, MB, GB | ToolBox Pro</title>
+        <title>Data Storage Converter - Convert Bytes, KB, MB, GB | Toolnix</title>
         <meta name="description" content="Convert between data storage units: bytes, KB, MB, GB, TB, and bits." />
       </Helmet>
       <ToolLayout

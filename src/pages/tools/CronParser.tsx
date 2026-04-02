@@ -75,7 +75,7 @@ const CronParser = () => {
   return (
     <>
       <Helmet>
-        <title>Cron Expression Parser - Explain Cron Jobs | ToolBox Pro</title>
+        <title>Cron Expression Parser - Explain Cron Jobs | Toolnix</title>
         <meta name="description" content="Parse and understand cron expressions. Get human-readable explanations of cron schedules." />
       </Helmet>
       <ToolLayout

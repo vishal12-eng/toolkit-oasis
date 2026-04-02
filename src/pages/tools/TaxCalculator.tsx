@@ -35,7 +35,7 @@ const TaxCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Tax Calculator | ToolBox Pro</title>
+        <title>Tax Calculator | Toolnix</title>
         <meta name="description" content="Calculate your income tax. Estimate taxes owed based on income, tax rate, and deductions." />
       </Helmet>
       <ToolLayout

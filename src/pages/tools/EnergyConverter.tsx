@@ -32,7 +32,7 @@ const EnergyConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Energy Converter - Convert Energy Units | ToolBox Pro</title>
+        <title>Energy Converter - Convert Energy Units | Toolnix</title>
         <meta name="description" content="Convert between energy units like joules, calories, kWh. Free online energy converter." />
       </Helmet>
       <ToolLayout

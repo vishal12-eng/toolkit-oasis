@@ -85,7 +85,7 @@ const ImageResizer = () => {
   return (
     <>
       <Helmet>
-        <title>Image Resizer - Resize Images Online | ToolBox Pro</title>
+        <title>Image Resizer - Resize Images Online | Toolnix</title>
         <meta name="description" content="Resize images to any dimension online. Maintain aspect ratio or set custom width and height." />
       </Helmet>
       <ToolLayout

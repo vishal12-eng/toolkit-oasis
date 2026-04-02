@@ -25,7 +25,7 @@ const StripHtml = () => {
   return (
     <>
       <Helmet>
-        <title>Strip HTML Tags - Remove HTML Online | ToolBox Pro</title>
+        <title>Strip HTML Tags - Remove HTML Online | Toolnix</title>
         <meta name="description" content="Remove all HTML tags from text instantly. Extract plain text from HTML code with this free online tool." />
         <meta name="keywords" content="strip html, remove html tags, html to text, extract text from html" />
       </Helmet>

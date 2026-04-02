@@ -51,7 +51,7 @@ const HashtagGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Hashtag Generator - Generate Hashtags for Social Media | ToolBox Pro</title>
+        <title>Hashtag Generator - Generate Hashtags for Social Media | Toolnix</title>
         <meta name="description" content="Generate relevant hashtags for Instagram, Twitter, TikTok. Boost your social media reach." />
       </Helmet>
       <ToolLayout

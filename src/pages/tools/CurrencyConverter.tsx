@@ -51,7 +51,7 @@ const CurrencyConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Currency Converter - Exchange Rate Calculator | ToolBox Pro</title>
+        <title>Currency Converter - Exchange Rate Calculator | Toolnix</title>
         <meta name="description" content="Convert between currencies with our currency converter. USD, EUR, GBP, JPY and more." />
       </Helmet>
       <ToolLayout

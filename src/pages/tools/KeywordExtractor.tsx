@@ -62,7 +62,7 @@ const KeywordExtractor = () => {
   return (
     <>
       <Helmet>
-        <title>Keyword Extractor - Extract Keywords from Text | ToolBox Pro</title>
+        <title>Keyword Extractor - Extract Keywords from Text | Toolnix</title>
         <meta name="description" content="Extract important keywords from any text. Identify key phrases and their frequency for SEO and content analysis." />
       </Helmet>
       <ToolLayout

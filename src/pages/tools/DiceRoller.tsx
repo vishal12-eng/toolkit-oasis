@@ -40,7 +40,7 @@ const DiceRoller = () => {
   return (
     <>
       <Helmet>
-        <title>Dice Roller - Roll Virtual Dice Online | ToolBox Pro</title>
+        <title>Dice Roller - Roll Virtual Dice Online | Toolnix</title>
         <meta name="description" content="Roll virtual dice for D&D, board games, or any occasion. Supports D4, D6, D8, D10, D12, D20, and D100." />
       </Helmet>
       <ToolLayout

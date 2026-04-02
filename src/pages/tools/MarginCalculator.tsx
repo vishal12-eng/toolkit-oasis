@@ -33,7 +33,7 @@ const MarginCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Profit Margin Calculator | ToolBox Pro</title>
+        <title>Profit Margin Calculator | Toolnix</title>
         <meta name="description" content="Calculate profit margin and markup. Determine your profitability from cost and revenue figures." />
       </Helmet>
       <ToolLayout

@@ -30,7 +30,7 @@ const AngleConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Angle Converter - Convert Angle Units | ToolBox Pro</title>
+        <title>Angle Converter - Convert Angle Units | Toolnix</title>
         <meta name="description" content="Convert between angle units like degrees, radians, gradians. Free online angle converter." />
       </Helmet>
       <ToolLayout

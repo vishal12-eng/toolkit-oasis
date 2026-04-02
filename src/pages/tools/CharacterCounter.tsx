@@ -20,7 +20,7 @@ const CharacterCounter = () => {
   return (
     <>
       <Helmet>
-        <title>Character Counter - Count Characters Online | ToolBox Pro</title>
+        <title>Character Counter - Count Characters Online | Toolnix</title>
         <meta name="description" content="Count characters with and without spaces. Free online character counter tool." />
       </Helmet>
       <ToolLayout

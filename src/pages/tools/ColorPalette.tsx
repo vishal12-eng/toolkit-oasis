@@ -81,7 +81,7 @@ const ColorPalette = () => {
   return (
     <>
       <Helmet>
-        <title>Color Palette Generator - Create Color Schemes | ToolBox Pro</title>
+        <title>Color Palette Generator - Create Color Schemes | Toolnix</title>
         <meta name="description" content="Generate color palettes from a base color. Create monochromatic, complementary, and triadic schemes." />
       </Helmet>
       <ToolLayout

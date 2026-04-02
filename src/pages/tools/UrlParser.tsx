@@ -33,7 +33,7 @@ const UrlParser = () => {
   return (
     <>
       <Helmet>
-        <title>URL Parser - Parse and Analyze URLs | ToolBox Pro</title>
+        <title>URL Parser - Parse and Analyze URLs | Toolnix</title>
         <meta name="description" content="Parse and analyze URL components instantly. Free online URL parser tool." />
       </Helmet>
       <ToolLayout

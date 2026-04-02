@@ -45,7 +45,7 @@ const SalaryToHourly = () => {
   return (
     <>
       <Helmet>
-        <title>Salary to Hourly Calculator | ToolBox Pro</title>
+        <title>Salary to Hourly Calculator | Toolnix</title>
         <meta name="description" content="Convert salary to hourly rate. Calculate your hourly wage from annual, monthly, or weekly salary." />
       </Helmet>
       <ToolLayout

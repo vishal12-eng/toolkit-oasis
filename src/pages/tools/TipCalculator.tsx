@@ -28,7 +28,7 @@ const TipCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Tip Calculator - Calculate Tips & Split Bills | ToolBox Pro</title>
+        <title>Tip Calculator - Calculate Tips & Split Bills | Toolnix</title>
         <meta name="description" content="Calculate tips and split bills easily. Adjust tip percentage and number of people." />
       </Helmet>
       <ToolLayout

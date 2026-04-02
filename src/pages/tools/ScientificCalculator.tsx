@@ -76,7 +76,7 @@ const ScientificCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Scientific Calculator - Advanced Math | ToolBox Pro</title>
+        <title>Scientific Calculator - Advanced Math | Toolnix</title>
         <meta name="description" content="Advanced scientific calculator with trigonometry, logarithms, and more. Free online calculator." />
       </Helmet>
       <ToolLayout

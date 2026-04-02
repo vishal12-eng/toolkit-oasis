@@ -31,7 +31,7 @@ const JwtDecoder = () => {
   return (
     <>
       <Helmet>
-        <title>JWT Decoder - Decode JWT Tokens Online | ToolBox Pro</title>
+        <title>JWT Decoder - Decode JWT Tokens Online | Toolnix</title>
         <meta name="description" content="Decode and inspect JWT tokens. View header, payload, and signature without verification." />
       </Helmet>
       <ToolLayout

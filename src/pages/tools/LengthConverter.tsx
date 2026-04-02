@@ -33,7 +33,7 @@ const LengthConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Length Converter - Convert Length Units | ToolBox Pro</title>
+        <title>Length Converter - Convert Length Units | Toolnix</title>
         <meta name="description" content="Convert between length units: meters, feet, inches, miles, kilometers, and more." />
       </Helmet>
       <ToolLayout

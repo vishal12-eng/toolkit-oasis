@@ -76,7 +76,7 @@ const IpLookup = () => {
   return (
     <>
       <Helmet>
-        <title>IP Address Lookup - IP Information Tool | ToolBox Pro</title>
+        <title>IP Address Lookup - IP Information Tool | Toolnix</title>
         <meta name="description" content="Get information about IP addresses. Check if IP is private, public, its class, and binary representation." />
       </Helmet>
       <ToolLayout

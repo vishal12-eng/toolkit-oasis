@@ -66,7 +66,7 @@ const JsBeautifier = () => {
   return (
     <>
       <Helmet>
-        <title>JavaScript Beautifier - Format JS Code Online | ToolBox Pro</title>
+        <title>JavaScript Beautifier - Format JS Code Online | Toolnix</title>
         <meta name="description" content="Format and beautify JavaScript code instantly. Free online JS beautifier tool." />
       </Helmet>
       <ToolLayout

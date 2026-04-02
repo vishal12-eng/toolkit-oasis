@@ -65,7 +65,7 @@ const UnitPriceCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Unit Price Calculator | ToolBox Pro</title>
+        <title>Unit Price Calculator | Toolnix</title>
         <meta name="description" content="Compare unit prices to find the best deal. Calculate price per unit for any products." />
       </Helmet>
       <ToolLayout

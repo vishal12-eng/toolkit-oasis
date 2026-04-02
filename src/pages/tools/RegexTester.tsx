@@ -37,7 +37,7 @@ const RegexTester = () => {
   return (
     <>
       <Helmet>
-        <title>Regex Tester - Test Regular Expressions Online | ToolBox Pro</title>
+        <title>Regex Tester - Test Regular Expressions Online | Toolnix</title>
         <meta name="description" content="Test and debug regular expressions in real-time. See matches highlighted with capture groups." />
       </Helmet>
       <ToolLayout

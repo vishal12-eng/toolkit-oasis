@@ -27,7 +27,7 @@ const TextToHex = () => {
   return (
     <>
       <Helmet>
-        <title>Text to Hex Converter - Convert Text to Hexadecimal | ToolBox Pro</title>
+        <title>Text to Hex Converter - Convert Text to Hexadecimal | Toolnix</title>
         <meta name="description" content="Convert text to hexadecimal code instantly. Free online text to hex converter." />
         <meta name="keywords" content="text to hex, hexadecimal converter, ascii to hex, encode hex" />
       </Helmet>

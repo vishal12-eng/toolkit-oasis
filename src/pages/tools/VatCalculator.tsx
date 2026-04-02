@@ -42,7 +42,7 @@ const VatCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>VAT Calculator | ToolBox Pro</title>
+        <title>VAT Calculator | Toolnix</title>
         <meta name="description" content="Calculate VAT (Value Added Tax). Add or remove VAT from any amount with customizable tax rates." />
       </Helmet>
       <ToolLayout

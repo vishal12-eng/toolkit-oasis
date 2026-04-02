@@ -35,7 +35,7 @@ const TextReverser = () => {
   return (
     <>
       <Helmet>
-        <title>Text Reverser - Reverse Text Online Free | ToolBox Pro</title>
+        <title>Text Reverser - Reverse Text Online Free | Toolnix</title>
         <meta name="description" content="Reverse text characters, words, or lines instantly. Free online text reverser tool with multiple reverse modes." />
         <meta name="keywords" content="text reverser, reverse text, backwards text, flip text, mirror text" />
       </Helmet>

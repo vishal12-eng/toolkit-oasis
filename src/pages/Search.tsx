@@ -30,7 +30,7 @@ const Search = () => {
   return (
     <>
       <Helmet>
-        <title>{query ? `Search: ${query} - ToolBox Pro` : "Search All Tools - ToolBox Pro"}</title>
+        <title>{query ? `Search: ${query} - Toolnix` : "Search All Tools - Toolnix"}</title>
         <meta name="description" content="Search through 200+ free online tools. Find the perfect tool for text conversion, image editing, SEO, development, and more." />
         <meta name="robots" content="noindex, follow" />
       </Helmet>

@@ -23,7 +23,7 @@ const JsonValidator = () => {
   return (
     <>
       <Helmet>
-        <title>JSON Validator - Validate JSON Online | ToolBox Pro</title>
+        <title>JSON Validator - Validate JSON Online | Toolnix</title>
         <meta name="description" content="Validate JSON data and check for syntax errors. Free online JSON validator." />
       </Helmet>
       <ToolLayout

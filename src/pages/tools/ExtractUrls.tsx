@@ -32,7 +32,7 @@ const ExtractUrls = () => {
   return (
     <>
       <Helmet>
-        <title>URL Extractor - Extract URLs from Text | ToolBox Pro</title>
+        <title>URL Extractor - Extract URLs from Text | Toolnix</title>
         <meta name="description" content="Extract all URLs and links from any text instantly. Free online URL extractor tool." />
         <meta name="keywords" content="url extractor, extract links, find urls, link finder" />
       </Helmet>

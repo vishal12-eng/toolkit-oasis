@@ -36,7 +36,7 @@ const HashGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Hash Generator - Generate SHA Hashes Online | ToolBox Pro</title>
+        <title>Hash Generator - Generate SHA Hashes Online | Toolnix</title>
         <meta name="description" content="Generate SHA-1, SHA-256, SHA-384, SHA-512 hashes from any text. Free online hash generator." />
       </Helmet>
       <ToolLayout

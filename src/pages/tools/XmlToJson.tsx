@@ -77,7 +77,7 @@ const XmlToJson = () => {
   return (
     <>
       <Helmet>
-        <title>XML to JSON Converter | ToolBox Pro</title>
+        <title>XML to JSON Converter | Toolnix</title>
         <meta name="description" content="Convert XML to JSON format instantly. Free online XML to JSON converter." />
       </Helmet>
       <ToolLayout

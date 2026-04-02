@@ -31,7 +31,7 @@ const RgbToHex = () => {
   return (
     <>
       <Helmet>
-        <title>RGB to HEX Converter | ToolBox Pro</title>
+        <title>RGB to HEX Converter | Toolnix</title>
         <meta name="description" content="Convert RGB color values to HEX codes instantly. Free online RGB to HEX converter." />
       </Helmet>
       <ToolLayout

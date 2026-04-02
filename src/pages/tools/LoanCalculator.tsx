@@ -33,7 +33,7 @@ const LoanCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Loan Calculator - Calculate Monthly Payments | ToolBox Pro</title>
+        <title>Loan Calculator - Calculate Monthly Payments | Toolnix</title>
         <meta name="description" content="Calculate loan payments, interest, and total cost. Free online loan calculator." />
       </Helmet>
       <ToolLayout

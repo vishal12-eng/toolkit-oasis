@@ -31,7 +31,7 @@ const JsMinifier = () => {
   return (
     <>
       <Helmet>
-        <title>JavaScript Minifier - Minify JS Code Online | ToolBox Pro</title>
+        <title>JavaScript Minifier - Minify JS Code Online | Toolnix</title>
         <meta name="description" content="Minify JavaScript code to reduce file size. Remove whitespace, comments, and optimize for production." />
       </Helmet>
       <ToolLayout

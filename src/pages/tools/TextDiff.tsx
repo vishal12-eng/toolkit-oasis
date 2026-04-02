@@ -33,7 +33,7 @@ const TextDiff = () => {
   return (
     <>
       <Helmet>
-        <title>Text Diff Checker - Compare Text Online | ToolBox Pro</title>
+        <title>Text Diff Checker - Compare Text Online | Toolnix</title>
         <meta name="description" content="Compare two texts and find differences instantly. Free online text diff checker tool." />
       </Helmet>
       <ToolLayout

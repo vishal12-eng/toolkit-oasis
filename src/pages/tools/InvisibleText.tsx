@@ -29,7 +29,7 @@ const InvisibleText = () => {
   return (
     <>
       <Helmet>
-        <title>Invisible Text Generator - Zero Width Characters | ToolBox Pro</title>
+        <title>Invisible Text Generator - Zero Width Characters | Toolnix</title>
         <meta name="description" content="Generate invisible unicode characters for text. Free online invisible text generator." />
       </Helmet>
       <ToolLayout

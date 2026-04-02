@@ -70,7 +70,7 @@ const FaviconGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Favicon Generator - Create Favicons from Image | ToolBox Pro</title>
+        <title>Favicon Generator - Create Favicons from Image | Toolnix</title>
         <meta name="description" content="Generate favicons in all sizes from any image. Create 16x16, 32x32, 180x180, 512x512 and more." />
       </Helmet>
       <ToolLayout

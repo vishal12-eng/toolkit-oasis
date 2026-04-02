@@ -37,7 +37,7 @@ const ImageToBase64 = () => {
   return (
     <>
       <Helmet>
-        <title>Image to Base64 Converter | ToolBox Pro</title>
+        <title>Image to Base64 Converter | Toolnix</title>
         <meta name="description" content="Convert images to Base64 encoding instantly. Free online image to base64 converter." />
       </Helmet>
       <ToolLayout

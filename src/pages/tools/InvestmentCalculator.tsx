@@ -49,7 +49,7 @@ const InvestmentCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Investment Calculator | ToolBox Pro</title>
+        <title>Investment Calculator | Toolnix</title>
         <meta name="description" content="Calculate investment growth with compound interest. See how your money grows over time with regular contributions." />
       </Helmet>
       <ToolLayout

@@ -70,7 +70,7 @@ const ColorShades = () => {
   return (
     <>
       <Helmet>
-        <title>Color Shades Generator | ToolBox Pro</title>
+        <title>Color Shades Generator | Toolnix</title>
         <meta name="description" content="Generate shades and tints of any color. Free online color shades generator." />
       </Helmet>
       <ToolLayout

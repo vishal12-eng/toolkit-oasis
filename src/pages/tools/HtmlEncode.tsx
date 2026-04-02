@@ -27,7 +27,7 @@ const HtmlEncode = () => {
   return (
     <>
       <Helmet>
-        <title>HTML Entity Encoder - Encode HTML Characters | ToolBox Pro</title>
+        <title>HTML Entity Encoder - Encode HTML Characters | Toolnix</title>
         <meta name="description" content="Encode special characters to HTML entities. Prevent XSS attacks and display HTML safely." />
       </Helmet>
       <ToolLayout

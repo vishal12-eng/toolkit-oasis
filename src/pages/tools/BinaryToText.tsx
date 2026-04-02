@@ -42,7 +42,7 @@ const BinaryToText = () => {
   return (
     <>
       <Helmet>
-        <title>Binary to Text Converter - Decode Binary to Text | ToolBox Pro</title>
+        <title>Binary to Text Converter - Decode Binary to Text | Toolnix</title>
         <meta name="description" content="Convert binary code to text instantly. Free online binary to text decoder tool." />
         <meta name="keywords" content="binary to text, decode binary, binary converter, binary decoder" />
       </Helmet>

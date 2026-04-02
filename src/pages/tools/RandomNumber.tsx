@@ -45,7 +45,7 @@ const RandomNumber = () => {
   return (
     <>
       <Helmet>
-        <title>Random Number Generator - Generate Random Numbers | ToolBox Pro</title>
+        <title>Random Number Generator - Generate Random Numbers | Toolnix</title>
         <meta name="description" content="Generate random numbers within a range. Options for multiple numbers and unique values." />
       </Helmet>
       <ToolLayout

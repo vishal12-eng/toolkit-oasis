@@ -80,7 +80,7 @@ const HtmlToMarkdown = () => {
   return (
     <>
       <Helmet>
-        <title>HTML to Markdown Converter | ToolBox Pro</title>
+        <title>HTML to Markdown Converter | Toolnix</title>
         <meta name="description" content="Convert HTML to Markdown format instantly. Free online HTML to Markdown converter." />
       </Helmet>
       <ToolLayout

@@ -49,7 +49,7 @@ const PowerCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Power Calculator - Calculate Exponents | ToolBox Pro</title>
+        <title>Power Calculator - Calculate Exponents | Toolnix</title>
         <meta name="description" content="Calculate powers and exponents. Find the result of any base raised to any power." />
       </Helmet>
       <ToolLayout

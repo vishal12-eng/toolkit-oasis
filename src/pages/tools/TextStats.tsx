@@ -37,7 +37,7 @@ const TextStats = () => {
   return (
     <>
       <Helmet>
-        <title>Text Statistics - Analyze Text Online | ToolBox Pro</title>
+        <title>Text Statistics - Analyze Text Online | Toolnix</title>
         <meta name="description" content="Get detailed statistics about your text including word count, reading time, and more." />
       </Helmet>
       <ToolLayout

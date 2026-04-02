@@ -75,7 +75,7 @@ const AnchorTextAnalyzer = () => {
   return (
     <>
       <Helmet>
-        <title>Anchor Text Analyzer - Analyze Link Anchor Texts | ToolBox Pro</title>
+        <title>Anchor Text Analyzer - Analyze Link Anchor Texts | Toolnix</title>
         <meta name="description" content="Analyze anchor text distribution in your HTML. Categorize anchors as keyword-rich, branded, generic, or naked URLs." />
       </Helmet>
       <ToolLayout

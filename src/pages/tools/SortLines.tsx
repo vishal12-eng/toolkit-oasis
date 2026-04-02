@@ -49,7 +49,7 @@ const SortLines = () => {
   return (
     <>
       <Helmet>
-        <title>Sort Lines Online - Alphabetical & Numeric Sorting | ToolBox Pro</title>
+        <title>Sort Lines Online - Alphabetical & Numeric Sorting | Toolnix</title>
         <meta name="description" content="Sort lines alphabetically or numerically. Free online line sorter with ascending/descending options." />
         <meta name="keywords" content="sort lines, alphabetical sort, numeric sort, order lines, line sorter" />
       </Helmet>

@@ -43,7 +43,7 @@ const HexToText = () => {
   return (
     <>
       <Helmet>
-        <title>Hex to Text Converter - Decode Hexadecimal to Text | ToolBox Pro</title>
+        <title>Hex to Text Converter - Decode Hexadecimal to Text | Toolnix</title>
         <meta name="description" content="Convert hexadecimal to text instantly. Free online hex to text decoder tool." />
         <meta name="keywords" content="hex to text, decode hex, hexadecimal converter, hex decoder" />
       </Helmet>

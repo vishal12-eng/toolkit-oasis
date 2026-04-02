@@ -56,7 +56,7 @@ const GpaCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>GPA Calculator - Calculate Grade Point Average | ToolBox Pro</title>
+        <title>GPA Calculator - Calculate Grade Point Average | Toolnix</title>
         <meta name="description" content="Calculate your GPA based on courses and grades. Free online GPA calculator." />
       </Helmet>
       <ToolLayout

@@ -38,7 +38,7 @@ const BacklinkChecker = () => {
   return (
     <>
       <Helmet>
-        <title>Backlink Generator Preview - Create Link HTML | ToolBox Pro</title>
+        <title>Backlink Generator Preview - Create Link HTML | Toolnix</title>
         <meta name="description" content="Generate backlink HTML code with customizable attributes. Create dofollow, nofollow, and sponsored links." />
       </Helmet>
       <ToolLayout

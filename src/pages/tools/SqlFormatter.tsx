@@ -59,7 +59,7 @@ const SqlFormatter = () => {
   return (
     <>
       <Helmet>
-        <title>SQL Formatter - Format SQL Queries Online | ToolBox Pro</title>
+        <title>SQL Formatter - Format SQL Queries Online | Toolnix</title>
         <meta name="description" content="Format and beautify SQL queries instantly. Free online SQL formatter tool." />
       </Helmet>
       <ToolLayout

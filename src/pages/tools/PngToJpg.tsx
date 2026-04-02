@@ -67,7 +67,7 @@ const PngToJpg = () => {
   return (
     <>
       <Helmet>
-        <title>PNG to JPG Converter - Convert PNG to JPEG Online | ToolBox Pro</title>
+        <title>PNG to JPG Converter - Convert PNG to JPEG Online | Toolnix</title>
         <meta name="description" content="Convert PNG images to JPG format online for free. Adjust quality and download instantly." />
       </Helmet>
       <ToolLayout

@@ -31,7 +31,7 @@ const WeightConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Weight Converter - Convert Weight Units | ToolBox Pro</title>
+        <title>Weight Converter - Convert Weight Units | Toolnix</title>
         <meta name="description" content="Convert between weight units: kilograms, pounds, ounces, grams, and more." />
       </Helmet>
       <ToolLayout

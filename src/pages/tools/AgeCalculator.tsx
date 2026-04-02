@@ -46,7 +46,7 @@ const AgeCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Age Calculator - Calculate Your Exact Age | ToolBox Pro</title>
+        <title>Age Calculator - Calculate Your Exact Age | Toolnix</title>
         <meta name="description" content="Calculate your exact age in years, months, days, hours, and minutes. Find days until your next birthday." />
       </Helmet>
       <ToolLayout

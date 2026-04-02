@@ -23,7 +23,7 @@ const MobileFriendlyTest = () => {
   return (
     <>
       <Helmet>
-        <title>Mobile-Friendly Test Link - Check Mobile Responsiveness | ToolBox Pro</title>
+        <title>Mobile-Friendly Test Link - Check Mobile Responsiveness | Toolnix</title>
         <meta name="description" content="Quick link to Google's Mobile-Friendly Test. Check if your website is mobile-responsive and optimized for mobile users." />
       </Helmet>
       <ToolLayout

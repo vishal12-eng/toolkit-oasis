@@ -60,7 +60,7 @@ const RobotsTxtGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Robots.txt Generator - Create Robots.txt Files | ToolBox Pro</title>
+        <title>Robots.txt Generator - Create Robots.txt Files | Toolnix</title>
         <meta name="description" content="Generate robots.txt files for your website. Control how search engines crawl your site." />
       </Helmet>
       <ToolLayout

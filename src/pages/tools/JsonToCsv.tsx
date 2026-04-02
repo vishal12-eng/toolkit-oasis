@@ -55,7 +55,7 @@ const JsonToCsv = () => {
   return (
     <>
       <Helmet>
-        <title>JSON to CSV Converter - Convert JSON to CSV | ToolBox Pro</title>
+        <title>JSON to CSV Converter - Convert JSON to CSV | Toolnix</title>
         <meta name="description" content="Convert JSON arrays to CSV format. Download as CSV file or copy to clipboard." />
       </Helmet>
       <ToolLayout

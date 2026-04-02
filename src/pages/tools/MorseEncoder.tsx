@@ -42,7 +42,7 @@ const MorseEncoder = () => {
   return (
     <>
       <Helmet>
-        <title>Morse Code Encoder - Text to Morse Code | ToolBox Pro</title>
+        <title>Morse Code Encoder - Text to Morse Code | Toolnix</title>
         <meta name="description" content="Convert text to Morse code instantly. Free online Morse code encoder supporting letters, numbers, and punctuation." />
         <meta name="keywords" content="morse code encoder, text to morse, morse converter, encode morse" />
       </Helmet>

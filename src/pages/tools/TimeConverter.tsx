@@ -32,7 +32,7 @@ const TimeConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Time Converter - Convert Time Units | ToolBox Pro</title>
+        <title>Time Converter - Convert Time Units | Toolnix</title>
         <meta name="description" content="Convert between time units like seconds, minutes, hours, days. Free online time converter." />
       </Helmet>
       <ToolLayout

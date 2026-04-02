@@ -30,7 +30,7 @@ const FancyText = () => {
   return (
     <>
       <Helmet>
-        <title>Fancy Text Generator - Unicode Text Styles | ToolBox Pro</title>
+        <title>Fancy Text Generator - Unicode Text Styles | Toolnix</title>
         <meta name="description" content="Generate fancy unicode text styles for social media. Free online fancy text generator." />
       </Helmet>
       <ToolLayout

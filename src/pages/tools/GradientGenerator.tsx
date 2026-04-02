@@ -45,7 +45,7 @@ const GradientGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>CSS Gradient Generator - Create Beautiful Gradients | ToolBox Pro</title>
+        <title>CSS Gradient Generator - Create Beautiful Gradients | Toolnix</title>
         <meta name="description" content="Create beautiful CSS gradients with a visual editor. Generate linear and radial gradients." />
       </Helmet>
       <ToolLayout

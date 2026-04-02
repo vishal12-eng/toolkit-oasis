@@ -32,7 +32,7 @@ const ExtractEmails = () => {
   return (
     <>
       <Helmet>
-        <title>Email Extractor - Extract Emails from Text | ToolBox Pro</title>
+        <title>Email Extractor - Extract Emails from Text | Toolnix</title>
         <meta name="description" content="Extract all email addresses from any text instantly. Free online email extractor tool." />
         <meta name="keywords" content="email extractor, extract emails, find emails, email finder" />
       </Helmet>

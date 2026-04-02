@@ -67,7 +67,7 @@ const ImageFlipper = () => {
   return (
     <>
       <Helmet>
-        <title>Image Flipper - Flip Images Online | ToolBox Pro</title>
+        <title>Image Flipper - Flip Images Online | Toolnix</title>
         <meta name="description" content="Flip images horizontally or vertically online. Mirror your images instantly." />
       </Helmet>
       <ToolLayout

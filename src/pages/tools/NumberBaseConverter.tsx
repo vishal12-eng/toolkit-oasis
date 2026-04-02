@@ -44,7 +44,7 @@ const NumberBaseConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Number Base Converter - Binary, Hex, Octal | ToolBox Pro</title>
+        <title>Number Base Converter - Binary, Hex, Octal | Toolnix</title>
         <meta name="description" content="Convert numbers between binary, octal, decimal, and hexadecimal bases." />
       </Helmet>
       <ToolLayout

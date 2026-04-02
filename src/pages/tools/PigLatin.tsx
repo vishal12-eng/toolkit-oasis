@@ -45,7 +45,7 @@ const PigLatin = () => {
   return (
     <>
       <Helmet>
-        <title>Pig Latin Converter - Convert Text to Pig Latin | ToolBox Pro</title>
+        <title>Pig Latin Converter - Convert Text to Pig Latin | Toolnix</title>
         <meta name="description" content="Convert text to Pig Latin instantly. Free online Pig Latin converter tool." />
       </Helmet>
       <ToolLayout

@@ -42,7 +42,7 @@ const UnixTimestamp = () => {
   return (
     <>
       <Helmet>
-        <title>Unix Timestamp Converter - Convert Timestamps | ToolBox Pro</title>
+        <title>Unix Timestamp Converter - Convert Timestamps | Toolnix</title>
         <meta name="description" content="Convert Unix timestamps to human-readable dates and vice versa. Free online timestamp converter." />
       </Helmet>
       <ToolLayout

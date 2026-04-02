@@ -50,7 +50,7 @@ const HtmlMinifier = () => {
   return (
     <>
       <Helmet>
-        <title>HTML Minifier - Compress HTML Online | ToolBox Pro</title>
+        <title>HTML Minifier - Compress HTML Online | Toolnix</title>
         <meta name="description" content="Minify HTML code to reduce file size. Free online HTML minifier tool." />
       </Helmet>
       <ToolLayout

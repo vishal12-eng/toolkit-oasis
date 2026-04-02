@@ -40,7 +40,7 @@ const InflationCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Inflation Calculator | ToolBox Pro</title>
+        <title>Inflation Calculator | Toolnix</title>
         <meta name="description" content="Calculate inflation impact on your money. See how inflation affects purchasing power over time." />
       </Helmet>
       <ToolLayout

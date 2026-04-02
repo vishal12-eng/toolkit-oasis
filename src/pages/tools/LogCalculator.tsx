@@ -43,7 +43,7 @@ const LogCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Logarithm Calculator - Calculate Log Values | ToolBox Pro</title>
+        <title>Logarithm Calculator - Calculate Log Values | Toolnix</title>
         <meta name="description" content="Calculate logarithms with any base. Natural log, log base 10, log base 2, and custom base logarithms." />
       </Helmet>
       <ToolLayout

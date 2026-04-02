@@ -34,7 +34,7 @@ const VolumeConverter = () => {
   return (
     <>
       <Helmet>
-        <title>Volume Converter - Convert Volume Units | ToolBox Pro</title>
+        <title>Volume Converter - Convert Volume Units | Toolnix</title>
         <meta name="description" content="Convert between volume units: liters, gallons, cups, milliliters, and more." />
       </Helmet>
       <ToolLayout

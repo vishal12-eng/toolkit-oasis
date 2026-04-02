@@ -29,7 +29,7 @@ const TextToSlug = () => {
   return (
     <>
       <Helmet>
-        <title>Text to Slug Converter - URL-Friendly Slugs | ToolBox Pro</title>
+        <title>Text to Slug Converter - URL-Friendly Slugs | Toolnix</title>
         <meta name="description" content="Convert any text to URL-friendly slugs. Perfect for creating SEO-friendly URLs for your website." />
         <meta name="keywords" content="text to slug, slug generator, url slug, seo url, friendly url" />
       </Helmet>

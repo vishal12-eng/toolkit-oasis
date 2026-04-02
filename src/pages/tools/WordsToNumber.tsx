@@ -86,7 +86,7 @@ const WordsToNumber = () => {
   return (
     <>
       <Helmet>
-        <title>Words to Number Converter | ToolBox Pro</title>
+        <title>Words to Number Converter | Toolnix</title>
         <meta name="description" content="Convert written numbers to digits. Transform 'one hundred twenty three' to 123." />
       </Helmet>
       <ToolLayout

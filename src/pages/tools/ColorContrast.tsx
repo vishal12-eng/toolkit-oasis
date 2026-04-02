@@ -44,7 +44,7 @@ const ColorContrast = () => {
   return (
     <>
       <Helmet>
-        <title>Color Contrast Checker - WCAG Accessibility | ToolBox Pro</title>
+        <title>Color Contrast Checker - WCAG Accessibility | Toolnix</title>
         <meta name="description" content="Check color contrast for WCAG accessibility compliance. Free online color contrast checker." />
       </Helmet>
       <ToolLayout

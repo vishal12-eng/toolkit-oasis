@@ -51,7 +51,7 @@ const FakeName = () => {
   return (
     <>
       <Helmet>
-        <title>Fake Name Generator - Generate Random Identities | ToolBox Pro</title>
+        <title>Fake Name Generator - Generate Random Identities | Toolnix</title>
         <meta name="description" content="Generate fake names, addresses, emails, and phone numbers for testing. Random identity generator." />
       </Helmet>
       <ToolLayout

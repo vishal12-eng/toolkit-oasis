@@ -31,7 +31,7 @@ const TextRepeat = () => {
   return (
     <>
       <Helmet>
-        <title>Text Repeater - Repeat Text Multiple Times | ToolBox Pro</title>
+        <title>Text Repeater - Repeat Text Multiple Times | Toolnix</title>
         <meta name="description" content="Repeat any text multiple times with custom separators. Free online text repeater tool." />
         <meta name="keywords" content="text repeater, repeat text, multiply text, duplicate text" />
       </Helmet>

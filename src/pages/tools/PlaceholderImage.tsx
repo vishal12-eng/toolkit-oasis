@@ -40,7 +40,7 @@ const PlaceholderImage = () => {
   return (
     <>
       <Helmet>
-        <title>Placeholder Image Generator | ToolBox Pro</title>
+        <title>Placeholder Image Generator | Toolnix</title>
         <meta name="description" content="Generate placeholder images for web development. Free online placeholder image generator." />
       </Helmet>
       <ToolLayout

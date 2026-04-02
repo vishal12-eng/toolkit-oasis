@@ -79,7 +79,7 @@ const ImageRotator = () => {
   return (
     <>
       <Helmet>
-        <title>Image Rotator - Rotate Images Online | ToolBox Pro</title>
+        <title>Image Rotator - Rotate Images Online | Toolnix</title>
         <meta name="description" content="Rotate images by any angle online. Quick rotate 90°, 180°, or set custom rotation degrees." />
       </Helmet>
       <ToolLayout

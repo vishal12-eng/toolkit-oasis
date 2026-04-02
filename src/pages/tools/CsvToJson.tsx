@@ -70,7 +70,7 @@ const CsvToJson = () => {
   return (
     <>
       <Helmet>
-        <title>CSV to JSON Converter - Convert CSV to JSON | ToolBox Pro</title>
+        <title>CSV to JSON Converter - Convert CSV to JSON | Toolnix</title>
         <meta name="description" content="Convert CSV data to JSON format instantly. Free online CSV to JSON converter." />
       </Helmet>
       <ToolLayout

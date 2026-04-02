@@ -35,7 +35,7 @@ const CompoundInterest = () => {
   return (
     <>
       <Helmet>
-        <title>Compound Interest Calculator | ToolBox Pro</title>
+        <title>Compound Interest Calculator | Toolnix</title>
         <meta name="description" content="Calculate compound interest and investment growth. Free online compound interest calculator." />
       </Helmet>
       <ToolLayout

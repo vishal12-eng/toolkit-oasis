@@ -39,7 +39,7 @@ const SalaryCalculator = () => {
   return (
     <>
       <Helmet>
-        <title>Salary Calculator - Convert Hourly to Annual | ToolBox Pro</title>
+        <title>Salary Calculator - Convert Hourly to Annual | Toolnix</title>
         <meta name="description" content="Convert between hourly, weekly, monthly and yearly salary. Free online salary calculator." />
       </Helmet>
       <ToolLayout
