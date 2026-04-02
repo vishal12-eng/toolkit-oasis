@@ -58,7 +58,7 @@ const BarcodeGenerator = () => {
     let barcodeString = "11010010000"; // Start Code B
 
     // Generate pattern for each character
-    for (const char of text.toUpperCase()) {
+    for (const char of text) {
       const pattern = code128Patterns[char];
       if (pattern) {
         barcodeString += pattern;
