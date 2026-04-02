@@ -134,9 +134,9 @@ const BarcodeGenerator = () => {
               placeholder="Enter text for barcode..."
               value={text}
               onChange={(e) => setText(e.target.value)}
-              maxLength={20}
+              maxLength={40}
             />
-            <p className="text-xs text-muted-foreground mt-1">Supports alphanumeric characters</p>
+            <p className="text-xs text-muted-foreground mt-1">Supports alphanumeric characters, symbols, and lowercase</p>
           </div>
 
           {text && (
