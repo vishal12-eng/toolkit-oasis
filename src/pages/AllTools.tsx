@@ -9,8 +9,8 @@ const AllTools = () => {
   return (
     <>
       <Helmet>
-        <title>All 200+ Online Tools - Complete Directory | Toolnix</title>
-        <meta name="description" content="Browse our complete collection of 200+ online tools organized by category. Most tools are free. AI tools require premium." />
+        <title>All 250+ Free Online Tools – Complete Toolnix Directory</title>
+        <meta name="description" content="Browse the complete Toolnix directory of 250+ free online tools organized by category. Text, image, PDF, SEO, developer, math, social media, converter & generator tools." />
         <meta name="keywords" content="all tools, tools directory, online utilities, web tools, text tools, image tools, seo tools, developer tools, calculators, converters, generators" />
         <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/tools" />
       </Helmet>
@@ -24,10 +24,10 @@ const AllTools = () => {
               className="text-center mb-16"
             >
               <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-                All Tools Directory
+                Toolnix — All 250+ Free Online Tools
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Browse our collection of 200+ online tools organized by category. Most tools are free to use.
+                Browse the complete Toolnix collection of 250+ free online tools organized by category.
               </p>
             </motion.div>
 

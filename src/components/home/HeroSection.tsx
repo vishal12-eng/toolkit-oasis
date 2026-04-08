@@ -55,10 +55,9 @@ const HeroSection = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-4xl md:text-6xl lg:text-7xl font-bold font-heading mb-6 leading-tight"
           >
-            250+ Free{" "}
-            <span className="gradient-text">Online Tools</span>
+            <span className="gradient-text">Toolnix</span> — 250+ Free
             <br />
-            for Everyone
+            Online Tools for Everyone
           </motion.h1>
 
           {/* Subtitle — secondary keywords naturally embedded */}
@@ -68,7 +67,7 @@ const HeroSection = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto"
           >
-            Free word counter, JSON formatter, image compressor, PDF merger, password generator, SEO analyzer & 240+ more tools.
+            Toolnix gives you free access to word counter, JSON formatter, image compressor, PDF merger, password generator, SEO analyzer & 240+ more tools.
             No signup needed — fast, private, and browser-based.
           </motion.p>
 
