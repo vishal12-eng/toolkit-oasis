@@ -216,6 +216,7 @@ const Index = () => {
           <HowItWorks />
           <TestimonialsSection />
           <BenefitsSection />
+          <AboutToolnix />
           <HomeFAQ />
           <CTASection />
           

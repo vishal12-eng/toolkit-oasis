@@ -151,13 +151,13 @@ const ToolLayout = ({
   return (
     <>
       <Helmet>
-        <title>{title} – Free Online Tool | Toolnix</title>
-        <meta name="description" content={`Use the free ${title} on Toolnix. ${description}. Fast, browser-based, no signup required.`} />
+        <title>{`Free ${title} Online – ${title} Tool | Toolnix`}</title>
+        <meta name="description" content={`Use the free ${title} online at Toolnix. ${description}. Fast, browser-based, no signup required. Try the best free ${title.toLowerCase()} tool now.`} />
         <meta name="keywords" content={keywords.join(", ")} />
         <link rel="canonical" href={`https://toolnix.scalestacktechnologies.online${toolSlug}`} />
         
         {/* Open Graph */}
-        <meta property="og:title" content={`${title} – Free Online Tool | Toolnix`} />
+        <meta property="og:title" content={`Free ${title} Online – ${title} Tool | Toolnix`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://toolnix.scalestacktechnologies.online${toolSlug}`} />
