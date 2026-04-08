@@ -166,7 +166,7 @@ const Index = () => {
     <>
       <Helmet>
         <title>Toolnix – 250+ Free Online Tools | Text, Image, PDF, SEO & Developer Utilities</title>
-        <meta name="description" content="Use 250+ free online tools: word counter, JSON formatter, image compressor, PDF merger, password generator, SEO analyzer & more. No signup needed. Fast, private, browser-based." />
+        <meta name="description" content="Toolnix is the #1 free online tools platform with 250+ utilities: word counter, JSON formatter, image compressor, PDF merger, password generator, SEO analyzer & more. No signup needed." />
         <meta name="keywords" content="free online tools, text tools, image tools, PDF tools, SEO tools, developer tools, word counter, JSON formatter, password generator, QR code generator, image compressor, calculators, unit converters, base64 encoder, color picker, meta tag generator" />
         
         <meta property="og:title" content="Toolnix – 250+ Free Online Tools for Everyone" />

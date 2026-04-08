@@ -24,8 +24,8 @@ const Categories = () => {
   return (
     <>
       <Helmet>
-        <title>All Tool Categories | Toolnix - 200+ Free Online Tools</title>
-        <meta name="description" content="Browse all tool categories on Toolnix. Explore text tools, image editors, SEO utilities, developer tools, calculators, converters, and generators - all free!" />
+        <title>Toolnix Tool Categories – 250+ Free Online Tools by Category</title>
+        <meta name="description" content="Browse all Toolnix tool categories. Explore 250+ free text tools, image editors, SEO utilities, developer tools, calculators, converters, and generators." />
         <meta name="keywords" content="tool categories, text tools, image tools, seo tools, developer tools, calculators, converters, generators, free online tools" />
         <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/categories" />
         <script type="application/ld+json">{JSON.stringify(categoriesSchema)}</script>
@@ -47,10 +47,10 @@ const Categories = () => {
               className="text-center mb-16"
             >
               <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4">
-                Browse All Categories
+                Toolnix Tool Categories
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Explore our collection of 200+ free online tools organized into {categories.length} categories
+                Explore the complete Toolnix collection of 250+ free online tools organized into {categories.length} categories
               </p>
             </motion.div>
 
