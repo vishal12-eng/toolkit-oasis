@@ -10,6 +10,7 @@ import HomeFAQ from "@/components/home/HomeFAQ";
 import PopularToolsGrid from "@/components/home/PopularToolsGrid";
 import HowItWorks from "@/components/home/HowItWorks";
 import AdBanner from "@/components/AdBanner";
+import AboutToolnix from "@/components/home/AboutToolnix";
 
 const SITE_URL = "https://toolnix.scalestacktechnologies.online";
 
@@ -216,6 +217,7 @@ const Index = () => {
           <HowItWorks />
           <TestimonialsSection />
           <BenefitsSection />
+          <AboutToolnix />
           <HomeFAQ />
           <CTASection />
           

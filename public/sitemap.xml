@@ -4,6 +4,14 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
                             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   
+  <!-- Blog Posts -->
+  <url>
+    <loc>https://toolnix.scalestacktechnologies.online/blog/what-is-toolnix</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Main Pages -->
   <url>
     <loc>https://toolnix.scalestacktechnologies.online/</loc>

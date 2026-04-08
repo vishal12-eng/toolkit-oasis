@@ -65,8 +65,8 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>About Toolnix | Online Tools Platform - 200+ Tools</title>
-        <meta name="description" content="Learn about Toolnix - an online tools platform with 200+ tools. Most tools are free. AI-powered features require premium." />
+        <title>About Toolnix – Free Online Tools Platform with 250+ Utilities</title>
+        <meta name="description" content="Learn about Toolnix — the #1 free online tools platform with 250+ utilities for text, image, PDF, SEO, developer tools & more. No signup required." />
         <meta name="keywords" content="about toolnix, online tools, web tools platform, online utilities, text tools, developer tools" />
         <link rel="canonical" href="https://toolnix.scalestacktechnologies.online/about" />
         <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
