@@ -40,7 +40,7 @@ const HeroSection = () => {
 
   return (
     <section
-      className="relative min-h-[95vh] flex items-center justify-center overflow-hidden"
+      className="relative min-h-[85vh] flex items-center justify-center overflow-hidden"
       aria-labelledby="hero-heading"
     >
       {/* Deep Cinematic Background */}
@@ -148,33 +148,24 @@ const HeroSection = () => {
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-heading mb-6 leading-[0.95] tracking-tight"
           >
             <span className="block mb-2">
-              <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">
+              <span className="gradient-text">
                 Toolnix
               </span>
             </span>
             <span className="block text-foreground">
               250+ Free Tools
             </span>
-            <span className="block text-muted-foreground">
+            <span className="block gradient-text">
               For Everyone
             </span>
           </motion.h1>
 
-          {/* Subtitle — enhanced with better spacing and typography */}
+          {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed"
+            className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
           >
-            Toolnix gives you free access to{" "}
-            <span className="text-foreground font-medium">word counter</span>,{" "}
-            <span className="text-foreground font-medium">JSON formatter</span>,{" "}
-            <span className="text-foreground font-medium">image compressor</span>,{" "}
-            <span className="text-foreground font-medium">PDF merger</span>,{" "}
-            <span className="text-foreground font-medium">password generator</span>,{" "}
-            <span className="text-foreground font-medium">SEO analyzer</span> & 240+ more tools.
-            <span className="block mt-2 text-primary font-medium">
-              No signup needed — fast, private, and browser-based.
-            </span>
+            Fast, private, browser-based tools for text, images, PDFs, SEO, code & more. No signup needed.
           </motion.p>
 
           {/* Enhanced Search Bar — More premium, futuristic */}
