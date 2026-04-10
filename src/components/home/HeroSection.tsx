@@ -288,7 +288,7 @@ const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
+          transition={{ delay: 1.2, duration: 0.8, ease: "easeOut" }}
           className="mt-24 sm:mt-32"
         >
           <div className="relative max-w-4xl mx-auto">
